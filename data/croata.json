@@ -1,0 +1,5614 @@
+[
+  {
+    "id": "hr-seed-0001",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****avó**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "baka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "baka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0002",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****maçã**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jabuka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jabuka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0003",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sopa**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "juha"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "juha"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0004",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****café**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kava"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kava"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0005",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****livro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "knjiga"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "knjiga"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0006",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****mãe**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mama"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mama"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0007",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****canção**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pjesma"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pjesma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0008",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****peixe**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "riba"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "riba"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0009",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****irmã**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sestra"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sestra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0010",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****pai**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "tata"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "tata"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0011",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****tia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "teta"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "teta"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0012",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****televisão**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "televizija"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "televizija"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0013",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****jantar/ceia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "večera"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "večera"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0014",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****água**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "voda"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "voda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0015",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****copo (de vidro/plastico/papel) (sem asa)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "čaša"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "čaša"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0016",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****chávena/caneca (com asa)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "šalica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "šalica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0017",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****bolso**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "džep"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "džep"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0018",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****ouriço(-cacheiro)/porco-espinho**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jež"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jež"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0019",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****pessoas**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ljudi"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ljudi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0020",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****noite**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "noć"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "noć"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0021",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****porco**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "svinja"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "svinja"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0022",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****líder**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vođa"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vođa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0023",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****coelho**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "zec"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "zec"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0024",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****por vezes**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ponekad"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ponekad"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0025",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****bolo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kolač"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kolač"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0026",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****rígido**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "čvrst"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "čvrst"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0027",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sangue**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "krv"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "krv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0028",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****bicicleta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "bicikl"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "bicikl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0029",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****antes**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "prije"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "prije"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0030",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****frequentemente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "često"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "često"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0031",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****habitualmente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "obično"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "obično"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0032",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****raramente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "rijetko"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "rijetko"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0033",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(PIOR) Todas as vezes/(MELHOR) constantemente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "stalno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "stalno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0034",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****todos os dias**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "svaki dan"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "svaki dan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0035",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sempre**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "uvijek"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "uvijek"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0036",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Talvez**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "možda"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "možda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0037",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quase**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "skoro/gotovo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "skoro/gotovo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0038",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****nunca**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "nikad(a) ne"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "nikad(a) ne"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0039",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****não...de todo/nada/nem um pouco**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "uopće ne"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "uopće ne"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0040",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****ainda não**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "još ne"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "još ne"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0041",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****já não**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "više ne"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "više ne"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0042",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****nada**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ništa"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ništa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0043",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Com certeza**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sigurno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sigurno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0044",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Obviamente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "očito"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "očito"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0045",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Provavelmente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vjerojatno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vjerojatno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0046",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Novamente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "opet-ponovo-ponovno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "opet-ponovo-ponovno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0047",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Pela primeira vez**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "prvi put"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "prvi put"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0048",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Carro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "auto(mobil)"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "auto(mobil)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0049",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Manhã**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jutro"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jutro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0050",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Carne**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "meso"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "meso"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0051",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Leite**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mlijeko"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mlijeko"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0052",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Céu**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "nebo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "nebo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0053",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Mar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "more"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "more"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0054",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Carta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pismo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pismo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0055",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Cerveja**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pivo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pivo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0056",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Vinho**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vino"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vino"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0057",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Fruta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "voće"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "voće"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0058",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Navio**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "brod"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "brod"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0059",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Filme**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "film"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "film"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0060",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Pão**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kruh"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kruh"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0061",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Almoço**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ručak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ručak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0062",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Sumo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sok"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sok"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0063",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Comboio**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vlak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vlak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0064",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Irmão**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "brat"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "brat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0065",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Homem/Ser Humano**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "čovjek"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "čovjek"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0066",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Gaivota**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "galeb"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "galeb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0067",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Cavalo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "konj"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "konj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0068",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Marido**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "muž"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "muž"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0069",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Filho**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0070",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Burro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "magarac"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "magarac"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0071",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Cão**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pas"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pas"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0072",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Pardal**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vrabac"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vrabac"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0073",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Juiz**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sudac"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sudac"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0074",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Santo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "svetac"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "svetac"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0075",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Quem (como objeto)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kog(a)"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kog(a)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0076",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****O que**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "što/a"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "što/a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0077",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****América**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Amerika"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Amerika"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0078",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Hospital**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "bolnica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "bolnica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0079",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Hotel**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "hotel"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "hotel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0080",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Croácia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Hrvatska"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Hrvatska"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0081",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Cidade**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "grad"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "grad"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0082",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Café (bar)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kafić"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kafić"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0083",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Cinema**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kino"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kino"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0084",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Parque**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "park"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "park"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0085",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Restaurante**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "restoran"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "restoran"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0086",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Escola**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "škola"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "škola"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0087",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Ilha**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "otok"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "otok"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0088",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Montanha**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "planina"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "planina"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0089",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Praia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "plaža"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "plaža"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0090",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Praça (de cidade)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "trg"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "trg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0091",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Norte**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sjever"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sjever"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0092",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(L)este**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "istok"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "istok"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0093",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Oeste**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "zapad"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "zapad"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0094",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Sul**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jug"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jug"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0095",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para a universidade**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na fakultet"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na fakultet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0096",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para as férias**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na praznike"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na praznike"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0097",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para o mar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na more"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na more"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0098",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para o trabalho**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na posao"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na posao"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0099",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para uma viagem**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na put"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na put"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0100",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para o campo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na selo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na selo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0101",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para tomar chá**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na čaj"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na čaj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0102",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para tomar café**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na kavu"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na kavu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0103",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para um concerto**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na koncert"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na koncert"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0104",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para um jogo de futebol**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na nogomet"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na nogomet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0105",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para férias/pausa**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na odmor"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na odmor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0106",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para tomar cerveja**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na pivo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na pivo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0107",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para dançar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na ples"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na ples"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0108",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para almoçar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na ručak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na ručak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0109",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para uma reunião**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na sastanak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na sastanak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0110",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para jantar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na večeru"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na večeru"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0111",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para uma festa local**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na feštu"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na feštu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0112",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para uma festa de aniversário**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na rođendan"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na rođendan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0113",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para uma festa**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "na zabavu"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "na zabavu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0114",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Agora**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sad(a)"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sad(a)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0115",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Hoje**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "danas"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "danas"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0116",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Amanhã**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sutra"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sutra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0117",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Depois de amanhã**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "prekosutra"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "prekosutra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0118",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Em breve**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "uskoro/ubrzo/brzo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "uskoro/ubrzo/brzo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0119",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****No próximo ano**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sljedeće godine"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sljedeće godine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0120",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****No próximo mês**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sljedeći mjesec"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sljedeći mjesec"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0121",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Na próxima semana**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sljedeći tjedan"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sljedeći tjedan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0122",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Perto**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "blizu"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "blizu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0123",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Longe**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "daleko"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "daleko"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0124",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Mais além**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "dalje"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "dalje"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0125",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Dentro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "unutra"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "unutra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0126",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****De volta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "nazad/natrag"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "nazad/natrag"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0127",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Fora**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "van(i)"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "van(i)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0128",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Lá**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "tamo/onamo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "tamo/onamo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0129",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(para) onde (formal)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kamo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kamo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0130",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(para) onde (coloquial)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "gdje/kuda"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "gdje/kuda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0131",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****chuva**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kiša"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kiša"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0132",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****neve**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "snijeg"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "snijeg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0133",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****zero**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "nula"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "nula"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0134",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****um**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jedan"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jedan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0135",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****dois**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "dva"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "dva"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0136",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****três**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "tri"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "tri"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0137",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quatro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "četiri"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "četiri"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0138",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****cinco**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pet"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0139",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****seis**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "šest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "šest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0140",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sete**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sedam"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sedam"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0141",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****oito**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "osam"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "osam"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0142",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****nove**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "devet"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "devet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0143",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****dez**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "deset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "deset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0144",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****onze**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jedanaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jedanaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0145",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****doze**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "dvanaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "dvanaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0146",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****treze**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "trinaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "trinaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0147",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****catorze**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "četrnaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "četrnaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0148",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quinze**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "petnaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "petnaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0149",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****dezasseis**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "šesnaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "šesnaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0150",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****dezassete**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sedamnaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sedamnaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0151",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****dezoito**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "osamnaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "osamnaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0152",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****dezanove**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "devetnaest"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "devetnaest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0153",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****vinte**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "dvadeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "dvadeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0154",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****trinta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "trideset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "trideset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0155",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quarenta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "četrdeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "četrdeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0156",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****cinquenta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pedeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pedeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0157",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sessenta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "šezdeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "šezdeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0158",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****setenta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sedamdeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sedamdeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0159",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****oitenta**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "osamdeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "osamdeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0160",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****noventa**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "devedeset"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "devedeset"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0161",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****trinta e cinco**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "trideset i pet/tridesetpet"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "trideset i pet/tridesetpet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0162",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****meio-dia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "podne"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "podne"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0163",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****meia-noite**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ponoć"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ponoć"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0164",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****segunda-feira**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ponedjeljak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ponedjeljak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0165",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****terça-feira**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "utorak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "utorak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0166",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quarta-feira**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "srijeda"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "srijeda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0167",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quinta-feira**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "četvrtak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "četvrtak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0168",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sexta-feira**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "petak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "petak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0169",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sábado**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "subota"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "subota"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0170",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****domingo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "nedjelja"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "nedjelja"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0171",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****fim de semana**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vikend"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vikend"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0172",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quando**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kad(a)"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kad(a)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0173",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****não antes de,só,somente,meramente,apenas**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "tek"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "tek"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0174",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****já/logo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "već"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "već"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0175",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Ao sol**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Na sunce"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Na sunce"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0176",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Para o ar (fresco)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Na zrak"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Na zrak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0177",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Basquetebol**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Košarka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Košarka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0178",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Xadrez**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Šah"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Šah"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0179",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Futebol**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Nogomet"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Nogomet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0180",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Ténis**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Tenis"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Tenis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0181",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****aborrecido**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "dosadno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "dosadno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0182",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****frio**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "hladno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "hladno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0183",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****tarde**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kasno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kasno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0184",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****lindamente/muito bem**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "lijepo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "lijepo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0185",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****escuro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mračno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mračno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0186",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****nublado**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "oblačno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "oblačno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0187",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****cedo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "rano"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "rano"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0188",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****ensolarado**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "sunčano"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "sunčano"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0189",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****quente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "toplo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "toplo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0190",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****de forma radiante/brilhante**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vedro"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vedro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0191",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****muito quente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vruće"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vruće"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0192",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****divertido**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "zabavno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "zabavno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0193",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****um pouco**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "malo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "malo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0194",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****bastante**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "dosta"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "dosta"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0195",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****muito**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jako"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jako"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0196",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****muito**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vrlo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vrlo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0197",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****consideravelmente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "prilično"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "prilično"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0198",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****realmente/mesmo**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "stvarno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "stvarno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0199",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****demasiado**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pre-"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pre-"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0200",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****terrivelmente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "strašno/užasno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "strašno/užasno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0201",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(para) aqui/cá**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ovamo/ovdje/tu"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ovamo/ovdje/tu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0202",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****em todo lugar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "svugdje"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "svugdje"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0203",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****autocarro**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "autobus"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "autobus"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0204",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****t-shirt**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "majica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "majica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0205",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(vlak/autobus/avian ide) para (um destino)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "za"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "za"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0206",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****às (horas)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "u"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "u"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0207",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(algo que acontece) num (dia da semana)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "u"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "u"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0208",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(algo que acontece) durante o (fim de semana)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "za"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "za"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0209",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****rosto/face**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "lice"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "lice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0210",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Não tenho**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Nemam"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Nemam"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0211",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Não é/está**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Nije"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Nije"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0212",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****exatamente**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "točno"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "točno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0213",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****Como (questão)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Kakvo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Kakvo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0214",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****tempo/clima OU horário**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vrijeme"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vrijeme"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0215",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****vento**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "vjetar"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "vjetar"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0216",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(pronomes) me,te,se,nos,vos**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "se"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "se"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0217",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****avião**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "avion"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "avion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0218",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****por volta das (horas)**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "oko"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "oko"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0219",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****(horas) meia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "pol"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "pol"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0220",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****chocolate**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "čokolada"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "čokolada"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0221",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****gostar muito/amar**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "jako voljeti"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "jako voljeti"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0222",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****janela**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "prozor"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "prozor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0223",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****sapato**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "cipela"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "cipela"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0224",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****rapariga**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "djevojka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "djevojka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0225",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****gengibre**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "đumbir"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "đumbir"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0226",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****fonte**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "fontana"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "fontana"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0227",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****guitarra**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "gitara (guitara)"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "gitara (guitara)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0228",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****vestido**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "haljina"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "haljina"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0229",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****melancia**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "lubenica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "lubenica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0230",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****baloiço**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ljuljačka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ljuljačka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0231",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****gato**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mačka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mačka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0232",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****laranja**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "naranča"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "naranča"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0233",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****nhoque**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "njok"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "njok"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0234",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****lápis**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "olovka"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "olovka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0235",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****mala**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "torba"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "torba"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0236",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****rua**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ulica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ulica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0237",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****bandeira**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "zastava"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "zastava"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0238",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****aluno**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "student"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "student"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0239",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****aluna**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "studentica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "studentica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0240",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****professor**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "profesor"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "profesor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0241",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****professora**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "profesorica"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "profesorica"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0242",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****morada**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "adresa"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "adresa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0243",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****endereço de e-mail**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "e-mail adresa"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "e-mail adresa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr-seed-0244",
+    "categoria": "Vocabulário e expressões",
+    "tipo": "fill",
+    "pergunta": "Como se diz ****telemóvel**** em croata? [[1]]",
+    "grupo": "croata",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mobitel"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mobitel"
+        ]
+      }
+    ]
+  }
+]

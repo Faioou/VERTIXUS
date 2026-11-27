@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Código da Estrada PT</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* Física — apresentação de fórmulas e texto em linhas independentes */
+.physics-mixed-display{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px;min-width:0!important;max-width:100%;box-sizing:border-box;overflow-x:hidden!important;padding-block:18px;}
+.physics-mixed-display .physics-math-line{display:block;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0;box-sizing:border-box;}
+.physics-mixed-display .physics-math-inner{display:flex;justify-content:center;align-items:center;width:max-content;min-width:100%;box-sizing:border-box;padding:4px 3px;}
+.physics-mixed-display .physics-math-inner mjx-container{flex:none;margin:0!important;min-width:0!important;}
+.physics-mixed-display .physics-prose-line{display:block;width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-align:left;font:400 1rem/1.6 system-ui,sans-serif;}
+.physics-mixed-display .physics-prose-line strong{font-weight:700;}
+.physics-mixed-display .physics-inline-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;}
+.physics-mixed-display .physics-inline-math mjx-container{margin:0!important;min-width:0!important;}
+.physics-mixed-display .physics-display-gap{height:0.45em;flex:none;}
+#physicsFormulaLatex{white-space:pre-wrap;overflow-wrap:break-word;min-height:140px;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -22,6 +35,10 @@
 <button class="tab" data-panel="bank">📚 Base de perguntas</button>
 <button class="tab" data-panel="expressions">🗣️ Expressões informais</button>
 <button class="tab" data-panel="expressionBase">📖 Base de expressões informais</button>
+<button class="tab" data-panel="croatianTraining">🇭🇷 Aprender croata</button>
+<button class="tab" data-panel="croatianBase">📚 Base de dados croata</button>
+<button class="tab" data-panel="physicsTraining">⚛️ Treinar Física</button>
+<button class="tab" data-panel="physicsBase">🧪 Base de perguntas de Física</button>
 <button class="tab admin-only" data-panel="editor">➕ Criar pergunta</button>
 <button class="tab admin-only" data-panel="help">⚙️ Administração</button>
 </nav>
@@ -194,6 +211,113 @@
 <div id="expressionBank"></div>
 </section>
 
+
+<section id="croatianTraining" class="panel">
+  <div class="toolbar">
+    <div>
+      <span class="pill">Perguntas: <span id="croatianTotal">0</span></span>
+      <span class="pill">Certas: <span id="croatianCorrect">0</span></span>
+      <span class="pill">Respondidas: <span id="croatianAnswered">0</span></span>
+    </div>
+    <button class="secondary" onclick="restartCroatianTraining()">↻ Novo treino de croata</button>
+  </div>
+  <div class="card">
+    <div class="croatian-tools-head">
+      <div>
+        <h2 style="margin:0 0 5px">🇭🇷 Aprender croata</h2>
+        <div class="small">As perguntas desta área são independentes dos treinos de Código da Estrada. Se errar, a pergunta volta a aparecer mais tarde.</div>
+      </div>
+      <button type="button"
+              class="secondary croatian-suggestions-toggle"
+              id="croatianSuggestionsToggle"
+              onclick="toggleCroatianSuggestions()">Sugestões: ON</button>
+    </div>
+
+    <div class="croatian-keyboard">
+      <div class="croatian-keyboard-title">
+        <strong>Caracteres croatas</strong>
+        <span class="small">Clique para inserir no campo de resposta selecionado.</span>
+      </div>
+      <div class="croatian-keyboard-keys" id="croatianKeyboardKeys">
+        <button type="button" onclick="insertCroatianCharacter('č')">č</button>
+        <button type="button" onclick="insertCroatianCharacter('ć')">ć</button>
+        <button type="button" onclick="insertCroatianCharacter('đ')">đ</button>
+        <button type="button" onclick="insertCroatianCharacter('š')">š</button>
+        <button type="button" onclick="insertCroatianCharacter('ž')">ž</button>
+        <span class="croatian-keyboard-separator"></span>
+        <button type="button" onclick="insertCroatianCharacter('Č')">Č</button>
+        <button type="button" onclick="insertCroatianCharacter('Ć')">Ć</button>
+        <button type="button" onclick="insertCroatianCharacter('Đ')">Đ</button>
+        <button type="button" onclick="insertCroatianCharacter('Š')">Š</button>
+        <button type="button" onclick="insertCroatianCharacter('Ž')">Ž</button>
+      </div>
+    </div>
+  </div>
+  <div id="croatianQuiz"></div>
+</section>
+
+<section id="croatianBase" class="panel">
+  <div class="card">
+    <div class="toolbar">
+      <div>
+        <h2 style="margin:0">Base de dados croata</h2>
+        <div class="small">Vocabulário, expressões e perguntas de aprendizagem de croata.</div>
+      </div>
+      <div class="actions">
+        <span class="pill"><span id="croatianBankCount">0</span> perguntas</span>
+        <button class="primary admin-only" onclick="createCroatianQuestion()">+ Criar pergunta de croata</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div><label>Pesquisar</label><input id="croatianSearch" oninput="renderCroatianBank()" placeholder="Ex.: família, baka, números..."></div>
+      <div><label>Tipo</label><select id="croatianFilter" onchange="renderCroatianBank()"><option value="">Todos</option><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Certa/errada + corrigir palavra</option></select></div>
+    </div>
+  </div>
+  <div id="croatianBankList"></div>
+</section>
+
+
+<section id="physicsTraining" class="panel">
+  <div class="toolbar">
+    <div>
+      <span class="pill">Perguntas: <span id="physicsTotal">0</span></span>
+      <span class="pill">Certas: <span id="physicsCorrect">0</span></span>
+      <span class="pill">Respondidas: <span id="physicsAnswered">0</span></span>
+    </div>
+    <button class="secondary" onclick="restartPhysicsTraining()">↻ Novo treino de Física</button>
+  </div>
+  <div class="card physics-intro">
+    <h2 style="margin:0 0 5px">⚛️ Treino de Física — Térmica e transferência de calor</h2>
+    <div class="small">Treino independente. Cada cartão destaca uma fórmula, relação, conversão ou valor de referência e pede a expressão/valor e a respetiva unidade.</div>
+    <div class="small" style="margin-top:6px">Pode escrever símbolos em forma simples: <strong>Delta T</strong>, <strong>lambda</strong>, <strong>epsilon</strong>, <strong>m2</strong>, <strong>10^-4</strong>, etc.</div>
+    <div class="physics-legend">
+      <span>✅ Fórmula original</span><span>🔵 Derivada</span><span>🧱 Regime estacionário</span><span>🟠 Valor de referência</span><span>🔁 Conversão</span><span>📐 Geometria</span>
+    </div>
+  </div>
+  <div id="physicsQuiz"></div>
+</section>
+
+<section id="physicsBase" class="panel">
+  <div class="card">
+    <div class="toolbar">
+      <div>
+        <h2 style="margin:0">Base de perguntas de Física</h2>
+        <div class="small">Fórmulas originais, derivadas, valores de referência, conversões e relações de regime estacionário.</div>
+      </div>
+      <div class="actions">
+        <span class="pill"><span id="physicsBankCount">0</span> perguntas</span>
+        <button class="primary admin-only" onclick="createPhysicsQuestion()">+ Criar pergunta de Física</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div><label>Pesquisar</label><input id="physicsSearch" oninput="renderPhysicsBank()" placeholder="Ex.: gradiente, Stefan, R_eq, dilatação..."></div>
+      <div><label>Tipo de pergunta</label><select id="physicsFilter" onchange="renderPhysicsBank()"><option value="">Todos</option><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Certa/errada + corrigir palavra</option></select></div>
+      <div><label>Categoria</label><select id="physicsCategoryFilter" onchange="renderPhysicsBank()"><option value="">Todas</option></select></div>
+    </div>
+  </div>
+  <div id="physicsBankList"></div>
+</section>
+
 <section id="editor" class="panel admin-only">
 <div class="card">
 <h2 id="editorTitle">Criar nova pergunta</h2>
@@ -201,8 +325,108 @@
 <div class="grid">
 <div><label>Categoria</label><input id="category" placeholder="Ex.: Hierarquia da sinalização"></div>
 <div><label>Tipo</label><select id="type" onchange="toggleFields()"><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Frase certa/errada + corrigir palavra</option></select></div>
-<div><label>Área de treino</label><select id="questionArea"><option value="teoria">Teoria / Código da Estrada</option><option value="pratica">Prática de condução</option></select></div>
+<div><label>Área de treino</label><select id="questionArea" onchange="togglePhysicsEditor()"><option value="teoria">Teoria / Código da Estrada</option><option value="pratica">Prática de condução</option><option value="croata">🇭🇷 Croata</option><option value="fisica">⚛️ Física</option></select></div>
 </div>
+
+<div id="physicsFormulaEditorBlock" class="physics-formula-editor hidden">
+  <div class="physics-editor-head">
+    <div>
+      <h3 style="margin:0">⚛️ Fórmula visual de Física</h3>
+      <div class="small">Use LaTeX simples. Tudo o que estiver entre <strong>[[...]]</strong> fica oculto no jogo e torna-se um espaço para preencher.</div>
+    </div>
+  </div>
+
+  <div class="grid physics-editor-meta">
+    <div>
+      <label>Tipo de relação</label>
+      <select id="physicsKind">
+        <option value="original">✅ Fórmula original</option>
+        <option value="derivada">🔵 Fórmula derivada</option>
+        <option value="referência">🟠 Valor de referência</option>
+        <option value="conversão">🔁 Conversão</option>
+        <option value="regime estacionário">🧱 Regime estacionário</option>
+        <option value="geometria">📐 Geometria</option>
+        <option value="sinais">± Sinais</option>
+        <option value="matemática">Matemática — equivalências e expoentes</option>
+      </select>
+    </div>
+    <div>
+      <label>Símbolo / grandeza em foco</label>
+      <input id="physicsFocus" placeholder="Ex.: q, ΔT, R_eq, σ">
+    </div>
+  </div>
+
+  <div class="physics-editor-names-block">
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input id="physicsRequireName" type="checkbox" checked onchange="physicsSyncEditorRequirements()" style="width:auto;flex:none"> Exigir designação da grandeza</label>
+    <div id="physicsNameOptions">
+    <label>Designações aceites da grandeza — respostas alternativas <span class="small">(<span id="physicsEditorNamesCount">0</span>)</span></label>
+    <div class="physics-editor-name-row">
+      <input id="physicsEditorNameInput" placeholder="Ex.: potência térmica">
+      <button type="button" class="secondary" onclick="physicsEditorAddName()">+ Adicionar</button>
+    </div>
+    <div id="physicsEditorNamesList" class="physics-editor-names-list"><span class="small">Ainda não adicionou nenhum nome.</span></div>
+    <div class="small">No jogo, basta acertar uma destas designações.</div>
+    </div>
+    <div class="small">Desmarque para não pedir a designação no jogo.</div>
+  </div>
+
+  <label>Fórmula em LaTeX</label>
+  <div class="physics-formula-toolbar" id="physicsFormulaToolbar">
+    <button type="button" class="secondary" onclick="physicsEditorInsert('\\frac{}{}')">a/b</button>
+    <button type="button" class="secondary" onclick="physicsEditorInsert('^{}')">xⁿ</button>
+    <button type="button" class="secondary" onclick="physicsEditorInsert('_{}')">xₙ</button>
+    <button type="button" class="secondary" onclick="physicsEditorInsert('\\left(\\right)')">( )</button>
+    <button type="button" class="secondary" onclick="physicsEditorWrapBlank()">▢ Criar espaço</button>
+    <button type="button" class="secondary" onclick="physicsEditorInsertTextLine()">Aa Texto</button>
+    <button type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorWrapBold()"><strong>B</strong> Negrito</button>
+    <button type="button" class="secondary" onclick="physicsEditorInsert('\n')">↵ Nova linha</button>
+    <button type="button" class="secondary" onclick="physicsEditorInsert('\\quad ')">↔ Espaço matemático</button>
+    <span class="physics-toolbar-separator"></span>
+    <button type="button" onclick="physicsEditorInsert('\\Delta ')">Δ</button>
+    <button type="button" onclick="physicsEditorInsert('\\lambda ')">λ</button>
+    <button type="button" onclick="physicsEditorInsert('\\varepsilon ')">ε</button>
+    <button type="button" onclick="physicsEditorInsert('\\sigma ')">σ</button>
+    <button type="button" onclick="physicsEditorInsert('\\alpha ')">α</button>
+    <button type="button" onclick="physicsEditorInsert('\\beta ')">β</button>
+    <button type="button" onclick="physicsEditorInsert('\\partial ')">∂</button>
+    <button type="button" onclick="physicsEditorInsert('\\pi ')">π</button>
+    <button type="button" onclick="physicsEditorInsert('\\times ')">×</button>
+    <button type="button" onclick="physicsEditorInsert('\\cdot ')">·</button>
+  </div>
+  <div class="small" style="margin-top:4px"><strong>Paleta completa de símbolos</strong></div>
+  <div id="physicsEditorSymbolPalette" class="physics-symbol-palette physics-editor-symbol-palette"></div>
+  <textarea id="physicsFormulaLatex" class="physics-formula-source" placeholder="Ex.: q=kA\\frac{[[ΔT]]}{\\Delta x}" oninput="updatePhysicsFormulaEditorPreview()"></textarea>
+  <div class="small">Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito, escreva <code>**texto**</code> ou <code>****texto****</code>, ou selecione o texto e use o botão Negrito.</div>
+
+  <div class="physics-editor-preview-wrap">
+    <div class="small"><strong>Pré-visualização do jogo</strong></div>
+    <div id="physicsFormulaEditorPreview" class="physics-formula-display physics-formula-editor-preview"></div>
+  </div>
+
+  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:12px"><input id="physicsRequireUnit" type="checkbox" checked onchange="physicsSyncEditorRequirements()" style="width:auto;flex:none"> Exigir unidade SI</label>
+  <div class="small">Desmarque quando a unidade não for necessária. Não é preciso preencher o campo.</div>
+  <div id="physicsUnitOptions">
+  <div class="grid physics-unit-editor">
+    <div>
+      <label>Unidade correta</label>
+      <input id="physicsUnit" placeholder="Ex.: W/(m²·K)" onfocus="physicsEditorRememberUnitTarget('physicsUnit')">
+    </div>
+    <div>
+      <label>Alternativas aceites da unidade</label>
+      <input id="physicsUnitAlternatives" placeholder="Ex.: W/m²K | watt por metro quadrado kelvin" onfocus="physicsEditorRememberUnitTarget('physicsUnitAlternatives')">
+    </div>
+  </div>
+  <div class="physics-editor-unit-palette-wrap">
+    <div class="small"><strong>Teclado matemático da unidade</strong> — insere no campo da unidade que estiver selecionado.</div>
+    <div class="physics-unit-palette">
+      <button type="button" onclick="physicsEditorInsertUnit('W')">W</button><button type="button" onclick="physicsEditorInsertUnit('J')">J</button><button type="button" onclick="physicsEditorInsertUnit('K')">K</button><button type="button" onclick="physicsEditorInsertUnit('m')">m</button><button type="button" onclick="physicsEditorInsertUnit('kg')">kg</button><button type="button" onclick="physicsEditorInsertUnit('s')">s</button><button type="button" onclick="physicsEditorInsertUnit('°C')">°C</button>
+      <button type="button" onclick="physicsEditorInsertUnit('²')">²</button><button type="button" onclick="physicsEditorInsertUnit('³')">³</button><button type="button" onclick="physicsEditorInsertUnit('⁴')">⁴</button><button type="button" onclick="physicsEditorInsertUnit('⁵')">⁵</button><button type="button" onclick="physicsEditorInsertUnit('⁻¹')">⁻¹</button><button type="button" onclick="physicsEditorInsertUnit('⁻²')">⁻²</button><button type="button" onclick="physicsEditorInsertUnit('⁻³')">⁻³</button><button type="button" onclick="physicsEditorInsertUnit('⁻⁴')">⁻⁴</button>
+      <button type="button" onclick="physicsEditorInsertUnit('/')">/</button><button type="button" onclick="physicsEditorInsertUnit('·')">·</button><button type="button" onclick="physicsEditorInsertUnit('×')">×</button><button type="button" onclick="physicsEditorInsertUnit('(')">(</button><button type="button" onclick="physicsEditorInsertUnit(')')">)</button><button type="button" onclick="physicsEditorInsertUnit('^')">^</button><button type="button" onclick="physicsEditorInsertUnit('10')">10</button>
+    </div>
+  </div>
+  </div>
+</div>
+
 <div class="format-help"><strong>Editor visual:</strong><span><code>[[]]</code> → campo de resposta</span><span><code>****texto****</code> → <strong>negrito</strong></span><span><code>---</code> → linha separadora</span></div>
 <div id="normalPromptBlock" class="hidden"><label>Enunciado</label><textarea id="prompt" oninput="updatePromptPreview()"></textarea></div>
 <div id="fillFields">
@@ -268,7 +492,7 @@
 <section id="help" class="panel admin-only">
 <div class="card">
 <h2>Modo administrador local</h2>
-<p>As perguntas são gravadas em <code>data/perguntas.json</code> e as expressões informais em <code>data/expressoes.json</code>. As imagens novas são copiadas para <code>imagens/</code>.</p>
+<p>As perguntas (incluindo as de croata) são gravadas em <code>data/perguntas.json</code>; a lista inicial de croata está em <code>data/croata.json</code> e as expressões informais em <code>data/expressoes.json</code>. As imagens novas são copiadas para <code>imagens/</code>.</p>
 <p>Depois de criar ou editar perguntas, no terminal execute:</p>
 <pre>git add .
 git commit -m "Atualizar perguntas"
@@ -277,6 +501,14 @@ git push</pre>
 </div>
 </section>
 </div>
-<script src="app.js"></script>
+<script>
+window.MathJax={
+  tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},
+  svg:{fontCache:"global"},
+  startup:{typeset:false}
+};
+</script>
+<script src="vendor/mathjax/tex-svg.js"></script>
+<script src="app.js?v=20261127-fisica-campos-opcionais-v1"></script>
 </body>
 </html>

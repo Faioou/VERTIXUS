@@ -1,0 +1,5301 @@
+[
+  {
+    "id": "phy-seed-0001",
+    "categoria": "1. Potência térmica e quantidade de calor",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Potência térmica****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔQ/Δt",
+        "Delta Q/Delta t",
+        "DQ/Dt",
+        "dQ/dt"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔQ/Δt",
+          "Delta Q/Delta t",
+          "DQ/Dt",
+          "dQ/dt"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\frac{\\Delta Q}{\\Delta t}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica",
+      "fluxo de calor"
+    ]
+  },
+  {
+    "id": "phy-seed-0002",
+    "categoria": "1. Potência térmica e quantidade de calor",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Quantidade de calor transferida****\n****Símbolo/grandeza em foco: ΔQ****\n---\nComplete:\nΔQ = [[1]]\n---\nUnidade de ****ΔQ****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔQ",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qΔt",
+        "q*Delta t",
+        "q Dt",
+        "q vezes delta t"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qΔt",
+          "q*Delta t",
+          "q Dt",
+          "q vezes delta t"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔQ|Delta Q]] = q \\Delta t",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "quantidade de calor transferida",
+      "quantidade de calor"
+    ]
+  },
+  {
+    "id": "phy-seed-0003",
+    "categoria": "1. Potência térmica e quantidade de calor",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Intervalo de tempo****\n****Símbolo/grandeza em foco: Δt****\n---\nComplete:\nΔt = [[1]]\n---\nUnidade de ****Δt****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "Δt",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔQ/q",
+        "Delta Q/q",
+        "DQ/q"
+      ],
+      [
+        "s",
+        "segundo",
+        "segundos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔQ/q",
+          "Delta Q/q",
+          "DQ/q"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "s",
+          "segundo",
+          "segundos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Δt|Delta t]] = \\frac{\\Delta Q}{q}",
+    "fisica_unidades": [
+      "s",
+      "segundo",
+      "segundos"
+    ],
+    "fisica_nomes": [
+      "intervalo de tempo",
+      "tempo"
+    ]
+  },
+  {
+    "id": "phy-seed-0004",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Fluxo de calor por condução****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kAΔT/Δx",
+        "k*A*Delta T/Delta x",
+        "k A DT/Dx"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kAΔT/Δx",
+          "k*A*Delta T/Delta x",
+          "k A DT/Dx"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\frac{k A \\Delta T}{\\Delta x}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor",
+      "potência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0005",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Diferença de temperatura na condução****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qΔx/(kA)",
+        "q*Delta x/(kA)",
+        "q Dx/(k A)"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qΔx/(kA)",
+          "q*Delta x/(kA)",
+          "q Dx/(k A)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = \\frac{q \\Delta x}{\\left(k A\\right)}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0006",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Condutividade térmica****\n****Símbolo/grandeza em foco: k****\n---\nComplete:\nk = [[1]]\n---\nUnidade de ****k****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "k",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qΔx/(AΔT)",
+        "q*Delta x/(A*Delta T)",
+        "q Dx/(A DT)"
+      ],
+      [
+        "W/(m·K)",
+        "W/(m K)",
+        "W/mK",
+        "watt por metro kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qΔx/(AΔT)",
+          "q*Delta x/(A*Delta T)",
+          "q Dx/(A DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/(m·K)",
+          "W/(m K)",
+          "W/mK",
+          "watt por metro kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[k]] = \\frac{q \\Delta x}{\\left(A \\Delta T\\right)}",
+    "fisica_unidades": [
+      "W/(m·K)",
+      "W/(m K)",
+      "W/mK",
+      "watt por metro kelvin"
+    ],
+    "fisica_nomes": [
+      "condutividade térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0007",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Área perpendicular ao fluxo****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qΔx/(kΔT)",
+        "q*Delta x/(k*Delta T)",
+        "q Dx/(k DT)"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qΔx/(kΔT)",
+          "q*Delta x/(k*Delta T)",
+          "q Dx/(k DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = \\frac{q \\Delta x}{\\left(k \\Delta T\\right)}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área perpendicular ao fluxo de calor",
+      "área de transferência",
+      "área"
+    ]
+  },
+  {
+    "id": "phy-seed-0008",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Espessura do material****\n****Símbolo/grandeza em foco: Δx****\n---\nComplete:\nΔx = [[1]]\n---\nUnidade de ****Δx****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "Δx",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "kAΔT/q",
+        "k*A*Delta T/q",
+        "k A DT/q"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kAΔT/q",
+          "k*A*Delta T/q",
+          "k A DT/q"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Δx|Delta x]] = \\frac{k A \\Delta T}{q}",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "espessura do material",
+      "espessura"
+    ]
+  },
+  {
+    "id": "phy-seed-0009",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Resistência térmica por condução****\n****Símbolo/grandeza em foco: R****\n---\nComplete:\nR = [[1]]\n---\nUnidade de ****R****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "R",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Δx/(kA)",
+        "Delta x/(kA)",
+        "Dx/(k A)"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Δx/(kA)",
+          "Delta x/(kA)",
+          "Dx/(k A)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R]] = \\frac{\\Delta x}{\\left(k A\\right)}",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0010",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Espessura a partir da resistência****\n****Símbolo/grandeza em foco: Δx****\n---\nComplete:\nΔx = [[1]]\n---\nUnidade de ****Δx****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "Δx",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "RkA",
+        "R*k*A",
+        "R k A"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "RkA",
+          "R*k*A",
+          "R k A"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Δx|Delta x]] = R k A",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "espessura do material",
+      "espessura"
+    ]
+  },
+  {
+    "id": "phy-seed-0011",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Condutividade a partir da resistência****\n****Símbolo/grandeza em foco: k****\n---\nComplete:\nk = [[1]]\n---\nUnidade de ****k****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "k",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Δx/(RA)",
+        "Delta x/(R A)",
+        "Dx/(RA)"
+      ],
+      [
+        "W/(m·K)",
+        "W/(m K)",
+        "W/mK",
+        "watt por metro kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Δx/(RA)",
+          "Delta x/(R A)",
+          "Dx/(RA)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/(m·K)",
+          "W/(m K)",
+          "W/mK",
+          "watt por metro kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[k]] = \\frac{\\Delta x}{\\left(R A\\right)}",
+    "fisica_unidades": [
+      "W/(m·K)",
+      "W/(m K)",
+      "W/mK",
+      "watt por metro kelvin"
+    ],
+    "fisica_nomes": [
+      "condutividade térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0012",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Área a partir da resistência****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Δx/(Rk)",
+        "Delta x/(R k)",
+        "Dx/(Rk)"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Δx/(Rk)",
+          "Delta x/(R k)",
+          "Dx/(Rk)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = \\frac{\\Delta x}{\\left(R k\\right)}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área perpendicular ao fluxo de calor",
+      "área de transferência",
+      "área"
+    ]
+  },
+  {
+    "id": "phy-seed-0013",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Fluxo de calor e resistência****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT/R",
+        "Delta T/R",
+        "DT/R"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT/R",
+          "Delta T/R",
+          "DT/R"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\frac{\\Delta T}{R}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor",
+      "potência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0014",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Queda de temperatura numa resistência****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qR",
+        "q*R",
+        "q R"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qR",
+          "q*R",
+          "q R"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = q R",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0015",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Resistência a partir de q e ΔT****\n****Símbolo/grandeza em foco: R****\n---\nComplete:\nR = [[1]]\n---\nUnidade de ****R****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "R",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT/q",
+        "Delta T/q",
+        "DT/q"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT/q",
+          "Delta T/q",
+          "DT/q"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R]] = \\frac{\\Delta T}{q}",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0016",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Diferença entre temperatura quente e fria****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "T_quente−T_frio",
+        "Tquente-Tfrio",
+        "T quente - T frio"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "T_quente−T_frio",
+          "Tquente-Tfrio",
+          "T quente - T frio"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = T_{\\mathrm{quente}}-T_{\\mathrm{frio}}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0017",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Temperatura da interface fria****\n****Símbolo/grandeza em foco: T_frio****\n---\nComplete:\nT_frio = [[1]]\n---\nUnidade de ****T_frio****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "T_frio",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "T_quente−qR",
+        "Tquente-qR",
+        "T quente - q R"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "T_quente−qR",
+          "Tquente-qR",
+          "T quente - q R"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[T_frio]] = T_{\\mathrm{quente}}-q R",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "temperatura da interface fria",
+      "temperatura fria"
+    ]
+  },
+  {
+    "id": "phy-seed-0018",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Temperatura da interface quente****\n****Símbolo/grandeza em foco: T_quente****\n---\nComplete:\nT_quente = [[1]]\n---\nUnidade de ****T_quente****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "T_quente",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "T_frio+qR",
+        "Tfrio+qR",
+        "T frio + q R"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "T_frio+qR",
+          "Tfrio+qR",
+          "T frio + q R"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[T_quente]] = T_{\\mathrm{frio}}+q R",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "temperatura da interface quente",
+      "temperatura quente"
+    ]
+  },
+  {
+    "id": "phy-seed-0019",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Condução unidimensional diferencial****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "q",
+    "explicacao": "A fonte alerta para a convenção de sinal.",
+    "imagem": "",
+    "respostas": [
+      [
+        "kA∂T/∂x",
+        "k*A*dT/dx",
+        "kA dT/dx"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "kA∂T/∂x",
+          "k*A*dT/dx",
+          "kA dT/dx"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = k A\\frac{\\partial T}{\\partial x}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor",
+      "potência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0020",
+    "categoria": "2. Condução térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Condução tridimensional diferencial****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "q",
+    "explicacao": "A fonte alerta que esta expressão não tem dimensionalmente unidades de potência total W apesar da notação q.",
+    "imagem": "",
+    "respostas": [
+      [
+        "∂/∂x(k∂T/∂x)+∂/∂y(k∂T/∂y)+∂/∂z(k∂T/∂z)",
+        "d/dx(k dT/dx)+d/dy(k dT/dy)+d/dz(k dT/dz)"
+      ],
+      [
+        "não indicada como W",
+        "não indicada",
+        "nao indicada",
+        "não é W",
+        "nao e W"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "∂/∂x(k∂T/∂x)+∂/∂y(k∂T/∂y)+∂/∂z(k∂T/∂z)",
+          "d/dx(k dT/dx)+d/dy(k dT/dy)+d/dz(k dT/dz)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "não indicada como W",
+          "não indicada",
+          "nao indicada",
+          "não é W",
+          "nao e W"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\frac{\\partial}{\\partial x}\\!\\left(k\\frac{\\partial T}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\!\\left(k\\frac{\\partial T}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\!\\left(k\\frac{\\partial T}{\\partial z}\\right)",
+    "fisica_unidades": [
+      "não indicada como W",
+      "não indicada",
+      "nao indicada",
+      "não é W",
+      "nao e W"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor",
+      "notação de condução tridimensional"
+    ]
+  },
+  {
+    "id": "phy-seed-0021",
+    "categoria": "3. Resistências térmicas em série",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Resistência equivalente em série****\n****Símbolo/grandeza em foco: R_eq****\n---\nComplete:\nR_eq = [[1]]\n---\nUnidade de ****R_eq****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "R_eq",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "R₁+R₂+⋯+Rₙ",
+        "R1+R2+...+Rn",
+        "soma Ri"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "R₁+R₂+⋯+Rₙ",
+          "R1+R2+...+Rn",
+          "soma Ri"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R_eq]] = R_{1}+R_{2}+\\cdots+R_n",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica equivalente",
+      "resistência equivalente"
+    ]
+  },
+  {
+    "id": "phy-seed-0022",
+    "categoria": "3. Resistências térmicas em série",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Fluxo através de camadas em série****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT_total/R_eq",
+        "Delta T total/R eq",
+        "DTtotal/Req"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT_total/R_eq",
+          "Delta T total/R eq",
+          "DTtotal/Req"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\frac{\\Delta T_{\\mathrm{total}}}{R_{\\mathrm{eq}}}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor",
+      "potência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0023",
+    "categoria": "3. Resistências térmicas em série",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Mesmo fluxo em todas as camadas****\n****Símbolo/grandeza em foco: q_total****\n---\nComplete:\nq_total = [[1]]\n---\nUnidade de ****q_total****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "q_total",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "q₁=q₂=⋯=qₙ",
+        "q1=q2=...=qn"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "q₁=q₂=⋯=qₙ",
+          "q1=q2=...=qn"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q_total]] = q_{1}=q_{2}=\\cdots=q_n",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor total",
+      "potência térmica total"
+    ]
+  },
+  {
+    "id": "phy-seed-0024",
+    "categoria": "3. Resistências térmicas em série",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Soma das quedas de temperatura****\n****Símbolo/grandeza em foco: ΔT_total****\n---\nComplete:\nΔT_total = [[1]]\n---\nUnidade de ****ΔT_total****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "ΔT_total",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT₁+ΔT₂+⋯",
+        "Delta T1+Delta T2+...",
+        "DT1+DT2+..."
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT₁+ΔT₂+⋯",
+          "Delta T1+Delta T2+...",
+          "DT1+DT2+..."
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT_total|Delta T_total]] = \\Delta T_{1}+\\Delta T_{2}+\\cdots",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura total",
+      "queda de temperatura total"
+    ]
+  },
+  {
+    "id": "phy-seed-0025",
+    "categoria": "3. Resistências térmicas em paralelo",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Resistência equivalente em paralelo****\n****Símbolo/grandeza em foco: 1/R_eq****\n---\nComplete:\n1/R_eq = [[1]]\n---\nUnidade de ****1/R_eq****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "1/R_eq",
+    "explicacao": "A unidade pedida é a do inverso da resistência equivalente.",
+    "imagem": "",
+    "respostas": [
+      [
+        "1/R₁+1/R₂+⋯+1/Rₙ",
+        "1/R1+1/R2+...+1/Rn",
+        "soma 1/Ri"
+      ],
+      [
+        "W/K",
+        "watt por kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1/R₁+1/R₂+⋯+1/Rₙ",
+          "1/R1+1/R2+...+1/Rn",
+          "soma 1/Ri"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/K",
+          "watt por kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[1/R_eq]] = \\frac{1}{R_{1}}+\\frac{1}{R_{2}}+\\cdots+\\frac{1}{R_n}",
+    "fisica_unidades": [
+      "W/K",
+      "watt por kelvin"
+    ],
+    "fisica_nomes": [
+      "inverso da resistência térmica equivalente",
+      "inverso da resistência equivalente"
+    ]
+  },
+  {
+    "id": "phy-seed-0026",
+    "categoria": "3. Resistências térmicas em paralelo",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Duas resistências em paralelo****\n****Símbolo/grandeza em foco: R_eq****\n---\nComplete:\nR_eq = [[1]]\n---\nUnidade de ****R_eq****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "R_eq",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "R₁R₂/(R₁+R₂)",
+        "R1*R2/(R1+R2)",
+        "R1R2/(R1+R2)"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "R₁R₂/(R₁+R₂)",
+          "R1*R2/(R1+R2)",
+          "R1R2/(R1+R2)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R_eq]] = \\frac{R_{1} R_{2}}{\\left(R_{1}+R_{2}\\right)}",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica equivalente",
+      "resistência equivalente"
+    ]
+  },
+  {
+    "id": "phy-seed-0027",
+    "categoria": "3. Resistências térmicas em paralelo",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Mesma diferença de temperatura nos ramos****\n****Símbolo/grandeza em foco: ΔT_total****\n---\nComplete:\nΔT_total = [[1]]\n---\nUnidade de ****ΔT_total****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "ΔT_total",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT₁=ΔT₂",
+        "Delta T1=Delta T2",
+        "DT1=DT2"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT₁=ΔT₂",
+          "Delta T1=Delta T2",
+          "DT1=DT2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT_total|Delta T_total]] = \\Delta T_{1}=\\Delta T_{2}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura total",
+      "queda de temperatura total"
+    ]
+  },
+  {
+    "id": "phy-seed-0028",
+    "categoria": "3. Resistências térmicas em paralelo",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Soma dos fluxos nos ramos****\n****Símbolo/grandeza em foco: q_total****\n---\nComplete:\nq_total = [[1]]\n---\nUnidade de ****q_total****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "q_total",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "q₁+q₂+⋯+qₙ",
+        "q1+q2+...+qn"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "q₁+q₂+⋯+qₙ",
+          "q1+q2+...+qn"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q_total]] = q_{1}+q_{2}+\\cdots+q_n",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor total",
+      "potência térmica total"
+    ]
+  },
+  {
+    "id": "phy-seed-0029",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Potência térmica por convecção****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "hAΔT",
+        "h*A*Delta T",
+        "h A DT"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "hAΔT",
+          "h*A*Delta T",
+          "h A DT"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = h A \\Delta T",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica",
+      "fluxo de calor por convecção"
+    ]
+  },
+  {
+    "id": "phy-seed-0030",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Diferença de temperatura na convecção****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "q/(hA)",
+        "q/(h*A)",
+        "q/hA"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "q/(hA)",
+          "q/(h*A)",
+          "q/hA"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = \\frac{q}{\\left(h A\\right)}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura entre superfície e fluido",
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0031",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Coeficiente de convecção****\n****Símbolo/grandeza em foco: h****\n---\nComplete:\nh = [[1]]\n---\nUnidade de ****h****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "h",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "q/(AΔT)",
+        "q/(A*Delta T)",
+        "q/(A DT)"
+      ],
+      [
+        "W/(m²·K)",
+        "W/(m2 K)",
+        "W/m2K",
+        "watt por metro quadrado kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "q/(AΔT)",
+          "q/(A*Delta T)",
+          "q/(A DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/(m²·K)",
+          "W/(m2 K)",
+          "W/m2K",
+          "watt por metro quadrado kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[h]] = \\frac{q}{\\left(A \\Delta T\\right)}",
+    "fisica_unidades": [
+      "W/(m²·K)",
+      "W/(m2 K)",
+      "W/m2K",
+      "watt por metro quadrado kelvin"
+    ],
+    "fisica_nomes": [
+      "coeficiente de convecção térmica",
+      "coeficiente de convecção"
+    ]
+  },
+  {
+    "id": "phy-seed-0032",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Área de troca por convecção****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "q/(hΔT)",
+        "q/(h*Delta T)",
+        "q/(h DT)"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "q/(hΔT)",
+          "q/(h*Delta T)",
+          "q/(h DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = \\frac{q}{\\left(h \\Delta T\\right)}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área de troca térmica",
+      "área"
+    ]
+  },
+  {
+    "id": "phy-seed-0033",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Resistência térmica por convecção****\n****Símbolo/grandeza em foco: R****\n---\nComplete:\nR = [[1]]\n---\nUnidade de ****R****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "R",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1/(hA)",
+        "1/(h*A)",
+        "1/hA"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1/(hA)",
+          "1/(h*A)",
+          "1/hA"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R]] = \\frac{1}{\\left(h A\\right)}",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica por convecção",
+      "resistência térmica"
+    ]
+  },
+  {
+    "id": "phy-seed-0034",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Coeficiente h a partir de R****\n****Símbolo/grandeza em foco: h****\n---\nComplete:\nh = [[1]]\n---\nUnidade de ****h****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "h",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1/(RA)",
+        "1/(R*A)",
+        "1/RA"
+      ],
+      [
+        "W/(m²·K)",
+        "W/(m2 K)",
+        "W/m2K",
+        "watt por metro quadrado kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1/(RA)",
+          "1/(R*A)",
+          "1/RA"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/(m²·K)",
+          "W/(m2 K)",
+          "W/m2K",
+          "watt por metro quadrado kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[h]] = \\frac{1}{\\left(R A\\right)}",
+    "fisica_unidades": [
+      "W/(m²·K)",
+      "W/(m2 K)",
+      "W/m2K",
+      "watt por metro quadrado kelvin"
+    ],
+    "fisica_nomes": [
+      "coeficiente de convecção térmica",
+      "coeficiente de convecção"
+    ]
+  },
+  {
+    "id": "phy-seed-0035",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Área a partir de R e h****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1/(Rh)",
+        "1/(R*h)",
+        "1/Rh"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1/(Rh)",
+          "1/(R*h)",
+          "1/Rh"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = \\frac{1}{\\left(R h\\right)}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área de troca térmica",
+      "área"
+    ]
+  },
+  {
+    "id": "phy-seed-0036",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Fluxo pela resistência convectiva****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT/R",
+        "Delta T/R",
+        "DT/R"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT/R",
+          "Delta T/R",
+          "DT/R"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\frac{\\Delta T}{R}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica",
+      "fluxo de calor por convecção"
+    ]
+  },
+  {
+    "id": "phy-seed-0037",
+    "categoria": "4. Convecção térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Diferença de temperatura convectiva****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qR",
+        "q*R",
+        "q R"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qR",
+          "q*R",
+          "q R"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = q R",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura entre superfície e fluido",
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0038",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Potência térmica emitida****\n****Símbolo/grandeza em foco: P****\n---\nComplete:\nP = [[1]]\n---\nUnidade de ****P****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "P",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "εσAT⁴",
+        "epsilon*sigma*A*T^4",
+        "eps sigma A T4"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "εσAT⁴",
+          "epsilon*sigma*A*T^4",
+          "eps sigma A T4"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[P]] = \\varepsilon\\sigma A T^{4}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica emitida",
+      "potência emitida"
+    ]
+  },
+  {
+    "id": "phy-seed-0039",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Constante de Stefan-Boltzmann****\n****Símbolo/grandeza em foco: σ****\n---\nComplete:\nσ = [[1]]\n---\nUnidade de ****σ****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "σ",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "5,6697×10⁻⁸",
+        "5.6697e-8",
+        "5,6697e-8",
+        "5.6697x10^-8"
+      ],
+      [
+        "W/(m²·K⁴)",
+        "W/(m2 K4)",
+        "W/m2K4"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "5,6697×10⁻⁸",
+          "5.6697e-8",
+          "5,6697e-8",
+          "5.6697x10^-8"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/(m²·K⁴)",
+          "W/(m2 K4)",
+          "W/m2K4"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\sigma = [[5,6697×10⁻⁸|5.6697e-8|5,6697e-8|5.6697x10^-8]]",
+    "fisica_unidades": [
+      "W/(m²·K⁴)",
+      "W/(m2 K4)",
+      "W/m2K4"
+    ],
+    "fisica_nomes": [
+      "constante de Stefan-Boltzmann"
+    ]
+  },
+  {
+    "id": "phy-seed-0040",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Intervalo físico da emissividade****\n****Símbolo/grandeza em foco: ε****\n---\nComplete:\nε = [[1]]\n---\nUnidade de ****ε****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "ε",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "0≤ε≤1",
+        "0<=epsilon<=1",
+        "0<=e<=1"
+      ],
+      [
+        "sem unidade",
+        "adimensional",
+        "1"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "0≤ε≤1",
+          "0<=epsilon<=1",
+          "0<=e<=1"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "sem unidade",
+          "adimensional",
+          "1"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\varepsilon = [[0≤ε≤1|0<=epsilon<=1|0<=e<=1]]",
+    "fisica_unidades": [
+      "sem unidade",
+      "adimensional",
+      "1"
+    ],
+    "fisica_nomes": [
+      "emissividade"
+    ]
+  },
+  {
+    "id": "phy-seed-0041",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Emissividade de corpo negro ideal****\n****Símbolo/grandeza em foco: ε****\n---\nComplete:\nε = [[1]]\n---\nUnidade de ****ε****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "ε",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1",
+        "1,0"
+      ],
+      [
+        "sem unidade",
+        "adimensional",
+        "1"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1",
+          "1,0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "sem unidade",
+          "adimensional",
+          "1"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\varepsilon = [[1|1,0]]",
+    "fisica_unidades": [
+      "sem unidade",
+      "adimensional",
+      "1"
+    ],
+    "fisica_nomes": [
+      "emissividade"
+    ]
+  },
+  {
+    "id": "phy-seed-0042",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Potência térmica líquida por radiação****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "εσA(T_f⁴−T_viz⁴)",
+        "epsilon sigma A (Tf^4-Tviz^4)",
+        "eps*sigma*A*(Tf4-Tviz4)"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "εσA(T_f⁴−T_viz⁴)",
+          "epsilon sigma A (Tf^4-Tviz^4)",
+          "eps*sigma*A*(Tf4-Tviz4)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q]] = \\varepsilon\\sigma A\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica líquida",
+      "potência térmica líquida por radiação"
+    ]
+  },
+  {
+    "id": "phy-seed-0043",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Potência emitida pelo corpo****\n****Símbolo/grandeza em foco: P_emitida****\n---\nComplete:\nP_emitida = [[1]]\n---\nUnidade de ****P_emitida****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "P_emitida",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "εσAT_f⁴",
+        "epsilon sigma A Tf^4",
+        "eps sigma A Tf4"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "εσAT_f⁴",
+          "epsilon sigma A Tf^4",
+          "eps sigma A Tf4"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[P_emitida]] = \\varepsilon\\sigma A T_f^{4}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica emitida",
+      "potência emitida"
+    ]
+  },
+  {
+    "id": "phy-seed-0044",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Potência absorvida da vizinhança****\n****Símbolo/grandeza em foco: P_absorvida****\n---\nComplete:\nP_absorvida = [[1]]\n---\nUnidade de ****P_absorvida****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "P_absorvida",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "εσAT_viz⁴",
+        "epsilon sigma A Tviz^4",
+        "eps sigma A Tviz4"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "εσAT_viz⁴",
+          "epsilon sigma A Tviz^4",
+          "eps sigma A Tviz4"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[P_absorvida]] = \\varepsilon\\sigma A T_{\\mathrm{viz}}^{4}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica absorvida",
+      "potência absorvida"
+    ]
+  },
+  {
+    "id": "phy-seed-0045",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Potência líquida perdida****\n****Símbolo/grandeza em foco: q_perdida****\n---\nComplete:\nq_perdida = [[1]]\n---\nUnidade de ****q_perdida****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "q_perdida",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "εσA(T_f⁴−T_viz⁴)",
+        "epsilon sigma A (Tf^4-Tviz^4)"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "εσA(T_f⁴−T_viz⁴)",
+          "epsilon sigma A (Tf^4-Tviz^4)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q_perdida]] = \\varepsilon\\sigma A\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica líquida perdida",
+      "potência líquida perdida"
+    ]
+  },
+  {
+    "id": "phy-seed-0046",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Potência líquida recebida****\n****Símbolo/grandeza em foco: q_recebida****\n---\nComplete:\nq_recebida = [[1]]\n---\nUnidade de ****q_recebida****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "q_recebida",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "εσA(T_viz⁴−T_f⁴)",
+        "epsilon sigma A (Tviz^4-Tf^4)"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "εσA(T_viz⁴−T_f⁴)",
+          "epsilon sigma A (Tviz^4-Tf^4)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q_recebida]] = \\varepsilon\\sigma A\\left(T_{\\mathrm{viz}}^{4}-T_f^{4}\\right)",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica líquida recebida",
+      "potência líquida recebida"
+    ]
+  },
+  {
+    "id": "phy-seed-0047",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Balanço de potência radiativa****\n****Símbolo/grandeza em foco: q_perdida****\n---\nComplete:\nq_perdida = [[1]]\n---\nUnidade de ****q_perdida****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "q_perdida",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "P_emitida−P_absorvida",
+        "Pemitida-Pabsorvida",
+        "P emitida - P absorvida"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "P_emitida−P_absorvida",
+          "Pemitida-Pabsorvida",
+          "P emitida - P absorvida"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q_perdida]] = P_{\\mathrm{emitida}}-P_{\\mathrm{absorvida}}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "potência térmica líquida perdida",
+      "potência líquida perdida"
+    ]
+  },
+  {
+    "id": "phy-seed-0048",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Lei de Wien****\n****Símbolo/grandeza em foco: λ_max·T****\n---\nComplete:\nλ_max·T = [[1]]\n---\nUnidade de ****λ_max·T****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "λ_max·T",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "2,898×10⁻³",
+        "2.898e-3",
+        "2,898e-3",
+        "2.898x10^-3"
+      ],
+      [
+        "m·K",
+        "m K",
+        "metro kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "2,898×10⁻³",
+          "2.898e-3",
+          "2,898e-3",
+          "2.898x10^-3"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m·K",
+          "m K",
+          "metro kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[λ_max·T|lambda max T]] = 2{,}898\\times10^{-3}",
+    "fisica_unidades": [
+      "m·K",
+      "m K",
+      "metro kelvin"
+    ],
+    "fisica_nomes": [
+      "produto do comprimento de onda de máxima emissão pela temperatura",
+      "constante de Wien"
+    ]
+  },
+  {
+    "id": "phy-seed-0049",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Comprimento de onda de máxima emissão****\n****Símbolo/grandeza em foco: λ_max****\n---\nComplete:\nλ_max = [[1]]\n---\nUnidade de ****λ_max****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "λ_max",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "(2,898×10⁻³)/T",
+        "2.898e-3/T",
+        "2,898e-3/T"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "(2,898×10⁻³)/T",
+          "2.898e-3/T",
+          "2,898e-3/T"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[λ_max|lambda max]] = \\frac{2{,}898\\times10^{-3}}{T}",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "comprimento de onda de máxima emissão",
+      "comprimento de onda máximo"
+    ]
+  },
+  {
+    "id": "phy-seed-0050",
+    "categoria": "5. Radiação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Temperatura pela lei de Wien****\n****Símbolo/grandeza em foco: T****\n---\nComplete:\nT = [[1]]\n---\nUnidade de ****T****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "T",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "(2,898×10⁻³)/λ_max",
+        "2.898e-3/lambda max",
+        "2,898e-3/lambda_max"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "(2,898×10⁻³)/λ_max",
+          "2.898e-3/lambda max",
+          "2,898e-3/lambda_max"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[T]] = \\frac{2{,}898\\times10^{-3}}{\\lambda_{\\max}}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "temperatura absoluta",
+      "temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0051",
+    "categoria": "6. Calor específico",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Calor sem mudança de estado****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "Q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "cmΔT",
+        "c*m*Delta T",
+        "c m DT"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "cmΔT",
+          "c*m*Delta T",
+          "c m DT"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Q]] = c m \\Delta T",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "quantidade de calor",
+      "calor"
+    ]
+  },
+  {
+    "id": "phy-seed-0052",
+    "categoria": "6. Calor específico",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Calor específico****\n****Símbolo/grandeza em foco: c****\n---\nComplete:\nc = [[1]]\n---\nUnidade de ****c****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "c",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Q/(mΔT)",
+        "Q/(m*Delta T)",
+        "Q/(m DT)"
+      ],
+      [
+        "J/(kg·K)",
+        "J/(kg K)",
+        "J/kgK",
+        "joule por quilograma kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Q/(mΔT)",
+          "Q/(m*Delta T)",
+          "Q/(m DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/(kg·K)",
+          "J/(kg K)",
+          "J/kgK",
+          "joule por quilograma kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[c]] = \\frac{Q}{\\left(m \\Delta T\\right)}",
+    "fisica_unidades": [
+      "J/(kg·K)",
+      "J/(kg K)",
+      "J/kgK",
+      "joule por quilograma kelvin"
+    ],
+    "fisica_nomes": [
+      "calor específico"
+    ]
+  },
+  {
+    "id": "phy-seed-0053",
+    "categoria": "6. Calor específico",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Massa no aquecimento/arrefecimento****\n****Símbolo/grandeza em foco: m****\n---\nComplete:\nm = [[1]]\n---\nUnidade de ****m****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "m",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Q/(cΔT)",
+        "Q/(c*Delta T)",
+        "Q/(c DT)"
+      ],
+      [
+        "kg",
+        "quilograma",
+        "quilogramas"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Q/(cΔT)",
+          "Q/(c*Delta T)",
+          "Q/(c DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "kg",
+          "quilograma",
+          "quilogramas"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[m]] = \\frac{Q}{\\left(c \\Delta T\\right)}",
+    "fisica_unidades": [
+      "kg",
+      "quilograma",
+      "quilogramas"
+    ],
+    "fisica_nomes": [
+      "massa"
+    ]
+  },
+  {
+    "id": "phy-seed-0054",
+    "categoria": "6. Calor específico",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Variação de temperatura****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Q/(cm)",
+        "Q/(c*m)",
+        "Q/cm"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Q/(cm)",
+          "Q/(c*m)",
+          "Q/cm"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = \\frac{Q}{\\left(c m\\right)}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "variação da temperatura",
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0055",
+    "categoria": "6. Calor específico",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Calor específico aproximado da água líquida****\n****Símbolo/grandeza em foco: c_água****\n---\nComplete:\nc_água = [[1]]\n---\nUnidade de ****c_água****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "c_água",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "4184",
+        "4184,0"
+      ],
+      [
+        "J/(kg·K)",
+        "J/(kg K)",
+        "J/kgK",
+        "joule por quilograma kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "4184",
+          "4184,0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/(kg·K)",
+          "J/(kg K)",
+          "J/kgK",
+          "joule por quilograma kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "c_{\\mathrm{água}} = [[4184|4184,0]]",
+    "fisica_unidades": [
+      "J/(kg·K)",
+      "J/(kg K)",
+      "J/kgK",
+      "joule por quilograma kelvin"
+    ],
+    "fisica_nomes": [
+      "calor específico da água líquida",
+      "calor específico da água"
+    ]
+  },
+  {
+    "id": "phy-seed-0056",
+    "categoria": "6. Calor específico",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Calor específico aproximado do gelo****\n****Símbolo/grandeza em foco: c_gelo****\n---\nComplete:\nc_gelo = [[1]]\n---\nUnidade de ****c_gelo****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "c_gelo",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "2100",
+        "2100,0"
+      ],
+      [
+        "J/(kg·K)",
+        "J/(kg K)",
+        "J/kgK",
+        "joule por quilograma kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "2100",
+          "2100,0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/(kg·K)",
+          "J/(kg K)",
+          "J/kgK",
+          "joule por quilograma kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "c_{\\mathrm{gelo}} = [[2100|2100,0]]",
+    "fisica_unidades": [
+      "J/(kg·K)",
+      "J/(kg K)",
+      "J/kgK",
+      "joule por quilograma kelvin"
+    ],
+    "fisica_nomes": [
+      "calor específico do gelo"
+    ]
+  },
+  {
+    "id": "phy-seed-0057",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Calor numa mudança de estado****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "Q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mλ",
+        "m*lambda",
+        "m lambda"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mλ",
+          "m*lambda",
+          "m lambda"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Q]] = m \\lambda",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "quantidade de calor",
+      "calor"
+    ]
+  },
+  {
+    "id": "phy-seed-0058",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Massa que muda de estado****\n****Símbolo/grandeza em foco: m****\n---\nComplete:\nm = [[1]]\n---\nUnidade de ****m****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "m",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Q/λ",
+        "Q/lambda"
+      ],
+      [
+        "kg",
+        "quilograma",
+        "quilogramas"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Q/λ",
+          "Q/lambda"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "kg",
+          "quilograma",
+          "quilogramas"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[m]] = \\frac{Q}{\\lambda}",
+    "fisica_unidades": [
+      "kg",
+      "quilograma",
+      "quilogramas"
+    ],
+    "fisica_nomes": [
+      "massa"
+    ]
+  },
+  {
+    "id": "phy-seed-0059",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Calor latente específico****\n****Símbolo/grandeza em foco: λ****\n---\nComplete:\nλ = [[1]]\n---\nUnidade de ****λ****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "λ",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Q/m"
+      ],
+      [
+        "J/kg",
+        "joule por quilograma"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Q/m"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/kg",
+          "joule por quilograma"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[λ|lambda]] = \\frac{Q}{m}",
+    "fisica_unidades": [
+      "J/kg",
+      "joule por quilograma"
+    ],
+    "fisica_nomes": [
+      "calor latente específico",
+      "calor latente"
+    ]
+  },
+  {
+    "id": "phy-seed-0060",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Calor latente de fusão do gelo****\n****Símbolo/grandeza em foco: λ_gelo****\n---\nComplete:\nλ_gelo = [[1]]\n---\nUnidade de ****λ_gelo****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "λ_gelo",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "3,34×10⁵",
+        "3.34e5",
+        "3,34e5",
+        "334000"
+      ],
+      [
+        "J/kg",
+        "joule por quilograma"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "3,34×10⁵",
+          "3.34e5",
+          "3,34e5",
+          "334000"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/kg",
+          "joule por quilograma"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\lambda_{\\mathrm{gelo}} = [[3,34×10⁵|3.34e5|3,34e5|334000]]",
+    "fisica_unidades": [
+      "J/kg",
+      "joule por quilograma"
+    ],
+    "fisica_nomes": [
+      "calor latente de fusão do gelo",
+      "calor latente específico do gelo"
+    ]
+  },
+  {
+    "id": "phy-seed-0061",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Relação energia-potência na fusão****\n****Símbolo/grandeza em foco: mλ****\n---\nComplete:\nmλ = [[1]]\n---\nUnidade de ****mλ****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "mλ",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qΔt",
+        "q*Delta t",
+        "q Dt"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qΔt",
+          "q*Delta t",
+          "q Dt"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[mλ|m lambda]] = q\\Delta t",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "quantidade de calor de mudança de estado",
+      "energia de mudança de estado"
+    ]
+  },
+  {
+    "id": "phy-seed-0062",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Massa de gelo que derrete****\n****Símbolo/grandeza em foco: m****\n---\nComplete:\nm = [[1]]\n---\nUnidade de ****m****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "m",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "qΔt/λ",
+        "q*Delta t/lambda",
+        "q Dt/lambda"
+      ],
+      [
+        "kg",
+        "quilograma",
+        "quilogramas"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "qΔt/λ",
+          "q*Delta t/lambda",
+          "q Dt/lambda"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "kg",
+          "quilograma",
+          "quilogramas"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[m]] = \\frac{q \\Delta t}{\\lambda}",
+    "fisica_unidades": [
+      "kg",
+      "quilograma",
+      "quilogramas"
+    ],
+    "fisica_nomes": [
+      "massa de gelo que derrete",
+      "massa"
+    ]
+  },
+  {
+    "id": "phy-seed-0063",
+    "categoria": "6. Calor latente",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Tempo necessário para a fusão****\n****Símbolo/grandeza em foco: Δt****\n---\nComplete:\nΔt = [[1]]\n---\nUnidade de ****Δt****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "Δt",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "mλ/q",
+        "m*lambda/q",
+        "m lambda/q"
+      ],
+      [
+        "s",
+        "segundo",
+        "segundos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "mλ/q",
+          "m*lambda/q",
+          "m lambda/q"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "s",
+          "segundo",
+          "segundos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Δt|Delta t]] = \\frac{m \\lambda}{q}",
+    "fisica_unidades": [
+      "s",
+      "segundo",
+      "segundos"
+    ],
+    "fisica_nomes": [
+      "intervalo de tempo",
+      "tempo"
+    ]
+  },
+  {
+    "id": "phy-seed-0064",
+    "categoria": "7. Dilatação térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Dilatação linear****\n****Símbolo/grandeza em foco: Δl****\n---\nComplete:\nΔl = [[1]]\n---\nUnidade de ****Δl****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "Δl",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "lαΔT",
+        "l*alpha*Delta T",
+        "l alpha DT"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "lαΔT",
+          "l*alpha*Delta T",
+          "l alpha DT"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Δl|Delta l]] = l\\alpha\\Delta T",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "variação do comprimento",
+      "dilatação linear"
+    ]
+  },
+  {
+    "id": "phy-seed-0065",
+    "categoria": "7. Dilatação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Comprimento final****\n****Símbolo/grandeza em foco: l_f****\n---\nComplete:\nl_f = [[1]]\n---\nUnidade de ****l_f****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "l_f",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "l_i+Δl",
+        "li+Delta l",
+        "li+Dl"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "l_i+Δl",
+          "li+Delta l",
+          "li+Dl"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[l_f]] = l_i+\\Delta l",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "comprimento final"
+    ]
+  },
+  {
+    "id": "phy-seed-0066",
+    "categoria": "7. Dilatação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Comprimento final direto****\n****Símbolo/grandeza em foco: l_f****\n---\nComplete:\nl_f = [[1]]\n---\nUnidade de ****l_f****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "l_f",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "l_i(1+αΔT)",
+        "li*(1+alpha*Delta T)",
+        "li(1+alpha DT)"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "l_i(1+αΔT)",
+          "li*(1+alpha*Delta T)",
+          "li(1+alpha DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[l_f]] = l_i\\left(1+\\alpha\\Delta T\\right)",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "comprimento final"
+    ]
+  },
+  {
+    "id": "phy-seed-0067",
+    "categoria": "7. Dilatação térmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Dilatação volumétrica****\n****Símbolo/grandeza em foco: ΔV****\n---\nComplete:\nΔV = [[1]]\n---\nUnidade de ****ΔV****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "ΔV",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "VβΔT",
+        "V*beta*Delta T",
+        "V beta DT"
+      ],
+      [
+        "m³",
+        "m3",
+        "metro cubico",
+        "metros cubicos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "VβΔT",
+          "V*beta*Delta T",
+          "V beta DT"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m³",
+          "m3",
+          "metro cubico",
+          "metros cubicos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔV|Delta V]] = V\\beta\\Delta T",
+    "fisica_unidades": [
+      "m³",
+      "m3",
+      "metro cubico",
+      "metros cubicos"
+    ],
+    "fisica_nomes": [
+      "variação do volume",
+      "dilatação volumétrica"
+    ]
+  },
+  {
+    "id": "phy-seed-0068",
+    "categoria": "7. Dilatação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Volume final****\n****Símbolo/grandeza em foco: V_f****\n---\nComplete:\nV_f = [[1]]\n---\nUnidade de ****V_f****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "V_f",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "V_i+ΔV",
+        "Vi+Delta V",
+        "Vi+DV"
+      ],
+      [
+        "m³",
+        "m3",
+        "metro cubico",
+        "metros cubicos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "V_i+ΔV",
+          "Vi+Delta V",
+          "Vi+DV"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m³",
+          "m3",
+          "metro cubico",
+          "metros cubicos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[V_f]] = V_i+\\Delta V",
+    "fisica_unidades": [
+      "m³",
+      "m3",
+      "metro cubico",
+      "metros cubicos"
+    ],
+    "fisica_nomes": [
+      "volume final"
+    ]
+  },
+  {
+    "id": "phy-seed-0069",
+    "categoria": "7. Dilatação térmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Volume final direto****\n****Símbolo/grandeza em foco: V_f****\n---\nComplete:\nV_f = [[1]]\n---\nUnidade de ****V_f****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "V_f",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "V_i(1+βΔT)",
+        "Vi*(1+beta*Delta T)",
+        "Vi(1+beta DT)"
+      ],
+      [
+        "m³",
+        "m3",
+        "metro cubico",
+        "metros cubicos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "V_i(1+βΔT)",
+          "Vi*(1+beta*Delta T)",
+          "Vi(1+beta DT)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m³",
+          "m3",
+          "metro cubico",
+          "metros cubicos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[V_f]] = V_i\\left(1+\\beta\\Delta T\\right)",
+    "fisica_unidades": [
+      "m³",
+      "m3",
+      "metro cubico",
+      "metros cubicos"
+    ],
+    "fisica_nomes": [
+      "volume final"
+    ]
+  },
+  {
+    "id": "phy-seed-0070",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "✅ ****Original — Variação da energia interna****\n****Símbolo/grandeza em foco: ΔE_int****\n---\nComplete:\nΔE_int = [[1]]\n---\nUnidade de ****ΔE_int****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "original",
+    "fisica_foco": "ΔE_int",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Q+W",
+        "Q + W"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Q+W",
+          "Q + W"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔE_int|Delta E_int]] = Q+W",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "variação da energia interna",
+      "variação de energia interna"
+    ]
+  },
+  {
+    "id": "phy-seed-0071",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Calor recebido****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "Q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔE_int−W",
+        "Delta E int-W",
+        "DEint-W"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔE_int−W",
+          "Delta E int-W",
+          "DEint-W"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[Q]] = \\Delta E_{\\mathrm{int}}-W",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "calor recebido pelo sistema",
+      "calor recebido"
+    ]
+  },
+  {
+    "id": "phy-seed-0072",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "🔵 ****Derivada — Trabalho sobre o sistema****\n****Símbolo/grandeza em foco: W****\n---\nComplete:\nW = [[1]]\n---\nUnidade de ****W****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "W",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔE_int−Q",
+        "Delta E int-Q",
+        "DEint-Q"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔE_int−Q",
+          "Delta E int-Q",
+          "DEint-Q"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[W]] = \\Delta E_{\\mathrm{int}}-Q",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "trabalho realizado sobre o sistema",
+      "trabalho sobre o sistema"
+    ]
+  },
+  {
+    "id": "phy-seed-0073",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "± ****Sinais — Sinal do calor recebido****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "sinais",
+    "fisica_foco": "Q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        ">0",
+        "positivo",
+        "Q>0"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          ">0",
+          "positivo",
+          "Q>0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "Q = [[>0|positivo|Q>0]]",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "calor recebido pelo sistema",
+      "calor recebido"
+    ]
+  },
+  {
+    "id": "phy-seed-0074",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "± ****Sinais — Sinal do calor perdido****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "sinais",
+    "fisica_foco": "Q",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "<0",
+        "negativo",
+        "Q<0"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "<0",
+          "negativo",
+          "Q<0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "Q = [[<0|negativo|Q<0]]",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "calor perdido pelo sistema",
+      "calor perdido"
+    ]
+  },
+  {
+    "id": "phy-seed-0075",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "± ****Sinais — Trabalho realizado sobre o sistema****\n****Símbolo/grandeza em foco: W****\n---\nComplete:\nW = [[1]]\n---\nUnidade de ****W****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "sinais",
+    "fisica_foco": "W",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        ">0",
+        "positivo",
+        "W>0"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          ">0",
+          "positivo",
+          "W>0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "W = [[>0|positivo|W>0]]",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "trabalho realizado sobre o sistema",
+      "trabalho sobre o sistema"
+    ]
+  },
+  {
+    "id": "phy-seed-0076",
+    "categoria": "8. Primeira lei da termodinâmica",
+    "tipo": "fill",
+    "pergunta": "± ****Sinais — Trabalho realizado pelo sistema****\n****Símbolo/grandeza em foco: W****\n---\nComplete:\nW = [[1]]\n---\nUnidade de ****W****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "sinais",
+    "fisica_foco": "W",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "<0",
+        "negativo",
+        "W<0"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "<0",
+          "negativo",
+          "W<0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "W = [[<0|negativo|W<0]]",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "trabalho realizado pelo sistema",
+      "trabalho pelo sistema"
+    ]
+  },
+  {
+    "id": "phy-seed-0077",
+    "categoria": "9. Fórmulas geométricas",
+    "tipo": "fill",
+    "pergunta": "📐 ****Geometria — Área de um retângulo****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "L·l",
+        "L*l",
+        "L vezes l"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "L·l",
+          "L*l",
+          "L vezes l"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = L \\, l",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área do retângulo",
+      "área"
+    ]
+  },
+  {
+    "id": "phy-seed-0078",
+    "categoria": "9. Fórmulas geométricas",
+    "tipo": "fill",
+    "pergunta": "📐 ****Geometria — Área total de um cubo****\n****Símbolo/grandeza em foco: A_total****\n---\nComplete:\nA_total = [[1]]\n---\nUnidade de ****A_total****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "A_total",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "6L²",
+        "6*L^2",
+        "6 L2"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "6L²",
+          "6*L^2",
+          "6 L2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A_total]] = 6 L^{2}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área total do cubo",
+      "área total"
+    ]
+  },
+  {
+    "id": "phy-seed-0079",
+    "categoria": "9. Fórmulas geométricas",
+    "tipo": "fill",
+    "pergunta": "📐 ****Geometria — Área de uma face do cubo****\n****Símbolo/grandeza em foco: A_face****\n---\nComplete:\nA_face = [[1]]\n---\nUnidade de ****A_face****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "A_face",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "A_total/6",
+        "Atotal/6",
+        "A total/6"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "A_total/6",
+          "Atotal/6",
+          "A total/6"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A_face]] = \\frac{A_{\\mathrm{total}}}{6}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área de uma face do cubo",
+      "área de uma face"
+    ]
+  },
+  {
+    "id": "phy-seed-0080",
+    "categoria": "9. Fórmulas geométricas",
+    "tipo": "fill",
+    "pergunta": "📐 ****Geometria — Área de um círculo****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "πr²",
+        "pi*r^2",
+        "pi r2"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "πr²",
+          "pi*r^2",
+          "pi r2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = \\pi r^{2}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área do círculo",
+      "área"
+    ]
+  },
+  {
+    "id": "phy-seed-0081",
+    "categoria": "9. Fórmulas geométricas",
+    "tipo": "fill",
+    "pergunta": "📐 ****Geometria — Área superficial de uma esfera****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "A",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "4πr²",
+        "4*pi*r^2",
+        "4 pi r2"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "4πr²",
+          "4*pi*r^2",
+          "4 pi r2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A]] = 4\\pi r^{2}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área superficial da esfera",
+      "área superficial"
+    ]
+  },
+  {
+    "id": "phy-seed-0082",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Celsius para kelvin****\n****Símbolo/grandeza em foco: T(K)****\n---\nComplete:\nT(K) = [[1]]\n---\nUnidade de ****T(K)****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "T(K)",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "t(°C)+273,15",
+        "t+273.15",
+        "t(C)+273,15"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "t(°C)+273,15",
+          "t+273.15",
+          "t(C)+273,15"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "T(\\mathrm{K}) = [[t(°C)+273,15|t+273.15|t(C)+273,15]]",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "temperatura em kelvin",
+      "temperatura absoluta"
+    ]
+  },
+  {
+    "id": "phy-seed-0083",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Kelvin para Celsius****\n****Símbolo/grandeza em foco: t(°C)****\n---\nComplete:\nt(°C) = [[1]]\n---\nUnidade de ****t(°C)****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "t(°C)",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "T(K)−273,15",
+        "T-273.15",
+        "T(K)-273,15"
+      ],
+      [
+        "°C",
+        "C",
+        "graus Celsius"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "T(K)−273,15",
+          "T-273.15",
+          "T(K)-273,15"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "°C",
+          "C",
+          "graus Celsius"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "t(^{\\circ}\\mathrm{C}) = [[T(K)−273,15|T-273.15|T(K)-273,15]]",
+    "fisica_unidades": [
+      "°C",
+      "C",
+      "graus Celsius"
+    ],
+    "fisica_nomes": [
+      "temperatura em graus Celsius",
+      "temperatura Celsius"
+    ]
+  },
+  {
+    "id": "phy-seed-0084",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Diferença de temperatura****\n****Símbolo/grandeza em foco: 1 K****\n---\nComplete:\n1 K = [[1]]\n---\nUnidade de ****1 K****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 K",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1",
+        "1,0"
+      ],
+      [
+        "°C",
+        "C",
+        "grau Celsius"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1",
+          "1,0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "°C",
+          "C",
+          "grau Celsius"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{K} = [[1|1,0]]",
+    "fisica_unidades": [
+      "°C",
+      "C",
+      "grau Celsius"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura de um kelvin",
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0085",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Centímetro para metro****\n****Símbolo/grandeza em foco: 1 cm****\n---\nComplete:\n1 cm = [[1]]\n---\nUnidade de ****1 cm****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 cm",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "0,01",
+        "0.01"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "0,01",
+          "0.01"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{cm} = [[0,01|0.01]]",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "centímetro"
+    ]
+  },
+  {
+    "id": "phy-seed-0086",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Milímetro para metro****\n****Símbolo/grandeza em foco: 1 mm****\n---\nComplete:\n1 mm = [[1]]\n---\nUnidade de ****1 mm****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 mm",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "0,001",
+        "0.001"
+      ],
+      [
+        "m",
+        "metro",
+        "metros"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "0,001",
+          "0.001"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m",
+          "metro",
+          "metros"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{mm} = [[0,001|0.001]]",
+    "fisica_unidades": [
+      "m",
+      "metro",
+      "metros"
+    ],
+    "fisica_nomes": [
+      "milímetro"
+    ]
+  },
+  {
+    "id": "phy-seed-0087",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Centímetro quadrado para metro quadrado****\n****Símbolo/grandeza em foco: 1 cm²****\n---\nComplete:\n1 cm² = [[1]]\n---\nUnidade de ****1 cm²****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 cm²",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "10⁻⁴",
+        "1e-4",
+        "0.0001",
+        "10^-4"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "10⁻⁴",
+          "1e-4",
+          "0.0001",
+          "10^-4"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{cm}^2 = [[10⁻⁴|1e-4|0.0001|10^-4]]",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "centímetro quadrado"
+    ]
+  },
+  {
+    "id": "phy-seed-0088",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Grama para quilograma****\n****Símbolo/grandeza em foco: 1 g****\n---\nComplete:\n1 g = [[1]]\n---\nUnidade de ****1 g****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 g",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "0,001",
+        "0.001"
+      ],
+      [
+        "kg",
+        "quilograma"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "0,001",
+          "0.001"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "kg",
+          "quilograma"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{g} = [[0,001|0.001]]",
+    "fisica_unidades": [
+      "kg",
+      "quilograma"
+    ],
+    "fisica_nomes": [
+      "grama"
+    ]
+  },
+  {
+    "id": "phy-seed-0089",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Minuto para segundo****\n****Símbolo/grandeza em foco: 1 min****\n---\nComplete:\n1 min = [[1]]\n---\nUnidade de ****1 min****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 min",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "60"
+      ],
+      [
+        "s",
+        "segundo",
+        "segundos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "60"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "s",
+          "segundo",
+          "segundos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{min} = [[60]]",
+    "fisica_unidades": [
+      "s",
+      "segundo",
+      "segundos"
+    ],
+    "fisica_nomes": [
+      "minuto"
+    ]
+  },
+  {
+    "id": "phy-seed-0090",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Hora para segundo****\n****Símbolo/grandeza em foco: 1 h****\n---\nComplete:\n1 h = [[1]]\n---\nUnidade de ****1 h****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 h",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "3600"
+      ],
+      [
+        "s",
+        "segundo",
+        "segundos"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "3600"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "s",
+          "segundo",
+          "segundos"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{h} = [[3600]]",
+    "fisica_unidades": [
+      "s",
+      "segundo",
+      "segundos"
+    ],
+    "fisica_nomes": [
+      "hora"
+    ]
+  },
+  {
+    "id": "phy-seed-0091",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Caloria para joule****\n****Símbolo/grandeza em foco: 1 cal****\n---\nComplete:\n1 cal = [[1]]\n---\nUnidade de ****1 cal****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 cal",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "4,184",
+        "4.184"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "4,184",
+          "4.184"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{cal} = [[4,184|4.184]]",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "caloria"
+    ]
+  },
+  {
+    "id": "phy-seed-0092",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Quilocaloria para joule****\n****Símbolo/grandeza em foco: 1 kcal****\n---\nComplete:\n1 kcal = [[1]]\n---\nUnidade de ****1 kcal****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 kcal",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "4184"
+      ],
+      [
+        "J",
+        "joule",
+        "joules"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "4184"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J",
+          "joule",
+          "joules"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{kcal} = [[4184]]",
+    "fisica_unidades": [
+      "J",
+      "joule",
+      "joules"
+    ],
+    "fisica_nomes": [
+      "quilocaloria"
+    ]
+  },
+  {
+    "id": "phy-seed-0093",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🔁 ****Conversão — Definição do watt****\n****Símbolo/grandeza em foco: 1 W****\n---\nComplete:\n1 W = [[1]]\n---\nUnidade de ****1 W****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "1 W",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1",
+        "1,0"
+      ],
+      [
+        "J/s",
+        "joule por segundo"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1",
+          "1,0"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/s",
+          "joule por segundo"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "1\\,\\mathrm{W} = [[1|1,0]]",
+    "fisica_unidades": [
+      "J/s",
+      "joule por segundo"
+    ],
+    "fisica_nomes": [
+      "watt",
+      "unidade de potência"
+    ]
+  },
+  {
+    "id": "phy-seed-0094",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Constante de Stefan-Boltzmann (memorização)****\n****Símbolo/grandeza em foco: σ****\n---\nComplete:\nσ = [[1]]\n---\nUnidade de ****σ****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "σ",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "5,6697×10⁻⁸",
+        "5.6697e-8",
+        "5,6697e-8"
+      ],
+      [
+        "W/(m²·K⁴)",
+        "W/(m2 K4)",
+        "W/m2K4"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "5,6697×10⁻⁸",
+          "5.6697e-8",
+          "5,6697e-8"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W/(m²·K⁴)",
+          "W/(m2 K4)",
+          "W/m2K4"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\sigma = [[5,6697×10⁻⁸|5.6697e-8|5,6697e-8]]",
+    "fisica_unidades": [
+      "W/(m²·K⁴)",
+      "W/(m2 K4)",
+      "W/m2K4"
+    ],
+    "fisica_nomes": [
+      "constante de Stefan-Boltzmann"
+    ]
+  },
+  {
+    "id": "phy-seed-0095",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Constante de Wien (memorização)****\n****Símbolo/grandeza em foco: b****\n---\nComplete:\nb = [[1]]\n---\nUnidade de ****b****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "b",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "2,898×10⁻³",
+        "2.898e-3",
+        "2,898e-3"
+      ],
+      [
+        "m·K",
+        "m K",
+        "metro kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "2,898×10⁻³",
+          "2.898e-3",
+          "2,898e-3"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m·K",
+          "m K",
+          "metro kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "b = [[2,898×10⁻³|2.898e-3|2,898e-3]]",
+    "fisica_unidades": [
+      "m·K",
+      "m K",
+      "metro kelvin"
+    ],
+    "fisica_nomes": [
+      "constante de Wien"
+    ]
+  },
+  {
+    "id": "phy-seed-0096",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Calor latente de fusão do gelo (memorização)****\n****Símbolo/grandeza em foco: λ_gelo****\n---\nComplete:\nλ_gelo = [[1]]\n---\nUnidade de ****λ_gelo****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "λ_gelo",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "3,34×10⁵",
+        "3.34e5",
+        "334000"
+      ],
+      [
+        "J/kg",
+        "joule por quilograma"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "3,34×10⁵",
+          "3.34e5",
+          "334000"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "J/kg",
+          "joule por quilograma"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\lambda_{\\mathrm{gelo}} = [[3,34×10⁵|3.34e5|334000]]",
+    "fisica_unidades": [
+      "J/kg",
+      "joule por quilograma"
+    ],
+    "fisica_nomes": [
+      "calor latente de fusão do gelo",
+      "calor latente específico do gelo"
+    ]
+  },
+  {
+    "id": "phy-seed-0097",
+    "categoria": "10. Conversões e valores",
+    "tipo": "fill",
+    "pergunta": "🟠 ****Referência — Emissividade de corpo negro (memorização)****\n****Símbolo/grandeza em foco: ε****\n---\nComplete:\nε = [[1]]\n---\nUnidade de ****ε****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "referência",
+    "fisica_foco": "ε",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "1"
+      ],
+      [
+        "sem unidade",
+        "adimensional",
+        "1"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "1"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "sem unidade",
+          "adimensional",
+          "1"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "\\varepsilon = [[1]]",
+    "fisica_unidades": [
+      "sem unidade",
+      "adimensional",
+      "1"
+    ],
+    "fisica_nomes": [
+      "emissividade"
+    ]
+  },
+  {
+    "id": "phy-seed-0098",
+    "categoria": "13. Caixa: madeira + poliuretano",
+    "tipo": "fill",
+    "pergunta": "📐 ****Geometria — Área de uma face****\n****Símbolo/grandeza em foco: A_face****\n---\nComplete:\nA_face = [[1]]\n---\nUnidade de ****A_face****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "A_face",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "A_total/6",
+        "Atotal/6"
+      ],
+      [
+        "m²",
+        "m2",
+        "metro quadrado",
+        "metros quadrados"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "A_total/6",
+          "Atotal/6"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "m²",
+          "m2",
+          "metro quadrado",
+          "metros quadrados"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[A_face]] = \\frac{A_{\\mathrm{total}}}{6}",
+    "fisica_unidades": [
+      "m²",
+      "m2",
+      "metro quadrado",
+      "metros quadrados"
+    ],
+    "fisica_nomes": [
+      "área de uma face do cubo",
+      "área de uma face"
+    ]
+  },
+  {
+    "id": "phy-seed-0099",
+    "categoria": "13. Caixa: madeira + poliuretano",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Resistência térmica da madeira****\n****Símbolo/grandeza em foco: R_m****\n---\nComplete:\nR_m = [[1]]\n---\nUnidade de ****R_m****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "R_m",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Δx_m/(k_mA_face)",
+        "Dx_m/(k_m*A_face)",
+        "Delta x m/(k m A face)"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Δx_m/(k_mA_face)",
+          "Dx_m/(k_m*A_face)",
+          "Delta x m/(k m A face)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R_m]] = \\frac{\\Delta x_m}{k_m A_{\\mathrm{face}}}",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica da madeira",
+      "resistência da madeira"
+    ]
+  },
+  {
+    "id": "phy-seed-0100",
+    "categoria": "13. Caixa: madeira + poliuretano",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Resistência térmica do poliuretano****\n****Símbolo/grandeza em foco: R_p****\n---\nComplete:\nR_p = [[1]]\n---\nUnidade de ****R_p****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "R_p",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "Δx_p/(k_pA_face)",
+        "Dx_p/(k_p*A_face)",
+        "Delta x p/(k p A face)"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "Δx_p/(k_pA_face)",
+          "Dx_p/(k_p*A_face)",
+          "Delta x p/(k p A face)"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R_p]] = \\frac{\\Delta x_p}{k_p A_{\\mathrm{face}}}",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica do poliuretano",
+      "resistência do poliuretano"
+    ]
+  },
+  {
+    "id": "phy-seed-0101",
+    "categoria": "13. Caixa: madeira + poliuretano",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Resistência equivalente das duas camadas****\n****Símbolo/grandeza em foco: R_eq****\n---\nComplete:\nR_eq = [[1]]\n---\nUnidade de ****R_eq****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "R_eq",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "R_m+R_p",
+        "Rm+Rp",
+        "R m + R p"
+      ],
+      [
+        "K/W",
+        "K por W",
+        "kelvin por watt"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "R_m+R_p",
+          "Rm+Rp",
+          "R m + R p"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K/W",
+          "K por W",
+          "kelvin por watt"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[R_eq]] = R_m+R_p",
+    "fisica_unidades": [
+      "K/W",
+      "K por W",
+      "kelvin por watt"
+    ],
+    "fisica_nomes": [
+      "resistência térmica equivalente",
+      "resistência equivalente"
+    ]
+  },
+  {
+    "id": "phy-seed-0102",
+    "categoria": "13. Caixa: madeira + poliuretano",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Diferença de temperatura exterior-interior****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "ΔT",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "T_ext−T_int",
+        "Text-Tint",
+        "T ext - T int"
+      ],
+      [
+        "K",
+        "kelvin"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "T_ext−T_int",
+          "Text-Tint",
+          "T ext - T int"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "K",
+          "kelvin"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[ΔT|Delta T]] = T_{\\mathrm{ext}}-T_{\\mathrm{int}}",
+    "fisica_unidades": [
+      "K",
+      "kelvin"
+    ],
+    "fisica_nomes": [
+      "diferença de temperatura exterior-interior",
+      "diferença de temperatura"
+    ]
+  },
+  {
+    "id": "phy-seed-0103",
+    "categoria": "13. Caixa: madeira + poliuretano",
+    "tipo": "fill",
+    "pergunta": "🧱 ****Regime estacionário — Fluxo de calor através de uma face****\n****Símbolo/grandeza em foco: q_face****\n---\nComplete:\nq_face = [[1]]\n---\nUnidade de ****q_face****: [[2]]",
+    "grupo": "fisica",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "q_face",
+    "explicacao": "",
+    "imagem": "",
+    "respostas": [
+      [
+        "ΔT/R_eq",
+        "Delta T/R eq",
+        "DT/Req"
+      ],
+      [
+        "W",
+        "watt",
+        "watts"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "ΔT/R_eq",
+          "Delta T/R eq",
+          "DT/Req"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "W",
+          "watt",
+          "watts"
+        ]
+      }
+    ],
+    "fisica_formula_latex": "[[q_face]] = \\frac{\\Delta T}{R_{\\mathrm{eq}}}",
+    "fisica_unidades": [
+      "W",
+      "watt",
+      "watts"
+    ],
+    "fisica_nomes": [
+      "fluxo de calor através de uma face",
+      "fluxo de calor por face"
+    ]
+  }
+]

@@ -21,6 +21,901 @@ let practiceCorrect = 0;
 let practiceAnswered = 0;
 let currentPracticeChoiceOrder = [];
 
+let croatianPendingIds=[];
+let croatianCorrect=0;
+let croatianAnswered=0;
+let currentCroatianId=null;
+let previousCroatianId=null;
+let currentCroatianChoiceOrder=[];
+let croatianMasteredIds=new Set();
+const CROATIAN_PROGRESS_KEY='codigoEstrada.croatianProgress.v1';
+
+let physicsPendingIds=[];
+let physicsCorrect=0;
+let physicsAnswered=0;
+let currentPhysicsId=null;
+let previousPhysicsId=null;
+let currentPhysicsChoiceOrder=[];
+let physicsMasteredIds=new Set();
+const PHYSICS_PROGRESS_KEY='codigoEstrada.physicsProgress.v1';
+
+const PHYSICS_SEED_FORMULAS={"phy-seed-0001":{"formula":"[[q]] = \\frac{\\Delta Q}{\\Delta t}","units":["W","watt","watts"],"kind":"original","focus":"q"},"phy-seed-0002":{"formula":"[[ΔQ|Delta Q]] = q \\Delta t","units":["J","joule","joules"],"kind":"derivada","focus":"ΔQ"},"phy-seed-0003":{"formula":"[[Δt|Delta t]] = \\frac{\\Delta Q}{q}","units":["s","segundo","segundos"],"kind":"derivada","focus":"Δt"},"phy-seed-0004":{"formula":"[[q]] = \\frac{k A \\Delta T}{\\Delta x}","units":["W","watt","watts"],"kind":"original","focus":"q"},"phy-seed-0005":{"formula":"[[ΔT|Delta T]] = \\frac{q \\Delta x}{\\left(k A\\right)}","units":["K","kelvin"],"kind":"derivada","focus":"ΔT"},"phy-seed-0006":{"formula":"[[k]] = \\frac{q \\Delta x}{\\left(A \\Delta T\\right)}","units":["W/(m·K)","W/(m K)","W/mK","watt por metro kelvin"],"kind":"derivada","focus":"k"},"phy-seed-0007":{"formula":"[[A]] = \\frac{q \\Delta x}{\\left(k \\Delta T\\right)}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"derivada","focus":"A"},"phy-seed-0008":{"formula":"[[Δx|Delta x]] = \\frac{k A \\Delta T}{q}","units":["m","metro","metros"],"kind":"derivada","focus":"Δx"},"phy-seed-0009":{"formula":"[[R]] = \\frac{\\Delta x}{\\left(k A\\right)}","units":["K/W","K por W","kelvin por watt"],"kind":"original","focus":"R"},"phy-seed-0010":{"formula":"[[Δx|Delta x]] = R k A","units":["m","metro","metros"],"kind":"derivada","focus":"Δx"},"phy-seed-0011":{"formula":"[[k]] = \\frac{\\Delta x}{\\left(R A\\right)}","units":["W/(m·K)","W/(m K)","W/mK","watt por metro kelvin"],"kind":"derivada","focus":"k"},"phy-seed-0012":{"formula":"[[A]] = \\frac{\\Delta x}{\\left(R k\\right)}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"derivada","focus":"A"},"phy-seed-0013":{"formula":"[[q]] = \\frac{\\Delta T}{R}","units":["W","watt","watts"],"kind":"derivada","focus":"q"},"phy-seed-0014":{"formula":"[[ΔT|Delta T]] = q R","units":["K","kelvin"],"kind":"derivada","focus":"ΔT"},"phy-seed-0015":{"formula":"[[R]] = \\frac{\\Delta T}{q}","units":["K/W","K por W","kelvin por watt"],"kind":"derivada","focus":"R"},"phy-seed-0016":{"formula":"[[ΔT|Delta T]] = T_{\\mathrm{quente}}-T_{\\mathrm{frio}}","units":["K","kelvin"],"kind":"derivada","focus":"ΔT"},"phy-seed-0017":{"formula":"[[T_frio]] = T_{\\mathrm{quente}}-q R","units":["K","kelvin"],"kind":"derivada","focus":"T_frio"},"phy-seed-0018":{"formula":"[[T_quente]] = T_{\\mathrm{frio}}+q R","units":["K","kelvin"],"kind":"derivada","focus":"T_quente"},"phy-seed-0019":{"formula":"[[q]] = k A\\frac{\\partial T}{\\partial x}","units":["W","watt","watts"],"kind":"original","focus":"q"},"phy-seed-0020":{"formula":"[[q]] = \\frac{\\partial}{\\partial x}\\!\\left(k\\frac{\\partial T}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\!\\left(k\\frac{\\partial T}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\!\\left(k\\frac{\\partial T}{\\partial z}\\right)","units":["não indicada como W","não indicada","nao indicada","não é W","nao e W"],"kind":"original","focus":"q"},"phy-seed-0021":{"formula":"[[R_eq]] = R_{1}+R_{2}+\\cdots+R_n","units":["K/W","K por W","kelvin por watt"],"kind":"regime estacionário","focus":"R_eq"},"phy-seed-0022":{"formula":"[[q]] = \\frac{\\Delta T_{\\mathrm{total}}}{R_{\\mathrm{eq}}}","units":["W","watt","watts"],"kind":"regime estacionário","focus":"q"},"phy-seed-0023":{"formula":"[[q_total]] = q_{1}=q_{2}=\\cdots=q_n","units":["W","watt","watts"],"kind":"regime estacionário","focus":"q_total"},"phy-seed-0024":{"formula":"[[ΔT_total|Delta T_total]] = \\Delta T_{1}+\\Delta T_{2}+\\cdots","units":["K","kelvin"],"kind":"regime estacionário","focus":"ΔT_total"},"phy-seed-0025":{"formula":"[[1/R_eq]] = \\frac{1}{R_{1}}+\\frac{1}{R_{2}}+\\cdots+\\frac{1}{R_n}","units":["W/K","watt por kelvin"],"kind":"regime estacionário","focus":"1/R_eq"},"phy-seed-0026":{"formula":"[[R_eq]] = \\frac{R_{1} R_{2}}{\\left(R_{1}+R_{2}\\right)}","units":["K/W","K por W","kelvin por watt"],"kind":"derivada","focus":"R_eq"},"phy-seed-0027":{"formula":"[[ΔT_total|Delta T_total]] = \\Delta T_{1}=\\Delta T_{2}","units":["K","kelvin"],"kind":"regime estacionário","focus":"ΔT_total"},"phy-seed-0028":{"formula":"[[q_total]] = q_{1}+q_{2}+\\cdots+q_n","units":["W","watt","watts"],"kind":"regime estacionário","focus":"q_total"},"phy-seed-0029":{"formula":"[[q]] = h A \\Delta T","units":["W","watt","watts"],"kind":"original","focus":"q"},"phy-seed-0030":{"formula":"[[ΔT|Delta T]] = \\frac{q}{\\left(h A\\right)}","units":["K","kelvin"],"kind":"derivada","focus":"ΔT"},"phy-seed-0031":{"formula":"[[h]] = \\frac{q}{\\left(A \\Delta T\\right)}","units":["W/(m²·K)","W/(m2 K)","W/m2K","watt por metro quadrado kelvin"],"kind":"derivada","focus":"h"},"phy-seed-0032":{"formula":"[[A]] = \\frac{q}{\\left(h \\Delta T\\right)}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"derivada","focus":"A"},"phy-seed-0033":{"formula":"[[R]] = \\frac{1}{\\left(h A\\right)}","units":["K/W","K por W","kelvin por watt"],"kind":"original","focus":"R"},"phy-seed-0034":{"formula":"[[h]] = \\frac{1}{\\left(R A\\right)}","units":["W/(m²·K)","W/(m2 K)","W/m2K","watt por metro quadrado kelvin"],"kind":"derivada","focus":"h"},"phy-seed-0035":{"formula":"[[A]] = \\frac{1}{\\left(R h\\right)}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"derivada","focus":"A"},"phy-seed-0036":{"formula":"[[q]] = \\frac{\\Delta T}{R}","units":["W","watt","watts"],"kind":"derivada","focus":"q"},"phy-seed-0037":{"formula":"[[ΔT|Delta T]] = q R","units":["K","kelvin"],"kind":"derivada","focus":"ΔT"},"phy-seed-0038":{"formula":"[[P]] = \\varepsilon\\sigma A T^{4}","units":["W","watt","watts"],"kind":"original","focus":"P"},"phy-seed-0039":{"formula":"\\sigma = [[5,6697×10⁻⁸|5.6697e-8|5,6697e-8|5.6697x10^-8]]","units":["W/(m²·K⁴)","W/(m2 K4)","W/m2K4"],"kind":"referência","focus":"σ"},"phy-seed-0040":{"formula":"\\varepsilon = [[0≤ε≤1|0<=epsilon<=1|0<=e<=1]]","units":["sem unidade","adimensional","1"],"kind":"referência","focus":"ε"},"phy-seed-0041":{"formula":"\\varepsilon = [[1|1,0]]","units":["sem unidade","adimensional","1"],"kind":"referência","focus":"ε"},"phy-seed-0042":{"formula":"[[q]] = \\varepsilon\\sigma A\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)","units":["W","watt","watts"],"kind":"original","focus":"q"},"phy-seed-0043":{"formula":"[[P_emitida]] = \\varepsilon\\sigma A T_f^{4}","units":["W","watt","watts"],"kind":"derivada","focus":"P_emitida"},"phy-seed-0044":{"formula":"[[P_absorvida]] = \\varepsilon\\sigma A T_{\\mathrm{viz}}^{4}","units":["W","watt","watts"],"kind":"derivada","focus":"P_absorvida"},"phy-seed-0045":{"formula":"[[q_perdida]] = \\varepsilon\\sigma A\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)","units":["W","watt","watts"],"kind":"derivada","focus":"q_perdida"},"phy-seed-0046":{"formula":"[[q_recebida]] = \\varepsilon\\sigma A\\left(T_{\\mathrm{viz}}^{4}-T_f^{4}\\right)","units":["W","watt","watts"],"kind":"derivada","focus":"q_recebida"},"phy-seed-0047":{"formula":"[[q_perdida]] = P_{\\mathrm{emitida}}-P_{\\mathrm{absorvida}}","units":["W","watt","watts"],"kind":"derivada","focus":"q_perdida"},"phy-seed-0048":{"formula":"[[λ_max·T|lambda max T]] = 2{,}898\\times10^{-3}","units":["m·K","m K","metro kelvin"],"kind":"original","focus":"λ_max·T"},"phy-seed-0049":{"formula":"[[λ_max|lambda max]] = \\frac{2{,}898\\times10^{-3}}{T}","units":["m","metro","metros"],"kind":"derivada","focus":"λ_max"},"phy-seed-0050":{"formula":"[[T]] = \\frac{2{,}898\\times10^{-3}}{\\lambda_{\\max}}","units":["K","kelvin"],"kind":"derivada","focus":"T"},"phy-seed-0051":{"formula":"[[Q]] = c m \\Delta T","units":["J","joule","joules"],"kind":"original","focus":"Q"},"phy-seed-0052":{"formula":"[[c]] = \\frac{Q}{\\left(m \\Delta T\\right)}","units":["J/(kg·K)","J/(kg K)","J/kgK","joule por quilograma kelvin"],"kind":"derivada","focus":"c"},"phy-seed-0053":{"formula":"[[m]] = \\frac{Q}{\\left(c \\Delta T\\right)}","units":["kg","quilograma","quilogramas"],"kind":"derivada","focus":"m"},"phy-seed-0054":{"formula":"[[ΔT|Delta T]] = \\frac{Q}{\\left(c m\\right)}","units":["K","kelvin"],"kind":"derivada","focus":"ΔT"},"phy-seed-0055":{"formula":"c_{\\mathrm{água}} = [[4184|4184,0]]","units":["J/(kg·K)","J/(kg K)","J/kgK","joule por quilograma kelvin"],"kind":"referência","focus":"c_água"},"phy-seed-0056":{"formula":"c_{\\mathrm{gelo}} = [[2100|2100,0]]","units":["J/(kg·K)","J/(kg K)","J/kgK","joule por quilograma kelvin"],"kind":"referência","focus":"c_gelo"},"phy-seed-0057":{"formula":"[[Q]] = m \\lambda","units":["J","joule","joules"],"kind":"original","focus":"Q"},"phy-seed-0058":{"formula":"[[m]] = \\frac{Q}{\\lambda}","units":["kg","quilograma","quilogramas"],"kind":"derivada","focus":"m"},"phy-seed-0059":{"formula":"[[λ|lambda]] = \\frac{Q}{m}","units":["J/kg","joule por quilograma"],"kind":"derivada","focus":"λ"},"phy-seed-0060":{"formula":"\\lambda_{\\mathrm{gelo}} = [[3,34×10⁵|3.34e5|3,34e5|334000]]","units":["J/kg","joule por quilograma"],"kind":"referência","focus":"λ_gelo"},"phy-seed-0061":{"formula":"[[mλ|m lambda]] = q\\Delta t","units":["J","joule","joules"],"kind":"derivada","focus":"mλ"},"phy-seed-0062":{"formula":"[[m]] = \\frac{q \\Delta t}{\\lambda}","units":["kg","quilograma","quilogramas"],"kind":"derivada","focus":"m"},"phy-seed-0063":{"formula":"[[Δt|Delta t]] = \\frac{m \\lambda}{q}","units":["s","segundo","segundos"],"kind":"derivada","focus":"Δt"},"phy-seed-0064":{"formula":"[[Δl|Delta l]] = l\\alpha\\Delta T","units":["m","metro","metros"],"kind":"original","focus":"Δl"},"phy-seed-0065":{"formula":"[[l_f]] = l_i+\\Delta l","units":["m","metro","metros"],"kind":"derivada","focus":"l_f"},"phy-seed-0066":{"formula":"[[l_f]] = l_i\\left(1+\\alpha\\Delta T\\right)","units":["m","metro","metros"],"kind":"derivada","focus":"l_f"},"phy-seed-0067":{"formula":"[[ΔV|Delta V]] = V\\beta\\Delta T","units":["m³","m3","metro cubico","metros cubicos"],"kind":"original","focus":"ΔV"},"phy-seed-0068":{"formula":"[[V_f]] = V_i+\\Delta V","units":["m³","m3","metro cubico","metros cubicos"],"kind":"derivada","focus":"V_f"},"phy-seed-0069":{"formula":"[[V_f]] = V_i\\left(1+\\beta\\Delta T\\right)","units":["m³","m3","metro cubico","metros cubicos"],"kind":"derivada","focus":"V_f"},"phy-seed-0070":{"formula":"[[ΔE_int|Delta E_int]] = Q+W","units":["J","joule","joules"],"kind":"original","focus":"ΔE_int"},"phy-seed-0071":{"formula":"[[Q]] = \\Delta E_{\\mathrm{int}}-W","units":["J","joule","joules"],"kind":"derivada","focus":"Q"},"phy-seed-0072":{"formula":"[[W]] = \\Delta E_{\\mathrm{int}}-Q","units":["J","joule","joules"],"kind":"derivada","focus":"W"},"phy-seed-0073":{"formula":"Q = [[>0|positivo|Q>0]]","units":["J","joule","joules"],"kind":"sinais","focus":"Q"},"phy-seed-0074":{"formula":"Q = [[<0|negativo|Q<0]]","units":["J","joule","joules"],"kind":"sinais","focus":"Q"},"phy-seed-0075":{"formula":"W = [[>0|positivo|W>0]]","units":["J","joule","joules"],"kind":"sinais","focus":"W"},"phy-seed-0076":{"formula":"W = [[<0|negativo|W<0]]","units":["J","joule","joules"],"kind":"sinais","focus":"W"},"phy-seed-0077":{"formula":"[[A]] = L \\, l","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"geometria","focus":"A"},"phy-seed-0078":{"formula":"[[A_total]] = 6 L^{2}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"geometria","focus":"A_total"},"phy-seed-0079":{"formula":"[[A_face]] = \\frac{A_{\\mathrm{total}}}{6}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"geometria","focus":"A_face"},"phy-seed-0080":{"formula":"[[A]] = \\pi r^{2}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"geometria","focus":"A"},"phy-seed-0081":{"formula":"[[A]] = 4\\pi r^{2}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"geometria","focus":"A"},"phy-seed-0082":{"formula":"T(\\mathrm{K}) = [[t(°C)+273,15|t+273.15|t(C)+273,15]]","units":["K","kelvin"],"kind":"conversão","focus":"T(K)"},"phy-seed-0083":{"formula":"t(^{\\circ}\\mathrm{C}) = [[T(K)−273,15|T-273.15|T(K)-273,15]]","units":["°C","C","graus Celsius"],"kind":"conversão","focus":"t(°C)"},"phy-seed-0084":{"formula":"1\\,\\mathrm{K} = [[1|1,0]]","units":["°C","C","grau Celsius"],"kind":"conversão","focus":"1 K"},"phy-seed-0085":{"formula":"1\\,\\mathrm{cm} = [[0,01|0.01]]","units":["m","metro","metros"],"kind":"conversão","focus":"1 cm"},"phy-seed-0086":{"formula":"1\\,\\mathrm{mm} = [[0,001|0.001]]","units":["m","metro","metros"],"kind":"conversão","focus":"1 mm"},"phy-seed-0087":{"formula":"1\\,\\mathrm{cm}^2 = [[10⁻⁴|1e-4|0.0001|10^-4]]","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"conversão","focus":"1 cm²"},"phy-seed-0088":{"formula":"1\\,\\mathrm{g} = [[0,001|0.001]]","units":["kg","quilograma"],"kind":"conversão","focus":"1 g"},"phy-seed-0089":{"formula":"1\\,\\mathrm{min} = [[60]]","units":["s","segundo","segundos"],"kind":"conversão","focus":"1 min"},"phy-seed-0090":{"formula":"1\\,\\mathrm{h} = [[3600]]","units":["s","segundo","segundos"],"kind":"conversão","focus":"1 h"},"phy-seed-0091":{"formula":"1\\,\\mathrm{cal} = [[4,184|4.184]]","units":["J","joule","joules"],"kind":"conversão","focus":"1 cal"},"phy-seed-0092":{"formula":"1\\,\\mathrm{kcal} = [[4184]]","units":["J","joule","joules"],"kind":"conversão","focus":"1 kcal"},"phy-seed-0093":{"formula":"1\\,\\mathrm{W} = [[1|1,0]]","units":["J/s","joule por segundo"],"kind":"conversão","focus":"1 W"},"phy-seed-0094":{"formula":"\\sigma = [[5,6697×10⁻⁸|5.6697e-8|5,6697e-8]]","units":["W/(m²·K⁴)","W/(m2 K4)","W/m2K4"],"kind":"referência","focus":"σ"},"phy-seed-0095":{"formula":"b = [[2,898×10⁻³|2.898e-3|2,898e-3]]","units":["m·K","m K","metro kelvin"],"kind":"referência","focus":"b"},"phy-seed-0096":{"formula":"\\lambda_{\\mathrm{gelo}} = [[3,34×10⁵|3.34e5|334000]]","units":["J/kg","joule por quilograma"],"kind":"referência","focus":"λ_gelo"},"phy-seed-0097":{"formula":"\\varepsilon = [[1]]","units":["sem unidade","adimensional","1"],"kind":"referência","focus":"ε"},"phy-seed-0098":{"formula":"[[A_face]] = \\frac{A_{\\mathrm{total}}}{6}","units":["m²","m2","metro quadrado","metros quadrados"],"kind":"geometria","focus":"A_face"},"phy-seed-0099":{"formula":"[[R_m]] = \\frac{\\Delta x_m}{k_m A_{\\mathrm{face}}}","units":["K/W","K por W","kelvin por watt"],"kind":"regime estacionário","focus":"R_m"},"phy-seed-0100":{"formula":"[[R_p]] = \\frac{\\Delta x_p}{k_p A_{\\mathrm{face}}}","units":["K/W","K por W","kelvin por watt"],"kind":"regime estacionário","focus":"R_p"},"phy-seed-0101":{"formula":"[[R_eq]] = R_m+R_p","units":["K/W","K por W","kelvin por watt"],"kind":"regime estacionário","focus":"R_eq"},"phy-seed-0102":{"formula":"[[ΔT|Delta T]] = T_{\\mathrm{ext}}-T_{\\mathrm{int}}","units":["K","kelvin"],"kind":"regime estacionário","focus":"ΔT"},"phy-seed-0103":{"formula":"[[q_face]] = \\frac{\\Delta T}{R_{\\mathrm{eq}}}","units":["W","watt","watts"],"kind":"regime estacionário","focus":"q_face"}};
+const PHYSICS_SEED_NAMES={"phy-seed-0001":["potência térmica","fluxo de calor"],"phy-seed-0002":["quantidade de calor transferida","quantidade de calor"],"phy-seed-0003":["intervalo de tempo","tempo"],"phy-seed-0063":["intervalo de tempo","tempo"],"phy-seed-0004":["fluxo de calor","potência térmica"],"phy-seed-0013":["fluxo de calor","potência térmica"],"phy-seed-0019":["fluxo de calor","potência térmica"],"phy-seed-0022":["fluxo de calor","potência térmica"],"phy-seed-0005":["diferença de temperatura"],"phy-seed-0014":["diferença de temperatura"],"phy-seed-0016":["diferença de temperatura"],"phy-seed-0006":["condutividade térmica"],"phy-seed-0007":["área perpendicular ao fluxo de calor","área de transferência","área"],"phy-seed-0012":["área perpendicular ao fluxo de calor","área de transferência","área"],"phy-seed-0008":["espessura do material","espessura"],"phy-seed-0010":["espessura do material","espessura"],"phy-seed-0009":["resistência térmica"],"phy-seed-0015":["resistência térmica"],"phy-seed-0011":["condutividade térmica"],"phy-seed-0017":["temperatura da interface fria","temperatura fria"],"phy-seed-0018":["temperatura da interface quente","temperatura quente"],"phy-seed-0020":["fluxo de calor","notação de condução tridimensional"],"phy-seed-0021":["resistência térmica equivalente","resistência equivalente"],"phy-seed-0026":["resistência térmica equivalente","resistência equivalente"],"phy-seed-0101":["resistência térmica equivalente","resistência equivalente"],"phy-seed-0023":["fluxo de calor total","potência térmica total"],"phy-seed-0028":["fluxo de calor total","potência térmica total"],"phy-seed-0024":["diferença de temperatura total","queda de temperatura total"],"phy-seed-0027":["diferença de temperatura total","queda de temperatura total"],"phy-seed-0025":["inverso da resistência térmica equivalente","inverso da resistência equivalente"],"phy-seed-0029":["potência térmica","fluxo de calor por convecção"],"phy-seed-0036":["potência térmica","fluxo de calor por convecção"],"phy-seed-0030":["diferença de temperatura entre superfície e fluido","diferença de temperatura"],"phy-seed-0037":["diferença de temperatura entre superfície e fluido","diferença de temperatura"],"phy-seed-0031":["coeficiente de convecção térmica","coeficiente de convecção"],"phy-seed-0034":["coeficiente de convecção térmica","coeficiente de convecção"],"phy-seed-0032":["área de troca térmica","área"],"phy-seed-0035":["área de troca térmica","área"],"phy-seed-0033":["resistência térmica por convecção","resistência térmica"],"phy-seed-0038":["potência térmica emitida","potência emitida"],"phy-seed-0039":["constante de Stefan-Boltzmann"],"phy-seed-0094":["constante de Stefan-Boltzmann"],"phy-seed-0040":["emissividade"],"phy-seed-0041":["emissividade"],"phy-seed-0097":["emissividade"],"phy-seed-0042":["potência térmica líquida","potência térmica líquida por radiação"],"phy-seed-0043":["potência térmica emitida","potência emitida"],"phy-seed-0044":["potência térmica absorvida","potência absorvida"],"phy-seed-0045":["potência térmica líquida perdida","potência líquida perdida"],"phy-seed-0047":["potência térmica líquida perdida","potência líquida perdida"],"phy-seed-0046":["potência térmica líquida recebida","potência líquida recebida"],"phy-seed-0048":["produto do comprimento de onda de máxima emissão pela temperatura","constante de Wien"],"phy-seed-0049":["comprimento de onda de máxima emissão","comprimento de onda máximo"],"phy-seed-0050":["temperatura absoluta","temperatura"],"phy-seed-0051":["quantidade de calor","calor"],"phy-seed-0052":["calor específico"],"phy-seed-0053":["massa"],"phy-seed-0058":["massa"],"phy-seed-0054":["variação da temperatura","diferença de temperatura"],"phy-seed-0055":["calor específico da água líquida","calor específico da água"],"phy-seed-0056":["calor específico do gelo"],"phy-seed-0057":["quantidade de calor","calor"],"phy-seed-0059":["calor latente específico","calor latente"],"phy-seed-0060":["calor latente de fusão do gelo","calor latente específico do gelo"],"phy-seed-0096":["calor latente de fusão do gelo","calor latente específico do gelo"],"phy-seed-0061":["quantidade de calor de mudança de estado","energia de mudança de estado"],"phy-seed-0062":["massa de gelo que derrete","massa"],"phy-seed-0064":["variação do comprimento","dilatação linear"],"phy-seed-0065":["comprimento final"],"phy-seed-0066":["comprimento final"],"phy-seed-0067":["variação do volume","dilatação volumétrica"],"phy-seed-0068":["volume final"],"phy-seed-0069":["volume final"],"phy-seed-0070":["variação da energia interna","variação de energia interna"],"phy-seed-0071":["calor recebido pelo sistema","calor recebido"],"phy-seed-0073":["calor recebido pelo sistema","calor recebido"],"phy-seed-0072":["trabalho realizado sobre o sistema","trabalho sobre o sistema"],"phy-seed-0074":["calor perdido pelo sistema","calor perdido"],"phy-seed-0075":["trabalho realizado sobre o sistema","trabalho sobre o sistema"],"phy-seed-0076":["trabalho realizado pelo sistema","trabalho pelo sistema"],"phy-seed-0077":["área do retângulo","área"],"phy-seed-0078":["área total do cubo","área total"],"phy-seed-0079":["área de uma face do cubo","área de uma face"],"phy-seed-0098":["área de uma face do cubo","área de uma face"],"phy-seed-0080":["área do círculo","área"],"phy-seed-0081":["área superficial da esfera","área superficial"],"phy-seed-0082":["temperatura em kelvin","temperatura absoluta"],"phy-seed-0083":["temperatura em graus Celsius","temperatura Celsius"],"phy-seed-0084":["diferença de temperatura de um kelvin","diferença de temperatura"],"phy-seed-0085":["centímetro"],"phy-seed-0086":["milímetro"],"phy-seed-0087":["centímetro quadrado"],"phy-seed-0088":["grama"],"phy-seed-0089":["minuto"],"phy-seed-0090":["hora"],"phy-seed-0091":["caloria"],"phy-seed-0092":["quilocaloria"],"phy-seed-0093":["watt","unidade de potência"],"phy-seed-0095":["constante de Wien"],"phy-seed-0099":["resistência térmica da madeira","resistência da madeira"],"phy-seed-0100":["resistência térmica do poliuretano","resistência do poliuretano"],"phy-seed-0102":["diferença de temperatura exterior-interior","diferença de temperatura"],"phy-seed-0103":["fluxo de calor através de uma face","fluxo de calor por face"]};
+let currentPhysicsFormulaState=null;
+let physicsFormulaTypesetTimer=null;
+
+const PHYSICS_SYMBOLS=[
+ 'q','Q','P','R','k','h','A','T','t','m','c','l','L','V','W','g','J','K','kg',
+ 'ΔQ','Δt','ΔT','Δx','Δl','ΔV','ΔE_int',
+ 'R_eq','R₁','R₂','Rₙ','q_total','q₁','q₂','qₙ','q_face',
+ 'T_f','T_viz','T_quente','T_frio','T_ext','T_int','T_0','T_1','T_2','T_3','R₃','q₃','ΔT_1','ΔT_2','ΔT_3',
+ 'λ','λ_max','λ_gelo','ε','σ','α','β','π','∂','x','y','z','n',
+ 'A_total','A_face','R_m','R_p','Δx_m','Δx_p','k_m','k_p',
+ 'l_i','l_f','V_i','V_f','c_água','c_gelo','P_emitida','P_absorvida',
+ 'q_perdida','q_recebida','b','1/R_eq','λ_max·T','mλ','ΔQ_caixa','Q_gelo','q_caixa','m_gelo'
+];
+
+function ensurePhysicsFormulaMetadata(q){
+ if(!q || q.grupo!=='fisica')return false;
+ const meta=PHYSICS_SEED_FORMULAS[String(q.id)];
+ let changed=false;
+ if(!q.fisica_formula_latex && meta?.formula){q.fisica_formula_latex=meta.formula;changed=true;}
+ if(q.fisica_exige_unidade!==false && (!Array.isArray(q.fisica_unidades)||!q.fisica_unidades.length) && meta?.units?.length){q.fisica_unidades=[...meta.units];changed=true;}
+ if(!q.fisica_tipo && meta?.kind){q.fisica_tipo=meta.kind;changed=true;}
+ if(!q.fisica_foco && meta?.focus){q.fisica_foco=meta.focus;changed=true;}
+ const seedNames=PHYSICS_SEED_NAMES[String(q.id)];
+ if(q.fisica_exige_nome!==false && (!Array.isArray(q.fisica_nomes)||!q.fisica_nomes.length) && seedNames?.length){q.fisica_nomes=[...seedNames];changed=true;}
+ return changed;
+}
+
+function physicsFormulaMarkers(template){
+ const out=[];
+ String(template||'').replace(/\[\[([\s\S]*?)\]\]/g,(_,body)=>{
+   const answers=String(body||'').split('|').map(x=>x.trim()).filter(Boolean);
+   out.push({raw:body,answers,correct:answers[0]||''});
+   return _;
+ });
+ return out;
+}
+
+function physicsSymbolToTex(value){
+ const s=String(value||'').trim();
+ const map={
+  'ΔQ_caixa':'\\Delta Q_{\\mathrm{caixa}}','Q_gelo':'Q_{\\mathrm{gelo}}','q_caixa':'q_{\\mathrm{caixa}}','m_gelo':'m_{\\mathrm{gelo}}',
+  'ΔQ':'\\Delta Q','Δt':'\\Delta t','ΔT':'\\Delta T','Δx':'\\Delta x','Δl':'\\Delta l','ΔV':'\\Delta V','ΔE_int':'\\Delta E_{\\mathrm{int}}',
+  'R_eq':'R_{\\mathrm{eq}}','R₁':'R_1','R₂':'R_2','Rₙ':'R_n','q_total':'q_{\\mathrm{total}}','q₁':'q_1','q₂':'q_2','qₙ':'q_n','q_face':'q_{\\mathrm{face}}',
+  'T_0':'T_0','T_1':'T_1','T_2':'T_2','T_3':'T_3','R₃':'R_3','q₃':'q_3','ΔT_1':'\\Delta T_1','ΔT_2':'\\Delta T_2','ΔT_3':'\\Delta T_3',
+  'T_f':'T_f','T_viz':'T_{\\mathrm{viz}}','T_quente':'T_{\\mathrm{quente}}','T_frio':'T_{\\mathrm{frio}}','T_ext':'T_{\\mathrm{ext}}','T_int':'T_{\\mathrm{int}}',
+  'λ':'\\lambda','λ_max':'\\lambda_{\\max}','λ_gelo':'\\lambda_{\\mathrm{gelo}}','ε':'\\varepsilon','σ':'\\sigma','α':'\\alpha','β':'\\beta','π':'\\pi','∂':'\\partial',
+  'A_total':'A_{\\mathrm{total}}','A_face':'A_{\\mathrm{face}}','R_m':'R_m','R_p':'R_p',"R''":'R^{\\prime\\prime}',"R''_eq":'R^{\\prime\\prime}_{\\mathrm{eq}}',"q''":'q^{\\prime\\prime}','Δx_m':'\\Delta x_m','Δx_p':'\\Delta x_p','k_m':'k_m','k_p':'k_p',
+  'l_i':'l_i','l_f':'l_f','V_i':'V_i','V_f':'V_f','c_água':'c_{\\mathrm{água}}','c_gelo':'c_{\\mathrm{gelo}}',
+  'P_emitida':'P_{\\mathrm{emitida}}','P_absorvida':'P_{\\mathrm{absorvida}}','q_perdida':'q_{\\mathrm{perdida}}','q_recebida':'q_{\\mathrm{recebida}}',
+  '1/R_eq':'\\frac{1}{R_{\\mathrm{eq}}}','λ_max·T':'\\lambda_{\\max}T','mλ':'m\\lambda'
+ };
+ if(map[s])return map[s];
+ if(/^\\/.test(s))return s;
+ if(/^[-+<>]?\d/.test(s) || /[×⁰¹²³⁴⁵⁶⁷⁸⁹≤≥]/.test(s)){
+   return physicsValueToTex(s);
+ }
+ if(/^([A-Za-z]+)_([A-Za-zÀ-ÿ]+|\d+)$/.test(s)){
+   const m=s.match(/^([A-Za-z]+)_([A-Za-zÀ-ÿ]+|\d+)$/);
+   return `${m[1]}_{${/^\d+$/.test(m[2])?m[2]:`\\mathrm{${m[2]}}`}}`;
+ }
+ return s.replace(/([{}\\])/g,'\\$1');
+}
+
+function physicsValueToTex(value){
+ let s=String(value||'').trim();
+ if(!s)return '';
+ if(/^[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(s))s=s.normalize('NFKC').replace(/−/g,'-');
+ const numeric=physicsNumericParts(s);
+ if(numeric?.scientific)return `${numeric.coefficient.replace(/,/g,'{,}')}\\times 10^{${numeric.exponent}}`;
+ // While a power is being entered, keep an incomplete exponent renderable.
+ if(/[×xX*·]10(?:\^|⁻|⁺|\^[-+])?$/.test(s)){
+   const m=s.match(/^([+-]?[\d.,]+)[×xX*·]10(.*)$/);
+   if(m)return `${m[1].replace(/,/g,'{,}')}\\times 10${m[2]?`^{${/[⁻-]/.test(m[2])?'-':/[⁺+]/.test(m[2])?'+':'\\phantom{0}'}}`:''}`;
+ }
+ if(/^\\/.test(s))return s;
+ s=s.replace(/Delta\s*Q/gi,'ΔQ').replace(/Delta\s*t/g,'Δt').replace(/Delta\s*T/g,'ΔT').replace(/Delta\s*x/gi,'Δx')
+    .replace(/lambda\s*max/gi,'λ_max').replace(/lambda\s*gelo/gi,'λ_gelo').replace(/lambda/gi,'λ')
+    .replace(/epsilon/gi,'ε').replace(/sigma/gi,'σ').replace(/alpha/gi,'α').replace(/beta/gi,'β');
+ if(PHYSICS_SYMBOLS.includes(s))return physicsSymbolToTex(s);
+ s=s.replace(/([TqR])([₀₁₂₃])/g,(_,a,b)=>a+'_'+('₀₁₂₃'.indexOf(b))).replace(/ΔT([₀₁₂₃])/g,(_,b)=>'ΔT_'+('₀₁₂₃'.indexOf(b)));
+ if(PHYSICS_SYMBOLS.includes(s))return physicsSymbolToTex(s);
+ s=s.replace(/×/g,'\\times ').replace(/≤/g,'\\le ').replace(/≥/g,'\\ge ');
+ const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+ s=s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g,m=>`^{${[...m].map(c=>sup[c]||c).join('')}}`);
+ s=s.replace(/,/g,'{,}');
+ s=s.replace(/°C/g,'^{\\circ}\\mathrm{C}');
+ return s;
+}
+
+// Interpret numerical answers without losing the exponent or its sign.
+function physicsNumericParts(value){
+ const supers={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+ let s=String(value??'').trim().replace(/\{,\}/g,',').replace(/\\times|\\cdot/g,'×').replace(/\s/g,'').replace(/−/g,'-');
+ s=/^[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(s)?[...s].map(c=>supers[c]).join(''):s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g,m=>'^'+[...m].map(c=>supers[c]).join(''));
+ const match=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))(?:(?:[eE]([+-]?\d+))|(?:[×xX*·]10\^(?:\{([+-]?\d+)\}|([+-]?\d+))))?$/);
+ if(!match)return null;
+ const exponent=Number(match[2]??match[3]??match[4]??0);
+ if(!Number.isSafeInteger(exponent)||Math.abs(exponent)>100000)return null;
+ return {coefficient:match[1],exponent,scientific:match[2]!==undefined||match[3]!==undefined||match[4]!==undefined};
+}
+function physicsNumericKey(parts){
+ const s=parts.coefficient.replace(',','.');
+ const negative=s.startsWith('-');
+ const [whole,fraction='']=s.replace(/^[+-]/,'').split('.');
+ let digits=(whole+fraction).replace(/^0+/,'');
+ if(!digits)return '0';
+ let power=parts.exponent-fraction.length;
+ while(digits.endsWith('0')){digits=digits.slice(0,-1);power++;}
+ return `${negative?'-':''}${digits}e${power}`;
+}
+
+function physicsFormulaNorm(value){
+ let s=String(value??'').trim().normalize('NFKC');
+ s=s.replace(/\\Delta\s*/g,'Δ').replace(/\\lambda/g,'λ').replace(/\\varepsilon/g,'ε').replace(/\\sigma/g,'σ').replace(/\\alpha/g,'α').replace(/\\beta/g,'β');
+ s=s.replace(/Delta\s*/g,'Δ').replace(/lambda/gi,'λ').replace(/epsilon/gi,'ε').replace(/sigma/gi,'σ').replace(/alpha/gi,'α').replace(/beta/gi,'β');
+ s=s.replace(/\\mathrm\{([^}]*)\}/g,'$1').replace(/[{}\\\s_]/g,'').replace(/,/g,'.').replace(/·/g,'').replace(/\*/g,'');
+ return s;
+}
+
+function physicsFormulaAnswerMatches(value,accepted){
+ const numeric=physicsNumericParts(value);
+ const v=physicsFormulaNorm(value);
+ return (accepted||[]).some(a=>{
+   const expected=physicsNumericParts(a);
+   if(numeric||expected)return !!numeric&&!!expected&&physicsNumericKey(numeric)===physicsNumericKey(expected);
+   return physicsFormulaNorm(a)===v;
+ });
+}
+
+function physicsTemplateToTex(template,state=null,reveal=false){
+ let idx=0;
+ return String(template||'').replace(/\[\[([\s\S]*?)\]\]/g,(_,body)=>{
+   const answers=String(body||'').split('|').map(x=>x.trim()).filter(Boolean);
+   const correct=answers[0]||'?';
+   const entered=reveal?correct:(state?.values?.[idx]||'');
+   const isActive=!reveal && state && idx===state.active;
+   idx++;
+   if(entered){
+     const tex=physicsValueToTex(entered);
+     return `\\boxed{${tex}}`;
+   }
+   const phantom=physicsValueToTex(correct)||'M';
+   return `\\boxed{\\phantom{${phantom}}}`;
+ });
+}
+
+// Divide only at the top level: keep fractions, markers and aligned environments intact.
+function physicsDisplayLines(source){
+ const src=String(source??'').replace(/\r\n?/g,'\n');
+ const lines=[]; let part='',depth=0,env=0;
+ const push=()=>{lines.push(part);part='';};
+ for(let i=0;i<src.length;){
+   const rest=src.slice(i);
+   const boundary=rest.match(/^\\(begin|end)\{[^{}]+\}/);
+   if(boundary){env=Math.max(0,env+(boundary[1]==='begin'?1:-1));part+=boundary[0];i+=boundary[0].length;continue;}
+   if(depth===0&&env===0){
+     const br=rest.match(/^\\(?:newline|linebreak)(?![a-zA-Z])|^\\\\(?:\[[^\]\n]*\])?/);
+     if(br){push();i+=br[0].length;continue;}
+     if(src[i]==='\n'){push();i++;continue;}
+   }
+   if(src[i]==='\\'){
+     const command=rest.match(/^\\(?:[a-zA-Z]+|[^\n])/);
+     if(command){part+=command[0];i+=command[0].length;continue;}
+   }
+   if(src[i]==='{')depth++;
+   if(src[i]==='}')depth=Math.max(0,depth-1);
+   part+=src[i++];
+ }
+ push();return lines;
+}
+
+function physicsBoldSpanAt(text,pos){
+ const src=String(text);
+ if(pos>0&&src[pos-1]==='*')return null;
+ const opening=src.slice(pos).match(/^(\*{4}|\*{2})(?!\*)/);
+ if(!opening)return null;
+ const mark=opening[0];
+ let end=src.indexOf(mark,pos+mark.length);
+ while(end>=0){
+   if(src[end-1]!=='*'&&src[end+mark.length]!=='*'&&src[end-1]!=='\\'){
+     const content=src.slice(pos+mark.length,end);
+     if(content.trim())return {content,end:end+mark.length};
+   }
+   end=src.indexOf(mark,end+mark.length);
+ }
+ return null;
+}
+function physicsHasBoldSpan(text){
+ for(let i=0;i<text.length;i++)if(text[i]==='*'&&physicsBoldSpanAt(text,i))return true;
+ return false;
+}
+
+// Text can be written with normal spaces. A prefix makes even a single word unambiguous.
+function physicsTextLine(line){
+ const raw=line.trim();
+ const explicit=raw.match(/^Texto\s*:\s*/i);
+ if(explicit)return raw.slice(explicit[0].length);
+ const wrapped=raw.match(/^\\text\{([^{}]*)\}$/s);
+ if(wrapped)return wrapped[1];
+ if(/^\\begin\b/.test(raw))return null;
+ if(physicsHasBoldSpan(raw))return raw;
+ if(/\$[^$\n]+\$|\\\([^\n]+?\\\)/.test(raw))return raw;
+ // Do not treat words in \mathrm{...}, \frac{...}, etc. as prose.
+ const candidate=raw.replace(/\\[a-zA-Z]+/g,' ').replace(/\{[^{}]*\}/g,' ').replace(/~/g,' ');
+ const words=candidate.match(/(?:^|[\s,.;:!?])[\p{L}]{2,}(?=$|[\s,.;:!?])/gu)||[];
+ // Equations remain mathematics by default; use Texto: for mixed ambiguous lines.
+ if(words.length>=3&&words.some(word=>word.trim().replace(/^[,.;:!?]/,'').length>=4)&&!/[=^_<>]/.test(candidate))return raw;
+ return null;
+}
+
+function physicsAppendTextLine(row,text){
+ // Explicit inline math: $...$ or \(...\). Also support simple inline LaTeX symbols
+ // in existing prose, such as \Delta x and a blank produced by \boxed{...}.
+ const src=String(text);let pos=0,buffer='';
+ function flush(){if(buffer){row.appendChild(document.createTextNode(buffer.replace(/~/g,' ')));buffer='';}}
+ function inline(tex){flush();const el=document.createElement('span');el.className='physics-inline-math';el.textContent=`\\(${tex}\\)`;row.appendChild(el);}
+ function groupEnd(start){let n=0;for(let k=start;k<src.length;k++){if(src[k]==='\\'){k++;continue;}if(src[k]==='{')n++;else if(src[k]==='}'&&--n===0)return k+1;}return -1;}
+ while(pos<src.length){
+   if(src[pos]==='*'){
+     const bold=physicsBoldSpanAt(src,pos);
+     if(bold){
+       flush();
+       const strong=document.createElement('strong');
+       physicsAppendTextLine(strong,bold.content);
+       row.appendChild(strong);pos=bold.end;continue;
+     }
+   }
+   if(src[pos]==='$'&&src[pos+1]!=='$'){
+     const end=src.indexOf('$',pos+1);if(end>pos+1){inline(src.slice(pos+1,end));pos=end+1;continue;}
+   }
+   if(src.startsWith('\\(',pos)){const end=src.indexOf('\\)',pos+2);if(end>=0){inline(src.slice(pos+2,end));pos=end+2;continue;}}
+   const command=src.slice(pos).match(/^\\(boxed|frac|sqrt|text|mathrm)\{/);
+   if(command){
+     let end=groupEnd(pos+command[0].length-1);
+     if(end>=0&&command[1]==='frac'){end=src[end]==='{'?groupEnd(end):-1;}
+     if(end>=0){
+       if(command[1]==='text')buffer+=src.slice(pos+command[0].length,end-1);
+       else inline(src.slice(pos,end));
+       pos=end;continue;
+     }
+   }
+   const symbol=src.slice(pos).match(/^\\(?:Delta|lambda|varepsilon|epsilon|sigma|alpha|beta|partial|pi|times|cdot|le|ge)(?![a-zA-Z])(?:[ \t]+[A-Za-z](?![\p{L}]))?/u);
+   if(symbol){inline(symbol[0]);pos+=symbol[0].length;continue;}
+   buffer+=src[pos++];
+ }
+ flush();
+}
+
+function typesetPhysicsMath(host){
+ if(!host)return;
+ // Debounce per element and use MathJax's startup promise before typesetting.
+ clearTimeout(host._physicsMathTimer);
+ host._physicsMathTimer=setTimeout(()=>{
+   const mj=window.MathJax;
+   if(!mj)return;
+   Promise.resolve(mj.startup?.promise).then(()=>{
+     if(!host.isConnected)return;
+     if(mj.typesetPromise)return mj.typesetPromise([host]);
+   }).catch(()=>{});
+ },65);
+}
+
+function setPhysicsMath(host,tex){
+ if(!host)return;
+ if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([host]);}catch{}
+ host.replaceChildren();
+ host.classList.add('physics-mixed-display');
+ for(const line of physicsDisplayLines(tex)){
+   if(!line.trim()){
+     const space=document.createElement('div');space.className='physics-display-gap';host.appendChild(space);continue;
+   }
+   const text=physicsTextLine(line);
+   if(text!==null){const row=document.createElement('div');row.className='physics-prose-line';physicsAppendTextLine(row,text);host.appendChild(row);continue;}
+   const scroll=document.createElement('div');scroll.className='physics-math-line';
+   const inner=document.createElement('div');inner.className='physics-math-inner';inner.textContent=`\\[${line}\\]`;
+   scroll.appendChild(inner);host.appendChild(scroll);
+ }
+ typesetPhysicsMath(host);
+}
+
+// Make the explicit text mode convenient without changing existing stored templates.
+function physicsEditorInsertTextLine(){
+ const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
+ const selected=el.value.slice(a,b);const prefix=a>0&&el.value[a-1]!=='\n'?'\n':'';
+ const suffix=b<el.value.length&&el.value[b]!=='\n'?'\n':'';
+ const inserted=prefix+'Texto: '+selected+suffix;
+ el.setRangeText(inserted,a,b,'end');el.focus();
+ const pos=a+prefix.length+7+selected.length;el.setSelectionRange(pos,pos);
+ updatePhysicsFormulaEditorPreview();
+}
+
+function physicsPaletteForQuestion(){
+ // A mesma paleta para todo o banco: nunca ordenar pela resposta atual.
+ const base=[...new Set([...PHYSICS_SYMBOLS,'ΔT_total'])];
+ const extras=new Set();
+ for(const q of physicsQuestions()){
+   const focus=String(q.fisica_foco||'').trim();
+   if(focus && !base.includes(focus) && !/^\d/.test(focus))extras.add(focus);
+   for(const marker of physicsFormulaMarkers(q.fisica_formula_latex)){
+     const symbol=marker.correct;
+     if(symbol && !base.includes(symbol) && /^[\p{L}Δ∂][\p{L}\p{N}_·]*$/u.test(symbol))extras.add(symbol);
+   }
+ }
+ return [...base,...[...extras].sort((a,b)=>a.localeCompare(b,'pt',{sensitivity:'variant'}))];
+}
+
+function physicsSymbolPaletteHTML(q){
+ return `<div class="physics-symbol-palette" aria-label="Símbolos de Física">${physicsPaletteForQuestion(q).map(s=>`<button type="button" class="physics-symbol-key" onclick="physicsInsertSymbol(${JSON.stringify(s).replace(/"/g,'&quot;')})">${esc(s)}</button>`).join('')}</div>`;
+}
+
+function physicsNewFormulaState(q){
+ const markers=physicsFormulaMarkers(q.fisica_formula_latex);
+ return {questionId:String(q.id),markers,values:Array(markers.length).fill(''),active:0,reveal:false};
+}
+
+function physicsRenderCurrentFormula(){
+ const q=currentPhysicsQuestion();
+ const state=currentPhysicsFormulaState;
+ if(!q||!state)return;
+ const host=document.getElementById('physicsFormulaDisplay');
+ setPhysicsMath(host,physicsTemplateToTex(q.fisica_formula_latex,state,state.reveal));
+ const count=document.getElementById('physicsBlankCounter');
+ if(count)count.textContent=state.markers.length?`Espaço ${Math.min(state.active+1,state.markers.length)} de ${state.markers.length}`:'Sem espaços';
+ const input=document.getElementById('physicsFormulaEntry');
+ if(input && document.activeElement!==input)input.value=state.values[state.active]||'';
+ document.querySelectorAll('[data-physics-blank-index]').forEach(b=>b.classList.toggle('active',Number(b.dataset.physicsBlankIndex)===state.active));
+}
+
+function physicsSelectBlank(index){
+ const state=currentPhysicsFormulaState;if(!state)return;
+ state.active=Math.max(0,Math.min(state.markers.length-1,Number(index)||0));
+ const input=document.getElementById('physicsFormulaEntry');if(input){input.value=state.values[state.active]||'';input.focus();}
+ physicsRenderCurrentFormula();
+}
+
+function physicsInsertSymbol(symbol){
+ const state=currentPhysicsFormulaState;if(!state||state.reveal||!state.markers.length)return;
+ state.values[state.active]=symbol;
+ const input=document.getElementById('physicsFormulaEntry');if(input)input.value=symbol;
+ const next=state.values.findIndex((v,i)=>i>state.active&&!v);
+ if(next>=0)state.active=next;
+ physicsRenderCurrentFormula();
+}
+
+function physicsFormulaEntryChanged(value){
+ const state=currentPhysicsFormulaState;if(!state||state.reveal||!state.markers.length)return;
+ state.values[state.active]=value;
+ physicsRenderCurrentFormula();
+}
+
+function physicsFormulaBlankButtonsHTML(state){
+ return `<div class="physics-blank-selector">${state.markers.map((m,i)=>`<button type="button" data-physics-blank-index="${i}" onclick="physicsSelectBlank(${i})">${i+1}</button>`).join('')}<span id="physicsBlankCounter" class="small"></span></div>`;
+}
+
+
+const PHYSICS_VALUE_KEYS=['×10','×','·','/','+','-','^','(',')',',','.','≤','≥','=','⁻','⁺','⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+function physicsValuePaletteHTML(){
+ return `<div class="physics-unit-symbols"><span class="small"><strong>Teclado da expressão / valor</strong></span><div class="physics-unit-palette" aria-label="Teclado matemático do espaço ativo">${PHYSICS_VALUE_KEYS.map(k=>`<button type="button" onpointerdown="event.preventDefault()" onclick="physicsInsertValue(${JSON.stringify(k).replace(/"/g,'&quot;')})">${esc(k)}</button>`).join('')}</div></div>`;
+}
+function physicsInsertValue(text){
+ const state=currentPhysicsFormulaState;
+ if(!state||state.reveal||!state.markers.length)return;
+ physicsInsertAtInput(document.getElementById('physicsFormulaEntry'),text);
+}
+
+const PHYSICS_UNIT_KEYS=['W','J','K','m','kg','s','°C','²','³','⁴','⁵','⁻¹','⁻²','⁻³','⁻⁴','/','·','×','(',')','^','10'];
+let physicsEditorNames=[];
+let physicsEditorUnitTargetId='physicsUnit';
+
+function physicsNamesForQuestion(q){
+ return Array.isArray(q?.fisica_nomes)?q.fisica_nomes.map(x=>String(x||'').trim()).filter(Boolean):[];
+}
+
+function physicsUnitAnswers(q){
+ const values=q?.fisica_unidades??q?.respostas?.[1]??[];
+ return Array.isArray(values)?values.map(x=>String(x??'').trim()).filter(Boolean):[];
+}
+function physicsRequiresName(q){return q?.fisica_exige_nome??(physicsNamesForQuestion(q).length>0);}
+function physicsRequiresUnit(q){return q?.fisica_exige_unidade??(physicsUnitAnswers(q).length>0);}
+function physicsSetEditorRequirements(name=true,unit=true){
+ const n=document.getElementById('physicsRequireName'),u=document.getElementById('physicsRequireUnit');
+ if(n)n.checked=!!name;if(u)u.checked=!!unit;physicsSyncEditorRequirements();
+}
+function physicsSyncEditorRequirements(){
+ const name=!!document.getElementById('physicsRequireName')?.checked;
+ const unit=!!document.getElementById('physicsRequireUnit')?.checked;
+ document.getElementById('physicsNameOptions')?.classList.toggle('hidden',!name);
+ document.getElementById('physicsUnitOptions')?.classList.toggle('hidden',!unit);
+}
+function physicsUnitNorm(value){
+ const supers={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+ return String(value??'')
+   .toLowerCase()
+   .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,ch=>supers[ch]||ch)
+   .replace(/\bpor\b/g,'/')
+   .replace(/[·×*]/g,'')
+   .replace(/[()\s]/g,'')
+   .replace(/[^a-z0-9/^.\-]/g,'');
+}
+
+function physicsInsertAtInput(input,text){
+ if(!input||input.disabled||input.readOnly)return;
+ const value=String(input.value||'');
+ const start=typeof input.selectionStart==='number'?input.selectionStart:value.length;
+ const end=typeof input.selectionEnd==='number'?input.selectionEnd:start;
+ input.value=value.slice(0,start)+text+value.slice(end);
+ const pos=start+text.length;
+ try{input.focus();input.setSelectionRange(pos,pos);}catch{}
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+
+function physicsUnitPaletteHTML(target='game'){
+ const handler=target==='editor'?'physicsEditorInsertUnit':'physicsInsertUnit';
+ return `<div class="physics-unit-symbols"><span class="small"><strong>Teclado da unidade</strong></span><div class="physics-unit-palette">${PHYSICS_UNIT_KEYS.map(k=>`<button type="button" onclick="${handler}(${JSON.stringify(k).replace(/"/g,'&quot;')})">${esc(k)}</button>`).join('')}</div></div>`;
+}
+
+function physicsInsertUnit(text){
+ physicsInsertAtInput(document.getElementById('physicsUnitEntry'),text);
+}
+
+function physicsNameSetHTML(q,i){
+ const values=physicsNamesForQuestion(q);
+ if(!physicsRequiresName(q))return '';
+ return `<div class="physics-names-block">
+   <label>Nome da grandeza / elemento <span class="small">— basta uma designação correta</span></label>
+   <div class="multi-train-slot physics-name-set" data-physics-name-set data-used="">
+     <div class="multi-train-head"><span class="multi-train-counter" data-physics-name-counter>0/1</span></div>
+     <div class="multi-train-row"><input class="physics-name-input" data-physics-name-input autocomplete="off" placeholder="Escreva um nome"><button type="button" class="secondary" data-physics-name-submit onclick="physicsSubmitName(${i})">OK</button></div>
+     <div class="multi-train-accepted" data-physics-name-accepted></div>
+   </div>
+ </div>`;
+}
+
+function physicsRevealMissingNames(q){
+ const slot=document.querySelector('[data-physics-name-set]');if(!slot||slot.dataset.missingRevealed==='1')return;
+ const values=physicsNamesForQuestion(q);
+ const host=slot.querySelector('[data-physics-name-accepted]');
+ // As alternativas não são respostas em falta quando uma já foi acertada.
+ if(!physicsNamesComplete(q)){
+   values.forEach(value=>{const chip=document.createElement('span');chip.className='multi-train-chip multi-train-missing';chip.textContent=value;host?.appendChild(chip);});
+ }
+ slot.dataset.missingRevealed='1';
+ const input=slot.querySelector('[data-physics-name-input]'),btn=slot.querySelector('[data-physics-name-submit]');if(input)input.disabled=true;if(btn)btn.disabled=true;
+}
+
+function physicsNamesComplete(q){
+ if(!physicsRequiresName(q))return true;
+ const values=physicsNamesForQuestion(q);if(!values.length)return false;
+ const slot=document.querySelector('[data-physics-name-set]');
+ const used=(slot?.dataset.used||'').split(',').filter(Boolean).map(Number);
+ return used.some(idx=>Number.isInteger(idx)&&idx>=0&&idx<values.length);
+}
+
+function physicsSubmitName(i){
+ const q=questions[i],card=document.getElementById('phq'+i),slot=card?.querySelector('[data-physics-name-set]'),input=slot?.querySelector('[data-physics-name-input]');
+ if(!q||!card||!slot||!input||input.disabled||card.dataset.done==='1')return;
+ const value=input.value.trim();if(!value)return;
+ const values=physicsNamesForQuestion(q),used=(slot.dataset.used||'').split(',').filter(Boolean).map(Number);
+ const duplicate=values.findIndex((v,idx)=>used.includes(idx)&&normAnswer(v)===normAnswer(value));
+ if(duplicate>=0){input.value='';input.placeholder='Nome já indicado';return;}
+ const matched=values.findIndex((v,idx)=>!used.includes(idx)&&normAnswer(v)===normAnswer(value));
+ if(matched<0){input.classList.add('multi-train-wrong');physicsFailFormulaQuestion(i);return;}
+ used.push(matched);slot.dataset.used=used.join(',');
+ const host=slot.querySelector('[data-physics-name-accepted]');if(host){const chip=document.createElement('span');chip.className='multi-train-chip';chip.textContent=values[matched];host.appendChild(chip);}
+ const counter=slot.querySelector('[data-physics-name-counter]');if(counter)counter.textContent='1/1';
+ input.value='';
+ input.placeholder='Designação correta';
+ input.disabled=true;slot.querySelector('[data-physics-name-submit]')?.setAttribute('disabled','disabled');
+}
+
+function physicsFailFormulaQuestion(i){
+ const q=questions[i],card=document.getElementById('phq'+i),state=currentPhysicsFormulaState;if(!q||!card||!state||card.dataset.done==='1')return;
+ state.reveal=true;physicsRenderCurrentFormula();
+ physicsRevealMissingNames(q);
+ const unitInput=document.getElementById('physicsUnitEntry'),unitAnswers=physicsUnitAnswers(q);
+ if(unitInput){unitInput.value=unitAnswers[0]||'';unitInput.classList.add('fill-result-wrong');unitInput.disabled=true;}
+ document.getElementById('physicsFormulaEntry')?.setAttribute('disabled','disabled');
+ card.querySelectorAll('[data-physics-name-input],[data-physics-name-submit]').forEach(el=>el.disabled=true);
+ card.classList.add('physics-formula-wrong');
+ if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);
+}
+
+function renderPhysicsEditorNames(){
+ const host=document.getElementById('physicsEditorNamesList');if(!host)return;
+ host.innerHTML=physicsEditorNames.length?physicsEditorNames.map((name,idx)=>`<span class="physics-editor-name-chip"><span>${esc(name)}</span><button type="button" onclick="physicsEditorRemoveName(${idx})">×</button></span>`).join(''):'<span class="small">Ainda não adicionou nenhum nome.</span>';
+ const count=document.getElementById('physicsEditorNamesCount');if(count)count.textContent=String(physicsEditorNames.length);
+}
+
+function physicsEditorAddName(){
+ const input=document.getElementById('physicsEditorNameInput');if(!input)return;const value=input.value.trim();if(!value)return;
+ if(!physicsEditorNames.some(x=>normAnswer(x)===normAnswer(value)))physicsEditorNames.push(value);
+ input.value='';renderPhysicsEditorNames();input.focus();
+}
+function physicsEditorRemoveName(idx){physicsEditorNames.splice(idx,1);renderPhysicsEditorNames();}
+function physicsEditorSetNames(values){physicsEditorNames=Array.isArray(values)?[...values]:[];renderPhysicsEditorNames();}
+function physicsEditorRememberUnitTarget(id){if(id==='physicsUnit'||id==='physicsUnitAlternatives')physicsEditorUnitTargetId=id;}
+function physicsEditorInsertUnit(text){
+ const input=document.getElementById(physicsEditorUnitTargetId)||document.getElementById('physicsUnit');physicsInsertAtInput(input,text);
+}
+
+function physicsFormulaQuestionHTML(q,i){
+ currentPhysicsFormulaState=physicsNewFormulaState(q);
+ return `
+   <div class="physics-symbols-title"><strong>Símbolos disponíveis</strong><span class="small">Clique num símbolo para o colocar no espaço ativo.</span></div>
+   ${physicsSymbolPaletteHTML(q)}
+   <div id="physicsFormulaDisplay" class="physics-formula-display"></div>
+   ${physicsFormulaBlankButtonsHTML(currentPhysicsFormulaState)}
+   ${physicsNameSetHTML(q,i)}
+   <div class="physics-formula-entry-row">
+     <div><label>Escrever no espaço ativo</label><input id="physicsFormulaEntry" autocomplete="off" oninput="physicsFormulaEntryChanged(this.value)" placeholder="Símbolo, número ou valor">${physicsValuePaletteHTML()}</div>
+     ${physicsRequiresUnit(q)?`<div><label>Unidade SI</label><input id="physicsUnitEntry" autocomplete="off" placeholder="Escreva a unidade SI">${physicsUnitPaletteHTML('game')}</div>`:''}
+   </div>
+   <div class="actions"><button class="primary" onclick="physicsCheckFormulaQuestion(${i})">Corrigir resposta</button><button class="secondary" onclick="physicsClearActiveBlank()">Limpar espaço ativo</button></div>`;
+}
+
+function physicsClearActiveBlank(){
+ const state=currentPhysicsFormulaState;if(!state||state.reveal)return;
+ state.values[state.active]='';const input=document.getElementById('physicsFormulaEntry');if(input){input.value='';input.focus();}physicsRenderCurrentFormula();
+}
+
+function physicsCheckFormulaQuestion(i){
+ const q=questions[i],card=document.getElementById('phq'+i),state=currentPhysicsFormulaState;if(!q||!card||!state||card.dataset.done==='1')return;
+ const unitInput=document.getElementById('physicsUnitEntry');
+ const unitValue=unitInput?.value?.trim()||'';
+ const unitAnswers=physicsUnitAnswers(q);
+ const formulaOK=state.markers.every((m,idx)=>state.values[idx] && physicsFormulaAnswerMatches(state.values[idx],m.answers));
+ const unitOK=!physicsRequiresUnit(q)||(!!unitValue&&unitAnswers.some(a=>physicsUnitNorm(a)===physicsUnitNorm(unitValue)));
+ const nameField=card.querySelector('[data-physics-name-input]');
+ if(!physicsNamesComplete(q)&&nameField&&!nameField.disabled&&nameField.value.trim()){
+   physicsSubmitName(i);
+   if(card.dataset.done==='1')return;
+ }
+ const namesOK=physicsNamesComplete(q);
+ const ok=formulaOK&&unitOK&&namesOK;
+ if(ok){
+   card.classList.add('physics-formula-correct');
+   if(unitInput){unitInput.classList.add('fill-result-correct');unitInput.disabled=true;}
+   const nameInput=card.querySelector('[data-physics-name-input]'),nameBtn=card.querySelector('[data-physics-name-submit]');if(nameInput)nameInput.disabled=true;if(nameBtn)nameBtn.disabled=true;
+   state.reveal=true;physicsRenderCurrentFormula();
+   document.getElementById('physicsFormulaEntry')?.setAttribute('disabled','disabled');
+   if(registerPhysicsAttempt(i,true))physicsFeedback(i,true,q.explicacao);
+   return;
+ }
+ physicsFailFormulaQuestion(i);
+}
+
+function togglePhysicsEditor(){
+ const isPhysics=document.getElementById('questionArea')?.value==='fisica';
+ const isFill=document.getElementById('type')?.value==='fill';
+ document.getElementById('physicsFormulaEditorBlock')?.classList.toggle('hidden',!(isPhysics&&isFill));
+ const help=document.getElementById('fillEditorHelp');
+ if(help&&isPhysics&&isFill)help.innerHTML='O texto abaixo é opcional e serve como título/explicação da pergunta. A resposta principal é criada no bloco <strong>Fórmula visual de Física</strong>.';
+ if(isPhysics&&isFill){physicsSyncEditorRequirements();updatePhysicsFormulaEditorPreview();}
+}
+
+function renderPhysicsEditorSymbolPalette(){
+ const host=document.getElementById('physicsEditorSymbolPalette');if(!host)return;
+ host.innerHTML=PHYSICS_SYMBOLS.map(symbol=>`<button type="button" class="physics-symbol-key" data-physics-editor-symbol="${esc(symbol)}">${esc(symbol)}</button>`).join('');
+ host.querySelectorAll('[data-physics-editor-symbol]').forEach(btn=>{
+   btn.addEventListener('click',()=>physicsEditorInsert(physicsSymbolToTex(btn.dataset.physicsEditorSymbol||'')));
+ });
+}
+
+function physicsEditorInsert(text){
+ const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
+ el.value=el.value.slice(0,a)+text+el.value.slice(b);
+ const pos=a+text.length;el.focus();el.setSelectionRange(pos,pos);updatePhysicsFormulaEditorPreview();
+}
+
+function physicsEditorWrapBold(){
+ const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
+ const selected=el.value.slice(a,b)||'texto';
+ // Wrap each non-empty line separately, so normal line breaks still work.
+ const wrapped=selected.split('\n').map(line=>line.trim()?`**${line}**`:line).join('\n');
+ el.setRangeText(wrapped,a,b,'end');el.focus();
+ if(!el.value.slice(a,a+wrapped.length).includes('\n'))el.setSelectionRange(a+2,a+wrapped.length-2);
+ updatePhysicsFormulaEditorPreview();
+}
+
+function physicsEditorWrapBlank(){
+ const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ const a=el.selectionStart??0,b=el.selectionEnd??a,selected=el.value.slice(a,b);
+ const wrapped=`[[${selected}]]`;
+ el.value=el.value.slice(0,a)+wrapped+el.value.slice(b);
+ el.focus();el.setSelectionRange(a+2,a+2+selected.length);updatePhysicsFormulaEditorPreview();
+}
+
+function updatePhysicsFormulaEditorPreview(){
+ const host=document.getElementById('physicsFormulaEditorPreview'),src=document.getElementById('physicsFormulaLatex')?.value||'';if(!host)return;
+ if(!src.trim()){host.innerHTML='<span class="small">A fórmula aparecerá aqui.</span>';return;}
+ const state={markers:physicsFormulaMarkers(src),values:Array(physicsFormulaMarkers(src).length).fill(''),active:0};
+ setPhysicsMath(host,physicsTemplateToTex(src,state,false));
+}
+
+function physicsUnitEditorValues(){
+ const main=document.getElementById('physicsUnit')?.value?.trim()||'';
+ const alts=(document.getElementById('physicsUnitAlternatives')?.value||'').split('|').map(x=>x.trim()).filter(Boolean);
+ return [...new Set([main,...alts].filter(Boolean))];
+}
+
+
+function physicsQuestions(){
+ return questions.filter(q=>(q.grupo||'')==='fisica');
+}
+
+function loadPhysicsProgress(){
+ try{
+   const raw=localStorage.getItem(PHYSICS_PROGRESS_KEY);
+   const data=raw?JSON.parse(raw):{};
+   const valid=new Set(physicsQuestions().map(q=>String(q.id)));
+   physicsMasteredIds=new Set((Array.isArray(data.masteredIds)?data.masteredIds:[]).map(String).filter(id=>valid.has(id)));
+   physicsAnswered=Number(data.answered)||0;
+ }catch{physicsMasteredIds=new Set();physicsAnswered=0;}
+ physicsCorrect=physicsMasteredIds.size;
+ physicsPendingIds=physicsQuestions().filter(q=>!physicsMasteredIds.has(String(q.id))).map(q=>q.id);
+}
+
+function savePhysicsProgress(){
+ try{localStorage.setItem(PHYSICS_PROGRESS_KEY,JSON.stringify({masteredIds:[...physicsMasteredIds],answered:physicsAnswered}));}catch{}
+}
+
+function restartPhysicsTraining(){
+ physicsMasteredIds=new Set();physicsAnswered=0;physicsCorrect=0;currentPhysicsId=null;previousPhysicsId=null;currentPhysicsChoiceOrder=[];
+ physicsPendingIds=physicsQuestions().map(q=>q.id);savePhysicsProgress();updatePhysicsStats();nextPhysicsQuestion(true);
+}
+
+function updatePhysicsStats(){
+ const t=document.getElementById('physicsTotal'),c=document.getElementById('physicsCorrect'),a=document.getElementById('physicsAnswered');
+ if(t)t.textContent=physicsQuestions().length;if(c)c.textContent=physicsCorrect;if(a)a.textContent=physicsAnswered;
+}
+
+function ensurePhysicsTraining(){updatePhysicsStats();if(document.getElementById('physicsQuiz')?.children.length)return;nextPhysicsQuestion(true);}
+function currentPhysicsQuestion(){return physicsQuestions().find(q=>String(q.id)===String(currentPhysicsId))||null;}
+function randomPhysicsPendingId(){
+ if(!physicsPendingIds.length)return null;let candidates=physicsPendingIds;
+ if(candidates.length>1&&previousPhysicsId){const f=candidates.filter(id=>id!==previousPhysicsId);if(f.length)candidates=f;}
+ const chosen=candidates[Math.floor(Math.random()*candidates.length)],idx=physicsPendingIds.indexOf(chosen);if(idx>=0)physicsPendingIds.splice(idx,1);return chosen;
+}
+function nextPhysicsQuestion(initial=false){
+ const pool=physicsQuestions(),host=document.getElementById('physicsQuiz');updatePhysicsStats();if(!host)return;
+ if(!pool.length){host.innerHTML='<div class="card small">Ainda não existem perguntas de Física.</div>';return;}
+ if(!physicsPendingIds.length){host.innerHTML=`<div class="card"><span class="tag">Treino concluído</span><div class="q" style="margin-top:12px"><strong>🎉 Dominou todas as ${pool.length} perguntas de Física.</strong></div><div class="small" style="margin-top:8px">Foram necessárias ${physicsAnswered} tentativas.</div><div class="actions" style="margin-top:12px"><button class="primary" onclick="restartPhysicsTraining()">Repetir treino</button></div></div>`;return;}
+ currentPhysicsId=randomPhysicsPendingId();renderPhysicsQuiz();
+}
+function registerPhysicsAttempt(i,ok){
+ const card=document.getElementById('phq'+i);if(!card||card.dataset.done==='1')return false;card.dataset.done='1';physicsAnswered++;const id=String(currentPhysicsId);
+ if(ok){if(!physicsMasteredIds.has(id)){physicsMasteredIds.add(id);physicsCorrect++;}}else{physicsMasteredIds.delete(id);if(currentPhysicsId&&!physicsPendingIds.includes(currentPhysicsId))physicsPendingIds.push(currentPhysicsId);}
+ previousPhysicsId=currentPhysicsId;savePhysicsProgress();updatePhysicsStats();const next=document.getElementById('phnext'+i);if(next){next.classList.remove('hidden');const b=next.querySelector('button');if(b)b.disabled=false;}return true;
+}
+
+
+const CROATIAN_SUGGESTIONS_KEY='codigoEstrada.croatianSuggestionsEnabled.v1';
+let croatianSuggestionsEnabled=true;
+let croatianActiveAnswerInput=null;
+
+function loadCroatianSuggestionsPreference(){
+ try{
+   const saved=localStorage.getItem(CROATIAN_SUGGESTIONS_KEY);
+   croatianSuggestionsEnabled=saved===null ? true : saved==='true';
+ }catch{
+   croatianSuggestionsEnabled=true;
+ }
+ updateCroatianSuggestionsButton();
+}
+
+function saveCroatianSuggestionsPreference(){
+ try{
+   localStorage.setItem(CROATIAN_SUGGESTIONS_KEY,String(croatianSuggestionsEnabled));
+ }catch{}
+}
+
+function updateCroatianSuggestionsButton(){
+ const btn=document.getElementById('croatianSuggestionsToggle');
+ if(!btn)return;
+ btn.textContent=`Sugestões: ${croatianSuggestionsEnabled?'ON':'OFF'}`;
+ btn.classList.toggle('is-off',!croatianSuggestionsEnabled);
+ btn.setAttribute('aria-pressed',croatianSuggestionsEnabled?'true':'false');
+}
+
+function toggleCroatianSuggestions(){
+ croatianSuggestionsEnabled=!croatianSuggestionsEnabled;
+ saveCroatianSuggestionsPreference();
+ updateCroatianSuggestionsButton();
+
+ if(!croatianSuggestionsEnabled){
+   closeAnswerAutocomplete?.();
+ }
+}
+
+function isCroatianAnswerInput(el){
+ if(!el || el.disabled || el.readOnly)return false;
+ if(!el.closest?.('#croatianQuiz'))return false;
+
+ return el.matches?.(
+   '.train-fill-input,'+
+   '.multi-train-input,'+
+   '[data-set-input],'+
+   '[data-multi-input],'+
+   '[id^="hrfixInput"]'
+ );
+}
+
+function rememberCroatianAnswerInput(el){
+ if(isCroatianAnswerInput(el)){
+   croatianActiveAnswerInput=el;
+ }
+}
+
+function currentCroatianAnswerInput(){
+ if(isCroatianAnswerInput(document.activeElement)){
+   return document.activeElement;
+ }
+
+ if(isCroatianAnswerInput(croatianActiveAnswerInput)){
+   return croatianActiveAnswerInput;
+ }
+
+ return document.querySelector(
+   '#croatianQuiz .train-fill-input:not([disabled]),'+
+   '#croatianQuiz .multi-train-input:not([disabled]),'+
+   '#croatianQuiz [data-set-input]:not([disabled]),'+
+   '#croatianQuiz [data-multi-input]:not([disabled]),'+
+   '#croatianQuiz [id^="hrfixInput"]:not([disabled])'
+ );
+}
+
+function insertCroatianCharacter(char){
+ const input=currentCroatianAnswerInput();
+ if(!input)return;
+
+ const value=String(input.value||'');
+ const start=typeof input.selectionStart==='number' ? input.selectionStart : value.length;
+ const end=typeof input.selectionEnd==='number' ? input.selectionEnd : start;
+
+ input.value=value.slice(0,start)+char+value.slice(end);
+
+ const caret=start+char.length;
+ try{
+   input.focus();
+   input.setSelectionRange(caret,caret);
+ }catch{}
+
+ croatianActiveAnswerInput=input;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+
+function installCroatianKeyboardTracking(){
+ if(document.documentElement.dataset.croatianKeyboardTracking==='1')return;
+ document.documentElement.dataset.croatianKeyboardTracking='1';
+
+ document.addEventListener('focusin',e=>{
+   rememberCroatianAnswerInput(e.target);
+ });
+
+ document.addEventListener('click',e=>{
+   const input=e.target.closest?.(
+     '#croatianQuiz .train-fill-input,'+
+     '#croatianQuiz .multi-train-input,'+
+     '#croatianQuiz [data-set-input],'+
+     '#croatianQuiz [data-multi-input],'+
+     '#croatianQuiz [id^="hrfixInput"]'
+   );
+   if(input)rememberCroatianAnswerInput(input);
+ });
+}
+
+
+function loadCroatianProgress(){
+ try{
+   const raw=localStorage.getItem(CROATIAN_PROGRESS_KEY);
+   const data=raw?JSON.parse(raw):{};
+   const valid=new Set(croatianQuestions().map(q=>String(q.id)));
+   croatianMasteredIds=new Set((Array.isArray(data.masteredIds)?data.masteredIds:[]).map(String).filter(id=>valid.has(id)));
+   croatianAnswered=Number(data.answered)||0;
+ }catch{
+   croatianMasteredIds=new Set();
+   croatianAnswered=0;
+ }
+ croatianCorrect=croatianMasteredIds.size;
+ croatianPendingIds=croatianQuestions().filter(q=>!croatianMasteredIds.has(String(q.id))).map(q=>q.id);
+}
+
+function saveCroatianProgress(){
+ try{
+   localStorage.setItem(CROATIAN_PROGRESS_KEY,JSON.stringify({
+     masteredIds:[...croatianMasteredIds],
+     answered:croatianAnswered
+   }));
+ }catch{}
+}
+
+function restartCroatianTraining(){
+ croatianMasteredIds=new Set();
+ croatianAnswered=0;
+ croatianCorrect=0;
+ currentCroatianId=null;
+ previousCroatianId=null;
+ currentCroatianChoiceOrder=[];
+ croatianPendingIds=croatianQuestions().map(q=>q.id);
+ saveCroatianProgress();
+ updateCroatianStats();
+ nextCroatianQuestion(true);
+}
+
+function updateCroatianStats(){
+ const total=document.getElementById('croatianTotal');
+ const c=document.getElementById('croatianCorrect');
+ const a=document.getElementById('croatianAnswered');
+ if(total)total.textContent=croatianQuestions().length;
+ if(c)c.textContent=croatianCorrect;
+ if(a)a.textContent=croatianAnswered;
+}
+
+function ensureCroatianTraining(){
+ updateCroatianStats();
+ if(document.getElementById('croatianQuiz')?.children.length)return;
+ nextCroatianQuestion(true);
+}
+
+function currentCroatianQuestion(){
+ return croatianQuestions().find(q=>String(q.id)===String(currentCroatianId))||null;
+}
+
+function randomCroatianPendingId(){
+ if(!croatianPendingIds.length)return null;
+ let candidates=croatianPendingIds;
+ if(candidates.length>1&&previousCroatianId){
+   const filtered=candidates.filter(id=>id!==previousCroatianId);
+   if(filtered.length)candidates=filtered;
+ }
+ const chosen=candidates[Math.floor(Math.random()*candidates.length)];
+ const idx=croatianPendingIds.indexOf(chosen);
+ if(idx>=0)croatianPendingIds.splice(idx,1);
+ return chosen;
+}
+
+function nextCroatianQuestion(initial=false){
+ const pool=croatianQuestions();
+ const host=document.getElementById('croatianQuiz');
+ updateCroatianStats();
+ if(!host)return;
+ if(!pool.length){host.innerHTML='<div class="card small">Ainda não existem perguntas de croata.</div>';return;}
+ if(!croatianPendingIds.length){
+   host.innerHTML=`<div class="card"><span class="tag">Treino concluído</span><div class="q" style="margin-top:12px"><strong>🎉 Dominou todas as ${pool.length} perguntas de croata.</strong></div><div class="actions" style="margin-top:12px"><button class="primary" onclick="restartCroatianTraining()">Repetir treino</button></div></div>`;
+   return;
+ }
+ currentCroatianId=randomCroatianPendingId();
+ renderCroatianQuiz();
+}
+
+function registerCroatianAttempt(i,ok){
+ const card=document.getElementById('hrq'+i);
+ if(!card||card.dataset.done==='1')return false;
+ card.dataset.done='1';
+ croatianAnswered++;
+ const id=String(currentCroatianId);
+ if(ok){
+   if(!croatianMasteredIds.has(id)){croatianMasteredIds.add(id);croatianCorrect++;}
+ }else{
+   croatianMasteredIds.delete(id);
+   if(currentCroatianId&&!croatianPendingIds.includes(currentCroatianId))croatianPendingIds.push(currentCroatianId);
+ }
+ previousCroatianId=currentCroatianId;
+ saveCroatianProgress();
+ updateCroatianStats();
+ const next=document.getElementById('hrnext'+i);
+ if(next){next.classList.remove('hidden');const b=next.querySelector('button');if(b)b.disabled=false;}
+ return true;
+}
+
+
 let masteredQuestionIds = new Set();
 let persistedTrainingStats = {
   theoryAnswered: 0,
@@ -986,6 +1881,11 @@ function showAnswerAutocomplete(input){
    return;
  }
 
+ if(input.closest?.('#croatianQuiz') && !croatianSuggestionsEnabled){
+   closeAnswerAutocomplete();
+   return;
+ }
+
  const info=currentAnswerTokenInfo(input);
  const suggestions=answerWordSuggestionsFor(info.token);
 
@@ -1143,14 +2043,182 @@ document.querySelectorAll('.tab').forEach(btn=>{
    }
    if(btn.dataset.panel==='expressions') renderExpressionQuiz();
    if(btn.dataset.panel==='expressionBase') renderExpressionBank();
+   if(btn.dataset.panel==='croatianTraining'){
+     loadCroatianSuggestionsPreference();
+     updateCroatianSuggestionsButton();
+     ensureCroatianTraining();
+   }
+   if(btn.dataset.panel==='croatianBase') renderCroatianBank();
+   if(btn.dataset.panel==='physicsTraining') ensurePhysicsTraining();
+   if(btn.dataset.panel==='physicsBase') renderPhysicsBank();
  });
 });
+
+const PHYSICS_INTERFACES_IMPORT_KEY='codigoEstrada.physicsInterfacesImport.20261126.v1';
+const PHYSICS_INTERFACE_QUESTIONS=[{"id":"phy-interface-20261126-01","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 1: partindo do lado quente, utilize a diferença de temperatura da primeira camada.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_1","explicacao":"T1 = T0 − ΔT1.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_1|T₁|T1]]=T_0-[[ΔT_1|ΔT₁|Delta T1]]","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 1","temperatura entre os materiais 1 e 2"]},{"id":"phy-interface-20261126-02","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 1: partindo do lado quente, utilize o fluxo e a resistência térmica.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_1","explicacao":"T1 = T0 − q_total R1.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_1|T₁|T1]]=T_0-q_{\\mathrm{total}}[[R₁|R_1|R1]]","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 1","temperatura entre os materiais 1 e 2"]},{"id":"phy-interface-20261126-03","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 2: partindo da interface anterior, utilize a diferença de temperatura da camada.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_2","explicacao":"T2 = T1 − ΔT2.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_2|T₂|T2]]=T_1-[[ΔT_2|ΔT₂|Delta T2]]","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 2","temperatura entre os materiais 2 e 3"]},{"id":"phy-interface-20261126-04","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 2: partindo da interface anterior, utilize o fluxo e a resistência térmica.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_2","explicacao":"T2 = T1 − q_total R2.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_2|T₂|T2]]=T_1-q_{\\mathrm{total}}[[R₂|R_2|R2]]","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 2","temperatura entre os materiais 2 e 3"]},{"id":"phy-interface-20261126-05","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 2: partindo diretamente do lado quente.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_2","explicacao":"T2 = T0 − q_total(R1 + R2).","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_2|T₂|T2]]=T_0-q_{\\mathrm{total}}([[R₁|R_1|R1]]+[[R₂|R_2|R2]])","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 2","temperatura entre os materiais 2 e 3"]},{"id":"phy-interface-20261126-06","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 2: partindo do lado frio.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_2","explicacao":"T2 = T3 + q_total R3.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_2|T₂|T2]]=T_3+q_{\\mathrm{total}}[[R₃|R_3|R3]]","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 2","temperatura entre os materiais 2 e 3"]},{"id":"phy-interface-20261126-07","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Interface 1: partindo do lado frio.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"T_1","explicacao":"T1 = T3 + q_total(R3 + R2).","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[T_1|T₁|T1]]=T_3+q_{\\mathrm{total}}([[R₃|R_3|R3]]+[[R₂|R_2|R2]])","fisica_unidades":["K","kelvin"],"fisica_nomes":["temperatura da interface 1","temperatura entre os materiais 1 e 2"]},{"id":"phy-interface-20261126-08","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Três materiais em série: complete a igualdade em regime estacionário, sem perdas laterais.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"q_total","explicacao":"O fluxo de calor é igual em todas as camadas.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[q_total|qtotal]]=q_1=q_2=[[q₃|q_3|q3]]","fisica_unidades":["W","watt","watts"],"fisica_nomes":["potência térmica total","fluxo de calor total"]},{"id":"phy-interface-20261126-09","categoria":"Térmica — Materiais em série e interfaces","tipo":"fill","pergunta":"Três materiais em série: complete a relação aditiva entre as três camadas.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"ΔT_total","explicacao":"A diferença de temperatura total é a soma das diferenças em cada camada.","imagem":"imagens/fisica_interfaces_3_materiais.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[ΔT_total|Delta T_total]]=\\Delta T_1+\\Delta T_2+[[ΔT_3|ΔT₃|Delta T3]]","fisica_unidades":["K","kelvin"],"fisica_nomes":["diferença de temperatura total"]}];
+function mergePhysicsInterfaceQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_INTERFACE_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));
+ return added.length;
+}
+function physicsInterfacesImportDone(){
+ try{return localStorage.getItem(PHYSICS_INTERFACES_IMPORT_KEY)==='1';}catch{return false;}
+}
+function markPhysicsInterfacesImported(){
+ try{localStorage.setItem(PHYSICS_INTERFACES_IMPORT_KEY,'1');}catch{}
+}
+
+const PHYSICS_ICE_IMPORT_KEY='codigoEstrada.physicsIceImport.20261127.v1';
+const PHYSICS_ICE_QUESTIONS=[{"id":"phy-ice-20261127-01","categoria":"Térmica — Conservação de energia e fusão do gelo","tipo":"fill","pergunta":"Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nComplete a igualdade entre a energia que entra e a energia recebida.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"ΔQ_caixa","explicacao":"Conservação da energia: o calor que atravessa a caixa é igual ao calor absorvido pelo gelo.","imagem":"imagens/fisica_conservacao_caixa_gelo.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[ΔQ_caixa|Delta Q_caixa]]= [[Q_gelo]]","fisica_unidades":["J","joule","joules"],"fisica_nomes":["quantidade de calor transferida para o interior da caixa","energia térmica recebida pela caixa"]},{"id":"phy-ice-20261127-02","categoria":"Térmica — Conservação de energia e fusão do gelo","tipo":"fill","pergunta":"Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total constante durante o intervalo de tempo.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"ΔQ_caixa","explicacao":"Multiplique a potência térmica total que atravessa a caixa pelo intervalo de tempo, admitindo potência constante.","imagem":"imagens/fisica_conservacao_caixa_gelo.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[ΔQ_caixa|Delta Q_caixa]]= [[q_caixa]]\\Delta t","fisica_unidades":["J","joule","joules"],"fisica_nomes":["quantidade de calor transferida para o interior da caixa","energia térmica recebida pela caixa"]},{"id":"phy-ice-20261127-03","categoria":"Térmica — Conservação de energia e fusão do gelo","tipo":"fill","pergunta":"Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere apenas a energia associada à mudança de estado físico.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"Q_gelo","explicacao":"Durante a fusão, o calor absorvido é o produto da massa fundida pelo calor latente específico de fusão.","imagem":"imagens/fisica_conservacao_caixa_gelo.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[Q_gelo]]= [[m_gelo]]\\lambda_{\\mathrm{gelo}}","fisica_unidades":["J","joule","joules"],"fisica_nomes":["quantidade de calor absorvida pelo gelo","energia térmica absorvida pelo gelo"]},{"id":"phy-ice-20261127-04","categoria":"Térmica — Conservação de energia e fusão do gelo","tipo":"fill","pergunta":"Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total constante durante a fusão.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"m_gelo","explicacao":"Igualando a energia que entra na caixa à energia necessária à fusão: q_caixa Δt = m_gelo λ_gelo. Isole a massa.","imagem":"imagens/fisica_conservacao_caixa_gelo.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[m_gelo]]=\\frac{[[q_caixa]]\\Delta t}{[[λ_gelo|lambda gelo|lambda_gelo]]}","fisica_unidades":["kg","quilograma","quilogramas"],"fisica_nomes":["massa de gelo fundido","massa de gelo que derrete"]},{"id":"phy-ice-20261127-05","categoria":"Térmica — Conservação de energia e fusão do gelo","tipo":"fill","pergunta":"Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total constante durante a fusão.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"Δt","explicacao":"Para fundir a massa indicada, divida a energia de fusão pela potência térmica total constante.","imagem":"imagens/fisica_conservacao_caixa_gelo.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[Δt|Delta t]]=\\frac{[[m_gelo]]\\lambda_{\\mathrm{gelo}}}{[[q_caixa]]}","fisica_unidades":["s","segundo","segundos"],"fisica_nomes":["intervalo de tempo","tempo de fusão"]},{"id":"phy-ice-20261127-06","categoria":"Térmica — Conservação de energia e fusão do gelo","tipo":"fill","pergunta":"Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total média durante o processo de fusão.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"q_caixa","explicacao":"A potência térmica média que entra na caixa corresponde à energia de fusão dividida pelo intervalo de tempo.","imagem":"imagens/fisica_conservacao_caixa_gelo.png","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[q_caixa]]=\\frac{[[m_gelo]]\\lambda_{\\mathrm{gelo}}}{[[Δt|Delta t]]}","fisica_unidades":["W","watt","watts"],"fisica_nomes":["potência térmica total que entra na caixa","fluxo de calor total para o interior da caixa"]}];
+function mergePhysicsIceQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_ICE_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));
+ return added.length;
+}
+function physicsIceImportDone(){try{return localStorage.getItem(PHYSICS_ICE_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsIceImported(){try{localStorage.setItem(PHYSICS_ICE_IMPORT_KEY,'1');}catch{}}
+
+
+const PHYSICS_AREA_NORMALIZATION_IMPORT_KEY='codigoEstrada.physicsAreaNormalizationImport.20261127.v1';
+const PHYSICS_AREA_NORMALIZATION_QUESTIONS=[{"id":"phy-area-norm-20261127-01","categoria":"Térmica — Área desconhecida e grandezas normalizadas","tipo":"fill","pergunta":"Quando o enunciado não fornece a área da parede, trabalhe com a resistência térmica normalizada pela área (área de referência de 1 m²).\nComplete a relação entre a resistência normalizada, a resistência térmica e a área.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"R''","explicacao":"A resistência térmica normalizada pela área obtém-se por R'' = R A. Se a área não é conhecida, esta formulação evita a necessidade de A.","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[R''|Rpp|R areica|R por unidade de area]]=R A","fisica_unidades":["m²·K/W","m² K/W","m2K/W","metro quadrado kelvin por watt"],"fisica_nomes":["resistência térmica normalizada pela área","resistência térmica por unidade de área","resistência térmica areica"]},{"id":"phy-area-norm-20261127-02","categoria":"Térmica — Área desconhecida e grandezas normalizadas","tipo":"fill","pergunta":"Quando a área é desconhecida, a resistência térmica normalizada pela área de cada material pode ser calculada diretamente.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"R''","explicacao":"Como R = Δx/(kA), ao multiplicar por A obtém-se R'' = Δx/k.","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[R''|Rpp|R areica|R por unidade de area]]=\\frac{[[Δx|Delta x]]}{[[k]]}","fisica_unidades":["m²·K/W","m² K/W","m2K/W","metro quadrado kelvin por watt"],"fisica_nomes":["resistência térmica normalizada pela área","resistência térmica por unidade de área","resistência térmica areica"]},{"id":"phy-area-norm-20261127-03","categoria":"Térmica — Área desconhecida e grandezas normalizadas","tipo":"fill","pergunta":"Para vários materiais em série e com a mesma área transversal, a resistência térmica equivalente normalizada pela área é a soma das resistências normalizadas de cada camada.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"R''_eq","explicacao":"Em série, as resistências normalizadas pela área somam-se diretamente.","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[R''_eq|Rpp_eq|R areica equivalente]]=R^{\\prime\\prime}_{1}+R^{\\prime\\prime}_{2}+\\cdots+R^{\\prime\\prime}_{n}","fisica_unidades":["m²·K/W","m² K/W","m2K/W","metro quadrado kelvin por watt"],"fisica_nomes":["resistência térmica equivalente normalizada pela área","resistência térmica equivalente por unidade de área"]},{"id":"phy-area-norm-20261127-04","categoria":"Térmica — Área desconhecida e grandezas normalizadas","tipo":"fill","pergunta":"Quando a área é desconhecida, também é útil trabalhar com a potência térmica por unidade de área.\nComplete a expressão da potência térmica areica em função da diferença de temperatura total e da resistência equivalente normalizada pela área.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"regime estacionário","fisica_foco":"q''","explicacao":"A potência térmica por unidade de área é dada por q'' = ΔT_total / R''_eq.","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[q''|qpp|q areica]]=\\frac{[[ΔT_total|Delta T_total]]}{[[R''_eq|Rpp_eq]]}","fisica_unidades":["W/m²","W/m2","watt por metro quadrado"],"fisica_nomes":["potência térmica por unidade de área","fluxo de calor por unidade de área","potência térmica areica"]},{"id":"phy-area-norm-20261127-05","categoria":"Térmica — Área desconhecida e grandezas normalizadas","tipo":"fill","pergunta":"Se mais tarde conhecer a área, pode recuperar a resistência térmica comum a partir da resistência normalizada.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"R","explicacao":"Da relação R'' = R A resulta R = R''/A.","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[R]]=\\frac{[[R''|Rpp]]}{[[A]]}","fisica_unidades":["K/W","K por W","kelvin por watt"],"fisica_nomes":["resistência térmica","resistência térmica total"]}];
+function mergePhysicsAreaNormalizationQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_AREA_NORMALIZATION_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));
+ return added.length;
+}
+function physicsAreaNormalizationImportDone(){try{return localStorage.getItem(PHYSICS_AREA_NORMALIZATION_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsAreaNormalizationImported(){try{localStorage.setItem(PHYSICS_AREA_NORMALIZATION_IMPORT_KEY,'1');}catch{}}
+
+
+// Reexecutar uma vez a importação após a correção de novembro de 2026.
+// Os IDs das perguntas não mudam: preservar edições e progresso.
+const PHYSICS_GRADIENT_IMPORT_KEY='codigoEstrada.physicsGradientImport.20261127.v3';
+const PHYSICS_GRADIENT_QUESTIONS=[{"id":"phy-gradient-20261127-01","categoria":"Térmica — Condução térmica","tipo":"fill","pergunta":"Considere uma camada plana de material homogéneo, em regime estacionário unidimensional, com condutividade constante e sem geração interna de calor. Complete a expressão e indique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"g","explicacao":"O gradiente de temperatura indica a variação da temperatura por unidade de distância. Nesta expressão, g é o módulo do gradiente médio: g = |ΔT|/Δx, com Δx > 0. Para um perfil linear coincide com o módulo do gradiente local. A unidade SI é K/m.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[g]]=\\frac{\\left|\\Delta T\\right|}{[[Δx|Delta x|\\Delta x]]}","fisica_unidades":["K/m","K·m⁻¹","K m^-1","K/m^1","kelvin por metro","kelvins por metro"],"fisica_nomes":["gradiente de temperatura","gradiente térmico","módulo do gradiente de temperatura","módulo do gradiente térmico","magnitude do gradiente de temperatura","módulo do gradiente médio de temperatura"]},{"id":"phy-gradient-20261127-02","categoria":"Térmica — Condução térmica","tipo":"fill","pergunta":"Considere uma camada plana de material homogéneo, em regime estacionário unidimensional, com condutividade constante e sem geração interna de calor. Complete a expressão e indique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"g","explicacao":"O módulo do quociente ΔT/Δx é igual a |ΔT|/Δx quando Δx > 0. Numa camada homogénea com perfil linear, coincide com o módulo do gradiente local. A unidade SI é K/m.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[g]]=\\left|\\frac{[[ΔT|Delta T|\\Delta T]]}{\\Delta x}\\right|","fisica_unidades":["K/m","K·m⁻¹","K m^-1","K/m^1","kelvin por metro","kelvins por metro"],"fisica_nomes":["gradiente de temperatura","gradiente térmico","módulo do gradiente de temperatura","módulo do gradiente térmico","magnitude do gradiente de temperatura","módulo do gradiente médio de temperatura"]},{"id":"phy-gradient-20261127-03","categoria":"Térmica — Condução térmica","tipo":"fill","pergunta":"Considere uma camada plana de material homogéneo, em regime estacionário unidimensional, com condutividade constante e sem geração interna de calor. Complete a expressão e indique uma designação aceite e a unidade SI da grandeza do primeiro membro.","grupo":"fisica","fisica_tipo":"derivada","fisica_foco":"g","explicacao":"Da lei de Fourier para condução unidimensional resulta |q| = k A g. Isolando g, obtém-se g = |q|/(kA), com k > 0 e A > 0. A unidade é W/[(W/(m·K))·m²] = K/m. q é a potência térmica, em W, e não a densidade de fluxo térmico.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"[[g]]=\\frac{\\left|[[q]]\\right|}{[[k]][[A]]}","fisica_unidades":["K/m","K·m⁻¹","K m^-1","K/m^1","kelvin por metro","kelvins por metro"],"fisica_nomes":["gradiente de temperatura","gradiente térmico","módulo do gradiente de temperatura","módulo do gradiente térmico","magnitude do gradiente de temperatura","módulo do gradiente médio de temperatura"]}];
+function mergePhysicsGradientQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_GRADIENT_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));
+ return added.length;
+}
+function physicsGradientImportDone(){try{return localStorage.getItem(PHYSICS_GRADIENT_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsGradientImported(){try{localStorage.setItem(PHYSICS_GRADIENT_IMPORT_KEY,'1');}catch{}}
+
+
+const PHYSICS_EXPONENT_IMPORT_KEY='codigoEstrada.physicsExponentsImport.20261127.v1';
+const PHYSICS_EXPONENT_QUESTIONS=[{"id":"phy-exponents-20261127-01","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Escreva a unidade que fica no denominador.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"m⁻¹ = 1/m. Um expoente negativo indica o inverso da base.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\mathrm{m}^{-1}=\\frac{1}{[[m]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-02","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Converta a potência negativa numa fração.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"K⁻¹ = 1/K.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\mathrm{K}^{-1}=\\frac{1}{[[K]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-03","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Escreva a expressão da esquerda como uma única fração.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"W·m⁻¹·K⁻¹ = W/(m·K), unidade da condutividade térmica.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\mathrm{W}\\cdot\\mathrm{m}^{-1}\\cdot\\mathrm{K}^{-1}=\\frac{[[W]]}{[[m]]\\cdot[[K]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-04","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Passe os fatores do denominador para o numerador, usando potências.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"Cada fator do denominador passa para o numerador com expoente −1.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\frac{\\mathrm{W}}{\\mathrm{m}\\cdot\\mathrm{K}}=\\mathrm{W}\\cdot\\mathrm{m}^{[[-1]]}\\cdot\\mathrm{K}^{[[-1]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-05","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Converta a potência negativa numa fração.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"m⁻² = 1/m². O expoente no denominador é positivo.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\mathrm{m}^{-2}=\\frac{1}{\\mathrm{m}^{[[2]]}}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-06","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Escreva a fração como uma potência.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"1/K⁴ = K⁻⁴.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\frac{1}{\\mathrm{K}^{4}}=\\mathrm{K}^{[[-4]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-07","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Escreva como uma única fração.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"J·kg⁻¹·K⁻¹ = J/(kg·K), unidade do calor específico.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\mathrm{J}\\cdot\\mathrm{kg}^{-1}\\cdot\\mathrm{K}^{-1}=\\frac{[[J]]}{[[kg]]\\cdot[[K]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-08","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Converta os fatores do denominador em potências no numerador.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"W/(m²·K⁴) = W·m⁻²·K⁻⁴, unidade da constante de Stefan-Boltzmann.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\frac{\\mathrm{W}}{\\mathrm{m}^{2}\\cdot\\mathrm{K}^{4}}=\\mathrm{W}\\cdot\\mathrm{m}^{[[-2]]}\\cdot\\mathrm{K}^{[[-4]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-09","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Escreva a expressão como uma fração.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"m²·K·W⁻¹ = m²·K/W, unidade da resistência térmica normalizada pela área.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\mathrm{m}^{2}\\cdot\\mathrm{K}\\cdot\\mathrm{W}^{-1}=\\frac{\\mathrm{m}^{2}\\cdot\\mathrm{K}}{[[W]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-10","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Multiplique as potências de igual base.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"Somam-se os expoentes: 3 + 2 = 5.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"x^{3}\\cdot x^{2}=x^{[[5]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-11","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Divida as potências de igual base, para x diferente de zero.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"Subtraem-se os expoentes: 2 − 5 = −3.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\frac{x^{2}}{x^{5}}=x^{[[-3]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-12","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Simplifique a potência de uma potência.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"Multiplicam-se os expoentes: 2 × 3 = 6.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\left(x^{2}\\right)^{3}=x^{[[6]]}","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-13","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Considere x diferente de zero. Complete a igualdade.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"Uma base não nula elevada a zero é igual a 1.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"x^{0}=[[1]]","fisica_unidades":[],"fisica_nomes":[]},{"id":"phy-exponents-20261127-14","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","pergunta":"Escreva a fração como uma potência de base dez.","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","explicacao":"1/1000 = 10⁻³.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\frac{1}{10^{3}}=10^{[[-3]]}","fisica_unidades":[],"fisica_nomes":[]}];
+function mergePhysicsExponentQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_EXPONENT_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));
+ return added.length;
+}
+function physicsExponentImportDone(){try{return localStorage.getItem(PHYSICS_EXPONENT_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsExponentImported(){try{localStorage.setItem(PHYSICS_EXPONENT_IMPORT_KEY,'1');}catch{}}
+
+const PHYSICS_SCIENTIFIC_IMPORT_KEY='codigoEstrada.physicsScientificCopperImport.20261127.v1';
+const PHYSICS_SCIENTIFIC_QUESTIONS=[{"id":"phy-scientific-copper-20261127-01","categoria":"Matemática aplicada à Física — Exponenciação e unidades","tipo":"fill","grupo":"fisica","fisica_tipo":"matemática","fisica_foco":"","pergunta":"Resistência térmica do cobre — operações com potências de base 10.\nA expressão inicial e os coeficientes decimais são fornecidos. Complete os 10 expoentes e os dois sinais das operações nas etapas seguintes, pela ordem de leitura (de cima para baixo, da esquerda para a direita). Não é necessário indicar a unidade SI.","explicacao":"Na divisão, 0 − (−4) = 4. O quociente 0,03/3609 é aproximadamente 8,312552 × 10⁻⁶. Na multiplicação, −6 + 4 = −2. O resultado é aproximadamente 8,312552 × 10⁻² K/W.","imagem":"","respostas":[],"respostas_multiplas":[],"campos_resposta":[],"fisica_formula_latex":"\\begin{aligned}\nR_{\\mathrm{Cu}}&=\\frac{0{,}03}{3609\\times10^{-4}}\\\\[6pt]\n&=\\frac{0{,}03\\times10^{[[0]]}}{3609\\times10^{[[-4]]}}\\\\[6pt]\n&=\\frac{0{,}03}{3609}\\times10^{[[0]][[-]]([[-4]])}\\\\[6pt]\n&=\\frac{0{,}03}{3609}\\times10^{[[4]]}\\\\[6pt]\n&\\approx 8{,}312552\\times10^{[[-6]]}\\times10^{[[4]]}\\\\[6pt]\n&\\approx 8{,}312552\\times10^{[[-6]][[+]][[4]]}\\\\[6pt]\n&\\approx 8{,}312552\\times10^{[[-2]]}\n\\end{aligned}","fisica_unidades":[],"fisica_nomes":[]}];
+function mergePhysicsScientificQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_SCIENTIFIC_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));
+ return added.length;
+}
+function physicsScientificImportDone(){try{return localStorage.getItem(PHYSICS_SCIENTIFIC_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsScientificImported(){try{localStorage.setItem(PHYSICS_SCIENTIFIC_IMPORT_KEY,'1');}catch{}}
+
+
+const PHYSICS_ADD_SUB_IMPORT_KEY='codigoEstrada.physicsAddSubImport.20261127.v1';
+const PHYSICS_ADD_SUB_QUESTIONS=[{"id": "phy-exponents-add-sub-20261127-01", "categoria": "Matemática aplicada à Física — Exponenciação e unidades", "tipo": "fill", "grupo": "fisica", "fisica_tipo": "matemática", "fisica_foco": "", "pergunta": "Adição e subtração de números em notação científica com o mesmo expoente. Complete os seis espaços: os expoentes e o sinal que relaciona os coeficientes em cada operação.", "explicacao": "Quando as potências de 10 têm o mesmo expoente n, somam-se ou subtraem-se os coeficientes e mantém-se 10 elevado a n. Se os expoentes forem diferentes, igualam-se primeiro. Se necessário, normaliza-se o resultado para obter notação científica.", "imagem": "", "respostas": [], "respostas_multiplas": [], "campos_resposta": [], "fisica_formula_latex": "a\\times10^n+b\\times10^{[[n]]}=(a[[+]]b)\\times10^{[[n]]}\n\na\\times10^n-b\\times10^{[[n]]}=(a[[-|−]]b)\\times10^{[[n]]}", "fisica_unidades": [], "fisica_nomes": [], "fisica_exige_nome": false, "fisica_exige_unidade": false}];
+function mergePhysicsAddSubQuestions(base){
+ const ids=new Set(base.map(q=>String(q.id)));
+ const added=PHYSICS_ADD_SUB_QUESTIONS.filter(q=>!ids.has(q.id));
+ base.push(...added.map(q=>JSON.parse(JSON.stringify(q))));return added.length;
+}
+function physicsAddSubImportDone(){try{return localStorage.getItem(PHYSICS_ADD_SUB_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsAddSubImported(){try{localStorage.setItem(PHYSICS_ADD_SUB_IMPORT_KEY,'1');}catch{}}
 
 async function fetchQuestions(){
  const url = IS_ADMIN ? '/api/questions' : `data/perguntas.json?v=${Date.now()}`;
  const r=await fetch(url,{cache:'no-store'});
  if(!r.ok)throw new Error('Não foi possível carregar as perguntas.');
- return await r.json();
+ const base=await r.json();
+
+ // Primeira instalação da área de croata: só importa a lista inicial se
+ // ainda não existir nenhuma pergunta com grupo="croata".
+ if(!base.some(q=>(q.grupo||'')==='croata')){
+   try{
+     const seedResponse=await fetch(`data/croata.json?v=${Date.now()}`,{cache:'no-store'});
+     if(seedResponse.ok){
+       const seed=await seedResponse.json();
+       const ids=new Set(base.map(q=>String(q.id)));
+       seed.forEach(q=>{if(!ids.has(String(q.id)))base.push(q)});
+       if(IS_ADMIN)window.__croatianSeedJustImported=true;
+     }
+   }catch{}
+ }
+
+ // Primeira instalação da área de Física.
+ const hadPhysics=base.some(q=>(q.grupo||'')==='fisica');
+ if(!hadPhysics){
+   try{
+     const seedResponse=await fetch(`data/fisica.json?v=${Date.now()}`,{cache:'no-store'});
+     if(seedResponse.ok){
+       const seed=await seedResponse.json();
+       const ids=new Set(base.map(q=>String(q.id)));
+       seed.forEach(q=>{if(!ids.has(String(q.id)))base.push(q)});
+       if(IS_ADMIN)window.__physicsSeedJustImported=true;
+     }
+   }catch{}
+ }
+
+ // Atualização incremental para instalações de Física já existentes.
+ // No site público, o banco publicado é a fonte de verdade; numa instalação
+ // inicial sem perguntas de Física, também disponibilizamos estas perguntas.
+ if(IS_ADMIN && !physicsInterfacesImportDone()){
+   const added=mergePhysicsInterfaceQuestions(base);
+   if(added)window.__physicsInterfacesNeedSave=true;
+   else markPhysicsInterfacesImported();
+ }else if(!IS_ADMIN && !hadPhysics){
+   mergePhysicsInterfaceQuestions(base);
+ }
+ if(IS_ADMIN && !physicsIceImportDone()){
+   if(mergePhysicsIceQuestions(base))window.__physicsIceNeedSave=true;
+   else markPhysicsIceImported();
+ }else if(!IS_ADMIN && !hadPhysics){
+   mergePhysicsIceQuestions(base);
+ }
+ if(IS_ADMIN && !physicsAreaNormalizationImportDone()){
+   if(mergePhysicsAreaNormalizationQuestions(base))window.__physicsAreaNormalizationNeedSave=true;
+   else markPhysicsAreaNormalizationImported();
+ }else if(!IS_ADMIN && !hadPhysics){
+   mergePhysicsAreaNormalizationQuestions(base);
+ }
+ if(IS_ADMIN && !physicsGradientImportDone()){
+   if(mergePhysicsGradientQuestions(base))window.__physicsGradientNeedSave=true;
+   else markPhysicsGradientImported();
+ }else if(!IS_ADMIN && !hadPhysics){
+   mergePhysicsGradientQuestions(base);
+ }
+ if(IS_ADMIN && !physicsExponentImportDone()){
+   if(mergePhysicsExponentQuestions(base))window.__physicsExponentNeedSave=true;
+   else markPhysicsExponentImported();
+ }else if(!IS_ADMIN && !hadPhysics){
+   mergePhysicsExponentQuestions(base);
+ }
+ if(IS_ADMIN && !physicsScientificImportDone()){
+   if(mergePhysicsScientificQuestions(base))window.__physicsScientificNeedSave=true;
+   else markPhysicsScientificImported();
+ }else if(!IS_ADMIN && !hadPhysics){
+   mergePhysicsScientificQuestions(base);
+ }
+ if(IS_ADMIN && !physicsAddSubImportDone()){
+   if(mergePhysicsAddSubQuestions(base))window.__physicsAddSubNeedSave=true;
+   else markPhysicsAddSubImported();
+ }else if(!IS_ADMIN && !hadPhysics){mergePhysicsAddSubQuestions(base);}
+ return base;
 }
 async function persistQuestions(){
  invalidateAnswerWordVocabulary();
@@ -1164,9 +2232,28 @@ async function loadQuestions(){
    invalidateAnswerWordVocabulary();
 
    // Compatibilidade: perguntas antigas sem "grupo" são consideradas teóricas.
-   questions.forEach(q=>{ if(!q.grupo) q.grupo='teoria'; });
+   let physicsFormulaUpgraded=false;
+   questions.forEach(q=>{
+     if(!q.grupo) q.grupo='teoria';
+     if(ensurePhysicsFormulaMetadata(q))physicsFormulaUpgraded=true;
+   });
+
+   if(IS_ADMIN && (window.__croatianSeedJustImported||window.__physicsSeedJustImported||window.__physicsInterfacesNeedSave||window.__physicsIceNeedSave||window.__physicsAreaNormalizationNeedSave||window.__physicsGradientNeedSave||window.__physicsExponentNeedSave||window.__physicsScientificNeedSave||window.__physicsAddSubNeedSave||physicsFormulaUpgraded)){
+     await persistQuestions();
+     window.__croatianSeedJustImported=false;
+     window.__physicsSeedJustImported=false;
+     if(window.__physicsInterfacesNeedSave){markPhysicsInterfacesImported();window.__physicsInterfacesNeedSave=false;}
+     if(window.__physicsIceNeedSave){markPhysicsIceImported();window.__physicsIceNeedSave=false;}
+     if(window.__physicsAreaNormalizationNeedSave){markPhysicsAreaNormalizationImported();window.__physicsAreaNormalizationNeedSave=false;}
+     if(window.__physicsGradientNeedSave){markPhysicsGradientImported();window.__physicsGradientNeedSave=false;}
+     if(window.__physicsExponentNeedSave){markPhysicsExponentImported();window.__physicsExponentNeedSave=false;}
+     if(window.__physicsScientificNeedSave){markPhysicsScientificImported();window.__physicsScientificNeedSave=false;}
+     if(window.__physicsAddSubNeedSave){markPhysicsAddSubImported();window.__physicsAddSubNeedSave=false;}
+   }
 
    loadTrainingProgress();
+   loadCroatianProgress();
+   loadPhysicsProgress();
    loadTrainingCategoryFilters();
    loadCategoryGameSelections();
    pruneTrainingProgress();
@@ -1204,6 +2291,12 @@ async function loadQuestions(){
    document.getElementById('practiceAnswered').textContent=practiceAnswered;
 
    renderBank();
+   renderCroatianBank();
+   renderPhysicsBank();
+   loadCroatianProgress();
+   loadPhysicsProgress();
+   updateCroatianStats();
+   updatePhysicsStats();
    renderCategoryGameSelection();
    installCategoryGameInputUX();
 
@@ -1220,13 +2313,17 @@ async function loadQuestions(){
  }catch(e){
    document.getElementById('quiz').innerHTML=`<div class="card feedback bad" style="display:block">${esc(e.message)}</div>`;
    document.getElementById('practiceQuiz').innerHTML=`<div class="card feedback bad" style="display:block">${esc(e.message)}</div>`;
+   const ph=document.getElementById('physicsQuiz');if(ph)ph.innerHTML=`<div class="card feedback bad" style="display:block">${esc(e.message)}</div>`;
  }
 }
 function theoryQuestions(){
- return questions.filter(q=>(q.grupo||'teoria')!=='pratica');
+ return questions.filter(q=>(q.grupo||'teoria')==='teoria');
 }
 function practiceQuestions(){
  return questions.filter(q=>(q.grupo||'teoria')==='pratica');
+}
+function croatianQuestions(){
+ return questions.filter(q=>(q.grupo||'')==='croata');
 }
 
 
@@ -2453,7 +3550,7 @@ function answerSummary(q){
 
 function bankCategorySuggestions(){
  const seen=new Map();
- questions.forEach(q=>{
+ questions.filter(q=>['teoria','pratica'].includes(q.grupo||'teoria')).forEach(q=>{
    const value=String(q.categoria||'Sem categoria').trim()||'Sem categoria';
    const key=norm(value);
    if(!seen.has(key))seen.set(key,value);
@@ -2547,17 +3644,78 @@ async function saveInlineCategoryEdit(id){
  }
 }
 
+
+
+function physicsCategoryNames(){
+ return [...new Set(physicsQuestions().map(q=>String(q.categoria||'Sem categoria')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt',{sensitivity:'base'}));
+}
+function syncPhysicsCategoryFilter(){
+ const el=document.getElementById('physicsCategoryFilter');if(!el)return;const current=el.value;
+ el.innerHTML='<option value="">Todas</option>'+physicsCategoryNames().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ if([...el.options].some(o=>o.value===current))el.value=current;
+}
+function physicsKindLabel(q){
+ const k=q.fisica_tipo||'';const map={'original':'✅ Original','derivada':'🔵 Derivada','referência':'🟠 Referência','conversão':'🔁 Conversão','regime estacionário':'🧱 Regime estacionário','geometria':'📐 Geometria','sinais':'± Sinais','matemática':'Matemática'};return map[k]||'⚛️ Física';
+}
+function physicsBankSearchText(q){
+ return norm([q.categoria,q.pergunta,answerSummary(q),q.fisica_tipo,q.fisica_formula_latex,q.fisica_foco,...physicsNamesForQuestion(q),...(Array.isArray(q.fisica_unidades)?q.fisica_unidades:[]),q.explicacao].filter(Boolean).join(' '));
+}
+function renderPhysicsBank(){
+ const host=document.getElementById('physicsBankList');if(!host)return;syncPhysicsCategoryFilter();
+ const s=norm(document.getElementById('physicsSearch')?.value||''),f=document.getElementById('physicsFilter')?.value||'',cat=document.getElementById('physicsCategoryFilter')?.value||'';
+ const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||q.categoria===cat)&&(!s||physicsBankSearchText(q).includes(s)));
+ const count=document.getElementById('physicsBankCount');if(count)count.textContent=physicsQuestions().length;
+ host.innerHTML=list.map(q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}"><div class="toolbar"><div><span class="tag">⚛️ ${esc(q.categoria||'Física')}</span><span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`).join('')||'<div class="card small">Sem resultados.</div>';
+ list.forEach(q=>{if(!q.fisica_formula_latex)return;const el=host.querySelector(`[data-physics-formula-id="${CSS.escape(String(q.id))}"]`);if(el)setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));});
+}
+
+function createPhysicsQuestion(){
+ questionEditContext=null;document.querySelector('[data-panel="editor"]')?.click();clearEditor(false);document.getElementById('questionArea').value='fisica';document.getElementById('type').value='fill';document.getElementById('category').value='Física — Térmica';document.getElementById('editorTitle').textContent='Criar pergunta de Física';toggleFields();togglePhysicsEditor();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderCroatianBank(){
+ const host=document.getElementById('croatianBankList');
+ if(!host)return;
+ const s=norm(document.getElementById('croatianSearch')?.value||'');
+ const f=document.getElementById('croatianFilter')?.value||'';
+ const list=croatianQuestions().filter(q=>(!f||q.tipo===f)&&(!s||norm((q.categoria||'')+' '+(q.pergunta||'')+' '+answerSummary(q)).includes(s)));
+ const count=document.getElementById('croatianBankCount');
+ if(count)count.textContent=croatianQuestions().length;
+ host.innerHTML=list.map(q=>`<div class="card" data-question-id="${esc(q.id)}">
+   <div class="toolbar">
+     <div><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="tag question-area-tag">Croata</span></div>
+     ${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}
+   </div>
+   ${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}
+   <div class="q">${formatQuestionText(q.pergunta,false)}</div>
+   <div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>
+   ${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Explicação:</strong> ${esc(q.explicacao)}</div>`:''}
+ </div>`).join('')||'<div class="card small">Sem resultados.</div>';
+}
+
+function createCroatianQuestion(){
+ questionEditContext=null;
+ document.querySelector('[data-panel="editor"]')?.click();
+ clearEditor(false);
+ document.getElementById('questionArea').value='croata';
+ document.getElementById('category').value='Vocabulário e expressões';
+ document.getElementById('editorTitle').textContent='Criar pergunta de croata';
+ updateEditorSecondaryButton();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function renderBank(){
  const s=norm(document.getElementById('search')?.value||'');
  const f=document.getElementById('filter')?.value||'';
  const area=document.getElementById('areaFilter')?.value||'';
- const A=questions.filter(q=>{
+ const roadQuestions=questions.filter(q=>['teoria','pratica'].includes(q.grupo||'teoria'));
+ const A=roadQuestions.filter(q=>{
    const group=q.grupo||'teoria';
    return (!f||q.tipo===f) &&
           (!area||group===area) &&
           (!s||norm(q.categoria+' '+q.pergunta+' '+answerSummary(q)).includes(s));
  });
- document.getElementById('bankCount').textContent=questions.length;
+ document.getElementById('bankCount').textContent=roadQuestions.length;
 
  let bankDatalist=document.getElementById('bankCategorySuggestions');
  if(!bankDatalist){
@@ -2650,13 +3808,26 @@ function editorSecondaryButton(){
  return buttons.find(b=>b.getAttribute('onclick')==='clearEditor()')||buttons.find(b=>/limpar|cancelar/i.test(b.textContent||''));
 }
 function updateEditorSecondaryButton(){const btn=editorSecondaryButton();if(btn)btn.textContent=questionEditContext?'Cancelar edição':'Limpar';}
-function captureQuestionEditContext(questionId){questionEditContext={id:questionId,search:document.getElementById('search')?.value||'',filter:document.getElementById('filter')?.value||'',scrollY:window.scrollY};updateEditorSecondaryButton();}
+function captureQuestionEditContext(questionId){const q=questions.find(x=>String(x.id)===String(questionId));const g=q?.grupo||'teoria';const panel=g==='croata'?'croatianBase':g==='fisica'?'physicsBase':'bank';questionEditContext={id:questionId,panel,search:panel==='croatianBase'?(document.getElementById('croatianSearch')?.value||''):panel==='physicsBase'?(document.getElementById('physicsSearch')?.value||''):(document.getElementById('search')?.value||''),filter:panel==='croatianBase'?(document.getElementById('croatianFilter')?.value||''):panel==='physicsBase'?(document.getElementById('physicsFilter')?.value||''):(document.getElementById('filter')?.value||''),categoryFilter:panel==='physicsBase'?(document.getElementById('physicsCategoryFilter')?.value||''):'',scrollY:window.scrollY};updateEditorSecondaryButton();}
 function returnToEditedQuestion(questionId,highlight=true){
- const ctx=questionEditContext||{id:questionId};activateQuestionPanel('bank');
- const search=document.getElementById('search'),filter=document.getElementById('filter');
- if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;
- renderBank();
- requestAnimationFrame(()=>{const card=document.querySelector(`[data-question-id="${String(questionId).replace(/"/g,'\\"')}"]`);if(card){card.scrollIntoView({behavior:'smooth',block:'center'});if(highlight){card.classList.add('question-edit-highlight');setTimeout(()=>card.classList.remove('question-edit-highlight'),3200);}}else if(Number.isFinite(ctx.scrollY)){window.scrollTo({top:ctx.scrollY,behavior:'smooth'});}});
+ const ctx=questionEditContext||{id:questionId,panel:'bank'};
+ const panel=ctx.panel||'bank';
+ activateQuestionPanel(panel);
+ if(panel==='croatianBase'){
+   const search=document.getElementById('croatianSearch'),filter=document.getElementById('croatianFilter');
+   if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;renderCroatianBank();
+ }else if(panel==='physicsBase'){
+   const search=document.getElementById('physicsSearch'),filter=document.getElementById('physicsFilter'),cat=document.getElementById('physicsCategoryFilter');
+   if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;renderPhysicsBank();if(cat&&ctx.categoryFilter!==undefined)cat.value=ctx.categoryFilter;renderPhysicsBank();
+ }else{
+   const search=document.getElementById('search'),filter=document.getElementById('filter');
+   if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;renderBank();
+ }
+ requestAnimationFrame(()=>{
+   const card=document.querySelector(`[data-question-id="${String(questionId).replace(/"/g,'\\"')}"]`);
+   if(card){card.scrollIntoView({behavior:'smooth',block:'center'});if(highlight){card.classList.add('question-edit-highlight');setTimeout(()=>card.classList.remove('question-edit-highlight'),3200);}}
+   else if(Number.isFinite(ctx.scrollY)){window.scrollTo({top:ctx.scrollY,behavior:'smooth'});}
+ });
  questionEditContext=null;updateEditorSecondaryButton();
 }
 
@@ -2677,6 +3848,7 @@ function toggleFields(){
  document.getElementById('choiceFields').classList.toggle('hidden',t!=='choice');
  document.getElementById('correctFields').classList.toggle('hidden',t!=='correct');
  if(t==='choice')renderChoiceEditor();
+ togglePhysicsEditor();
  updatePromptPreview();
 }
 function choiceLetter(i){return i<26?String.fromCharCode(65+i):String(i+1)}
@@ -4300,22 +5472,49 @@ async function uploadImageIfNeeded(){if(!currentImage||!currentImage.startsWith(
 async function saveQuestion(){
  try{
   if(!IS_ADMIN)return;const tipo=document.getElementById('type').value;let pergunta='',fillData=null;
+  const area=document.getElementById('questionArea')?.value||'teoria';
+  const physicsFormula=(area==='fisica'&&tipo==='fill')?(document.getElementById('physicsFormulaLatex')?.value||'').trim():'';
   fillData=serializeFillEditor();
   pergunta=fillData.pergunta.trim();
+  if(!pergunta&&physicsFormula)pergunta='****Fórmula de Física****';
   if(!pergunta){saveMsg('Escreva o enunciado.',false);return}
   const id=document.getElementById('editId').value||('q-'+Date.now());
-  const q={id,categoria:document.getElementById('category').value.trim()||'Sem categoria',tipo,pergunta,grupo:document.getElementById('questionArea')?.value||'teoria',explicacao:document.getElementById('explanation').value.trim(),imagem:await uploadImageIfNeeded()};
+  const q={id,categoria:document.getElementById('category').value.trim()||'Sem categoria',tipo,pergunta,grupo:area,explicacao:document.getElementById('explanation').value.trim(),imagem:await uploadImageIfNeeded()};
+  const previousQuestion=questions.find(x=>x.id===id);
+  if(q.grupo==='fisica'){
+    q.fisica_tipo=document.getElementById('physicsKind')?.value||previousQuestion?.fisica_tipo||'derivada';
+    q.fisica_foco=document.getElementById('physicsFocus')?.value?.trim()||previousQuestion?.fisica_foco||'';
+    if(physicsFormula){
+      const markers=physicsFormulaMarkers(physicsFormula);
+      if(!markers.length){saveMsg('Na fórmula de Física, marque pelo menos um espaço com [[...]].',false);return;}
+      if(markers.some(m=>!m.answers.length)){saveMsg('Todos os espaços [[...]] da fórmula precisam da resposta correta.',false);return;}
+      const units=physicsUnitEditorValues();
+      const requireUnit=!!document.getElementById('physicsRequireUnit')?.checked;
+      const requireName=!!document.getElementById('physicsRequireName')?.checked;
+      if(requireUnit&&!units.length){saveMsg('Indique a unidade correta da pergunta de Física.',false);return;}
+      const physicsNames=physicsEditorNames.map(x=>String(x||'').trim()).filter(Boolean);
+      if(requireName&&!physicsNames.length){saveMsg('Adicione pelo menos um nome para a grandeza / elemento em foco.',false);return;}
+      q.fisica_formula_latex=physicsFormula;
+      q.fisica_unidades=units;
+      q.fisica_nomes=[...physicsNames];
+      q.fisica_exige_nome=requireName;
+      q.fisica_exige_unidade=requireUnit;
+    }
+  }
   if(tipo==='fill'){
     q.respostas=fillData.respostas;
     q.respostas_multiplas=fillData.respostas_multiplas||[];
     q.campos_resposta=fillData.campos_resposta||[];
 
-    if(!q.campos_resposta.length){
+    if(q.grupo==='fisica'&&q.fisica_formula_latex){
+      // A fórmula visual e a unidade são os campos de resposta desta pergunta.
+      q.respostas=[];q.respostas_multiplas=[];q.campos_resposta=[];
+    }else if(!q.campos_resposta.length){
       saveMsg('Crie pelo menos um campo [[]] no enunciado.',false);
       return;
     }
 
-    const invalid=q.campos_resposta.findIndex(c=>{
+    const invalid=(q.grupo==='fisica'&&q.fisica_formula_latex)?-1:q.campos_resposta.findIndex(c=>{
       if(c.modo==='set')return !Array.isArray(c.respostas)||c.respostas.length<2;
       return !Array.isArray(c.respostas)||!c.respostas.length;
     });
@@ -4340,7 +5539,10 @@ async function saveQuestion(){
 function clearEditor(returnAfterCancel=true){
  const cancelTarget=returnAfterCancel&&questionEditContext?questionEditContext.id:null;
  document.getElementById('editorTitle').textContent='Criar nova pergunta';
- ['editId','category','prompt','explanation','wrongWord','correctWord'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+ ['editId','category','prompt','explanation','wrongWord','correctWord','physicsFocus','physicsFormulaLatex','physicsUnit','physicsUnitAlternatives'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+ physicsEditorSetNames([]);physicsEditorUnitTargetId='physicsUnit';
+ const pk=document.getElementById('physicsKind');if(pk)pk.value='original';
+ physicsSetEditorRequirements(true,true);
  document.getElementById('type').value='fill';
  document.getElementById('questionArea').value='teoria';document.getElementById('choiceCount').value='4';document.getElementById('statementCorrect').value='false';document.getElementById('imageFile').value='';document.getElementById('preview').innerHTML='';document.getElementById('fillVisualEditor').innerHTML='';resetFillUndoHistory();lastFillEditorRange=null;clearSelectedEditorTable();copiedEditorTableData=null;currentImage='';updateGeneralImageRemoveButton();renderChoiceEditor([],0);toggleFields();const msg=document.getElementById('saveMessage');if(msg)msg.className='feedback';updatePromptPreview();
  if(cancelTarget)returnToEditedQuestion(cancelTarget,false);else if(returnAfterCancel){questionEditContext=null;updateEditorSecondaryButton()}
@@ -4370,9 +5572,18 @@ function editQuestion(id){
  const q=repairAnswerFieldMetadata(questions.find(x=>x.id===id));if(!q)return;captureQuestionEditContext(id);document.querySelector('[data-panel="editor"]').click();document.getElementById('editorTitle').textContent='Editar pergunta';document.getElementById('editId').value=q.id;document.getElementById('category').value=q.categoria||'';document.getElementById('type').value=q.tipo;
  document.getElementById('questionArea').value=q.grupo||'teoria';document.getElementById('explanation').value=q.explicacao||'';
  document.getElementById('prompt').value='';
- loadFillVisualEditor(q.pergunta||'',q.respostas||[],q.respostas_multiplas||[],q.campos_resposta||[]);
+ if(q.grupo==='fisica'&&q.fisica_formula_latex)loadFillVisualEditor(physicsCleanLegacyPromptText(q),[],[],[]);
+ else loadFillVisualEditor(q.pergunta||'',q.respostas||[],q.respostas_multiplas||[],q.campos_resposta||[]);
  if(q.tipo==='choice'){const count=Math.max(2,Math.min(8,(q.opcoes||[]).length||4));document.getElementById('choiceCount').value=String(count);renderChoiceEditor(q.opcoes||[],q.resposta_correta||0)}
  if(q.tipo==='correct'){document.getElementById('statementCorrect').value=String(!!q.frase_correta);document.getElementById('wrongWord').value=q.palavra_errada||'';document.getElementById('correctWord').value=q.palavra_correta||''}
+ if(q.grupo==='fisica'){
+   ensurePhysicsFormulaMetadata(q);
+   const pk=document.getElementById('physicsKind'),pf=document.getElementById('physicsFocus'),pl=document.getElementById('physicsFormulaLatex'),pu=document.getElementById('physicsUnit'),pa=document.getElementById('physicsUnitAlternatives');
+   if(pk)pk.value=q.fisica_tipo||'derivada';if(pf)pf.value=q.fisica_foco||'';if(pl)pl.value=q.fisica_formula_latex||'';
+   const units=q.fisica_unidades||q.respostas?.[1]||[];if(pu)pu.value=units[0]||'';if(pa)pa.value=units.slice(1).join(' | ');
+   physicsEditorSetNames(physicsNamesForQuestion(q));physicsEditorUnitTargetId='physicsUnit';
+   physicsSetEditorRequirements(physicsRequiresName(q),physicsRequiresUnit(q));
+ }
  currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 async function deleteQuestion(id){
@@ -4789,6 +6000,144 @@ function categoryFinishCorrection(i){
   }
 }
 
+
+
+
+function renderPhysicsQuiz(){
+ const q=currentPhysicsQuestion();if(!q){nextPhysicsQuestion();return;}
+ const i=questions.findIndex(x=>String(x.id)===String(q.id));let controls='';
+ const hasFormula=q.tipo==='fill'&&!!q.fisica_formula_latex;
+ if(hasFormula)controls=physicsFormulaQuestionHTML(q,i);
+ else if(q.tipo==='fill')controls=`<div class="actions"><button class="primary" onclick="physicsCheckFill(${i})">Corrigir resposta</button></div>`;
+ if(q.tipo==='choice'){currentPhysicsChoiceOrder=shuffledChoiceOrder(q);controls=currentPhysicsChoiceOrder.map((originalIndex,displayIndex)=>`<button class="choice" data-original-index="${originalIndex}" onclick="physicsCheckChoice(${i},${originalIndex},this)">${String.fromCharCode(65+displayIndex)}. ${esc(q.opcoes[originalIndex])}</button>`).join('');}else currentPhysicsChoiceOrder=[];
+ if(q.tipo==='correct')controls=`<div id="phyn${i}" class="actions"><button class="secondary" onclick="physicsCorrectStep(${i},true,this)">Sim, está certa</button><button class="secondary" onclick="physicsCorrectStep(${i},false,this)">Não, está errada</button></div><div id="phfix${i}" class="ans hidden">Altere <strong>${esc(q.palavra_errada||'')}</strong> para <input id="phfixInput${i}" class="blank" value="${esc(q.palavra_errada||'')}"><button class="primary" onclick="physicsFinishCorrection(${i})">Validar</button></div>`;
+ const remaining=physicsQuestions().length-physicsCorrect;
+ const prompt=hasFormula?physicsCleanLegacyPrompt(q):promptHTML(q);
+ document.getElementById('physicsQuiz').innerHTML=`<div class="card physics-question-card" id="phq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><div><span class="tag">⚛️ ${esc(q.categoria||'Física')}</span><span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}${prompt?`<div class="q physics-prompt">${prompt}</div>`:''}${controls}<div id="phfb${i}" class="feedback"></div><div id="phnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextPhysicsQuestion()">Próxima pergunta →</button></div></div>`;
+ if(hasFormula){physicsRenderCurrentFormula();setTimeout(()=>{const input=document.querySelector('#phq'+i+' [data-physics-name-input]');if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();physicsSubmitName(i);}});}},0);return;}
+ setTimeout(()=>{const card=document.getElementById('phq'+i);physicsBindNormalFill(card,i);physicsBindSetFields(card,i);},0);
+}
+
+function physicsCleanLegacyPromptText(q){
+ // O editor continua a mostrar o enunciado original, sem o rótulo antigo.
+ let text=String(q.pergunta||'');
+ text=text.replace(/Indique os nomes e a unidade SI da grandeza do primeiro membro\./g,'Indique uma designação aceite e a unidade SI da grandeza do primeiro membro.');
+ if(!physicsRequiresName(q)||!physicsRequiresUnit(q)){
+   const instruction=physicsRequiresName(q)?'Indique uma designação aceite da grandeza do primeiro membro.':physicsRequiresUnit(q)?'Indique a unidade SI da grandeza do primeiro membro.':'';
+   text=text.replace(/Indique uma designação aceite e a unidade SI da grandeza do primeiro membro\./g,instruction);
+ }
+ text=text.split('---')[0].trim();
+ return text.split(/\r?\n/).filter(line=>!/^\s*\**\s*(?:Símbolo\s*\/\s*grandeza|Grandeza\s*\/\s*elemento) em foco\s*:/i.test(line)).join('\n').trim();
+}
+function physicsCleanLegacyPrompt(q){
+ // Nos exercícios iniciais, os títulos frequentemente contêm a solução.
+ // Manter apenas contexto necessário, não a identificação da grandeza.
+ const id=String(q.id||'');
+ if(Object.prototype.hasOwnProperty.call(PHYSICS_SEED_FORMULAS,id)){
+   const context={
+     'phy-seed-0040':'Indique o intervalo de valores fisicamente admissíveis.',
+     'phy-seed-0041':'Considere um corpo negro ideal.',
+     'phy-seed-0097':'Considere um corpo negro ideal.',
+     'phy-seed-0073':'O sistema recebe energia sob a forma de calor.',
+     'phy-seed-0074':'O sistema perde energia sob a forma de calor.',
+     'phy-seed-0075':'O exterior realiza trabalho sobre o sistema.',
+     'phy-seed-0076':'O sistema realiza trabalho sobre o exterior.',
+     'phy-seed-0084':'Exprima a diferença em graus Celsius.',
+     'phy-seed-0085':'Converta para metros.',
+     'phy-seed-0086':'Converta para metros.',
+     'phy-seed-0087':'Converta para metros quadrados.',
+     'phy-seed-0088':'Converta para quilogramas.',
+     'phy-seed-0089':'Converta para segundos.',
+     'phy-seed-0090':'Converta para segundos.',
+     'phy-seed-0091':'Converta para joules.',
+     'phy-seed-0092':'Converta para joules.',
+     'phy-seed-0093':'Exprima em energia por unidade de tempo.'
+   };
+   return context[id]?esc(context[id]):'';
+ }
+ const text=physicsCleanLegacyPromptText(q);
+ return text?formatQuestionText(text,false):'';
+}
+
+function physicsFeedback(i,ok,text){
+ const f=document.getElementById('phfb'+i),q=questions[i];if(!f||!q)return;
+ f.className='feedback '+(ok?'ok':'bad');
+ if(ok){f.innerHTML='✅ Correto. '+esc(text||'');return;}
+ const intro=`❌ Incorreto.${text?` ${esc(text)}`:''}`;
+ if(q.tipo==='fill'&&q.fisica_formula_latex){
+   const details=['A fórmula mostra agora os elementos corretos.'];
+   if(physicsRequiresName(q))details.push('Se não acertou a designação, os nomes aceites aparecem a vermelho.');
+   if(physicsRequiresUnit(q))details.push('A unidade correta é apresentada no respetivo campo.');
+   f.innerHTML=`${intro}<div style="margin-top:8px"><strong>${details.join(' ')}</strong></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
+ }else if(q.tipo==='fill')f.innerHTML=`${intro}<div style="margin-top:8px"><strong>Os campos a vermelho mostram as respostas corretas.</strong></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
+ else f.innerHTML=`${intro}<div class="correct-answer-reveal"><div class="correct-answer-title">Resposta correta</div><div class="correct-answer-value">${correctAnswerHTML(q)}</div></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
+}
+function physicsFillComplete(card,q){const normal=[...card.querySelectorAll('input[data-pos]')].every(inp=>inp.dataset.validated==='1'&&(((q.campos_resposta?.[Number(inp.dataset.pos)]?.respostas)||q.respostas?.[Number(inp.dataset.pos)]||[]).map(normAnswer).includes(normAnswer(inp.dataset.originalValue??inp.value))));const sets=[...card.querySelectorAll('[data-set-pos]')].every(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return total>0&&used===total;});return normal&&sets;}
+function physicsMaybeFinishFill(i){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;if(physicsFillComplete(card,q)){lockFillQuestion(card);if(registerPhysicsAttempt(i,true))physicsFeedback(i,true,q.explicacao);}}
+function physicsValidateSingleFill(i,input){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||!input||card.dataset.done==='1'||input.dataset.validated==='1')return;const value=input.value.trim();if(!value)return;const pos=Number(input.dataset.pos),field=q.campos_resposta?.[pos],respostas=field?.modo==='single'?(field.respostas||[]):(q.respostas?.[pos]||[]),hit=respostas.map(normAnswer).includes(normAnswer(value));input.dataset.validated='1';input.dataset.originalValue=value;input.disabled=true;const verify=card.querySelector(`[data-verify-pos="${pos}"]`);if(verify)verify.disabled=true;input.classList.remove('fill-result-correct','fill-result-wrong');if(hit){input.classList.add('fill-result-correct');physicsMaybeFinishFill(i);return;}const correctValue=respostas[0]||'';input.classList.add('fill-result-wrong');input.value=correctValue;input.title=`A sua resposta: ${value} | Correta: ${correctValue}`;revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);}
+function physicsBindNormalFill(card,i){if(!card)return;card.querySelectorAll('[data-verify-pos]').forEach(button=>{if(button.dataset.phBound==='1')return;button.dataset.phBound='1';button.addEventListener('click',()=>{const pos=Number(button.dataset.verifyPos),input=card.querySelector(`input[data-pos="${pos}"]`);physicsValidateSingleFill(i,input);});});}
+function physicsSubmitSetAnswer(i,pos){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;const slot=card.querySelector(`[data-set-pos="${pos}"]`),input=slot?.querySelector('[data-set-input]');if(!slot||!input||input.disabled)return;const value=input.value.trim();if(!value)return;const values=getSetFieldValues(q,pos),used=(slot.dataset.used||'').split(',').filter(Boolean).map(Number);const duplicate=values.findIndex((v,idx)=>used.includes(idx)&&normAnswer(v)===normAnswer(value));if(duplicate>=0){input.value='';input.placeholder='Resposta já indicada';return;}const matched=values.findIndex((v,idx)=>!used.includes(idx)&&normAnswer(v)===normAnswer(value));if(matched<0){input.classList.add('multi-train-wrong');revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);return;}used.push(matched);slot.dataset.used=used.join(',');const accepted=slot.querySelector('[data-set-accepted]');if(accepted){const chip=document.createElement('span');chip.className='multi-train-chip';chip.textContent=values[matched];accepted.appendChild(chip);}const counter=slot.querySelector('[data-set-counter]');if(counter)counter.textContent=`${used.length}/${values.length}`;input.value='';if(used.length===values.length){input.disabled=true;slot.querySelector('[data-set-submit]')?.setAttribute('disabled','disabled');}physicsMaybeFinishFill(i);}
+function physicsBindSetFields(card,i){if(!card)return;card.querySelectorAll('[data-set-pos]').forEach(slot=>{const pos=Number(slot.dataset.setPos),input=slot.querySelector('[data-set-input]'),btn=slot.querySelector('[data-set-submit]');if(input&&!input.dataset.phBound){input.dataset.phBound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();physicsSubmitSetAnswer(i,pos);}});}if(btn&&!btn.dataset.phBound){btn.dataset.phBound='1';btn.addEventListener('click',()=>physicsSubmitSetAnswer(i,pos));}});}
+function physicsCheckFill(i){const q=questions[i],card=document.getElementById('phq'+i);if(!card||card.dataset.done==='1')return;const pending=[...card.querySelectorAll('input[data-pos]')].filter(inp=>inp.dataset.validated!=='1');const empty=pending.find(inp=>!inp.value.trim());if(empty){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);return;}for(const input of pending){physicsValidateSingleFill(i,input);if(card.dataset.done==='1')return;}const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return used<total;});if(incompleteSet){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);return;}physicsMaybeFinishFill(i);}
+function physicsCheckChoice(i,originalIndex,btn){const q=questions[i],ok=originalIndex===q.resposta_correta;if(!registerPhysicsAttempt(i,ok))return;document.querySelectorAll(`#phq${i} .choice`).forEach(b=>{b.disabled=true;const oi=Number(b.dataset.originalIndex);if(oi===q.resposta_correta)b.style.background='#ecfdf3';if(oi===originalIndex&&!ok)b.style.background='#fef3f2';});physicsFeedback(i,ok,q.explicacao);}
+function physicsCorrectStep(i,yes,btn){const q=questions[i],card=document.getElementById('phq'+i);if(!card||card.dataset.done==='1')return;if(q.frase_correta){if(registerPhysicsAttempt(i,yes)){document.querySelectorAll(`#phyn${i} button`).forEach(b=>b.disabled=true);physicsFeedback(i,yes,q.explicacao);}return;}if(yes){if(registerPhysicsAttempt(i,false)){document.querySelectorAll(`#phyn${i} button`).forEach(b=>b.disabled=true);physicsFeedback(i,false,q.explicacao);}}else{document.getElementById('phfix'+i)?.classList.remove('hidden');document.querySelectorAll(`#phyn${i} button`).forEach(b=>b.disabled=true);btn.style.background='#ecfdf3';}}
+function physicsFinishCorrection(i){const q=questions[i],inp=document.getElementById('phfixInput'+i),card=document.getElementById('phq'+i);if(!card||!inp||card.dataset.done==='1')return;const ok=normAnswer(inp.value)===normAnswer(q.palavra_correta);inp.style.background=ok?'#ecfdf3':'#fef3f2';inp.disabled=true;if(registerPhysicsAttempt(i,ok))physicsFeedback(i,ok,q.explicacao);}
+
+function renderCroatianQuiz(){
+ const q=currentCroatianQuestion();
+ if(!q){nextCroatianQuestion();return;}
+ const i=questions.findIndex(x=>String(x.id)===String(q.id));
+ let controls='';
+ if(q.tipo==='fill')controls=`<div class="actions"><button class="primary" onclick="croatianCheckFill(${i})">Corrigir resposta</button></div>`;
+ if(q.tipo==='choice'){
+   currentCroatianChoiceOrder=shuffledChoiceOrder(q);
+   controls=currentCroatianChoiceOrder.map((originalIndex,displayIndex)=>`<button class="choice" data-original-index="${originalIndex}" onclick="croatianCheckChoice(${i},${originalIndex},this)">${String.fromCharCode(65+displayIndex)}. ${esc(q.opcoes[originalIndex])}</button>`).join('');
+ }else currentCroatianChoiceOrder=[];
+ if(q.tipo==='correct')controls=`<div id="hryn${i}" class="actions"><button class="secondary" onclick="croatianCorrectStep(${i},true,this)">Sim, está certa</button><button class="secondary" onclick="croatianCorrectStep(${i},false,this)">Não, está errada</button></div><div id="hrfix${i}" class="ans hidden">Altere <strong>${esc(q.palavra_errada||'')}</strong> para <input id="hrfixInput${i}" class="blank" value="${esc(q.palavra_errada||'')}"><button class="primary" onclick="croatianFinishCorrection(${i})">Validar</button></div>`;
+ const remaining=croatianQuestions().length-croatianCorrect;
+ document.getElementById('croatianQuiz').innerHTML=`<div class="card" id="hrq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}<div class="q">${promptHTML(q)}</div>${controls}<div id="hrfb${i}" class="feedback"></div><div id="hrnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextCroatianQuestion()">Próxima pergunta →</button></div></div>`;
+ setTimeout(()=>{
+   const card=document.getElementById('hrq'+i);
+   croatianBindNormalFill(card,i);
+   croatianBindSetFields(card,i);
+   croatianActiveAnswerInput=card?.querySelector(
+     '.train-fill-input:not([disabled]),.multi-train-input:not([disabled]),[data-set-input]:not([disabled]),[data-multi-input]:not([disabled]),[id^="hrfixInput"]:not([disabled])'
+   )||null;
+ },0);
+}
+
+function croatianFeedback(i,ok,text){
+ const f=document.getElementById('hrfb'+i),q=questions[i];if(!f||!q)return;
+ f.className='feedback '+(ok?'ok':'bad');
+ if(ok)f.innerHTML='✅ Correto. '+esc(text||'');
+ else if(q.tipo==='fill')f.innerHTML=`❌ Incorreto.${text?` ${esc(text)}`:''}<div style="margin-top:8px"><strong>Os campos a vermelho mostram a resposta correta ou as respostas em falta.</strong></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
+ else f.innerHTML=`❌ Incorreto.${text?` ${esc(text)}`:''}<div class="correct-answer-reveal"><div class="correct-answer-title">Resposta correta</div><div class="correct-answer-value">${correctAnswerHTML(q)}</div></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
+}
+
+function croatianFillComplete(card,q){
+ const normal=[...card.querySelectorAll('input[data-pos]')].every(inp=>inp.dataset.validated==='1'&&(((q.campos_resposta?.[Number(inp.dataset.pos)]?.respostas)||q.respostas?.[Number(inp.dataset.pos)]||[]).map(normAnswer).includes(normAnswer(inp.dataset.originalValue??inp.value))));
+ const sets=[...card.querySelectorAll('[data-set-pos]')].every(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return total>0&&used===total;});
+ return normal&&sets;
+}
+function croatianMaybeFinishFill(i){const card=document.getElementById('hrq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;if(croatianFillComplete(card,q)){lockFillQuestion(card);if(registerCroatianAttempt(i,true))croatianFeedback(i,true,q.explicacao);}}
+function croatianValidateSingleFill(i,input){
+ const card=document.getElementById('hrq'+i),q=questions[i];if(!card||!q||!input||card.dataset.done==='1'||input.dataset.validated==='1')return;
+ const value=input.value.trim();if(!value)return;const pos=Number(input.dataset.pos),field=q.campos_resposta?.[pos],respostas=field?.modo==='single'?(field.respostas||[]):(q.respostas?.[pos]||[]),hit=respostas.map(normAnswer).includes(normAnswer(value));
+ input.dataset.validated='1';input.dataset.originalValue=value;input.disabled=true;const verify=card.querySelector(`[data-verify-pos="${pos}"]`);if(verify)verify.disabled=true;input.classList.remove('fill-result-correct','fill-result-wrong');
+ if(hit){input.classList.add('fill-result-correct');croatianMaybeFinishFill(i);return;}
+ const correctValue=respostas[0]||'';input.classList.add('fill-result-wrong');input.value=correctValue;input.title=`A sua resposta: ${value} | Correta: ${correctValue}`;revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);
+}
+function croatianBindNormalFill(card,i){if(!card)return;card.querySelectorAll('[data-verify-pos]').forEach(button=>{if(button.dataset.hrBound==='1')return;button.dataset.hrBound='1';button.addEventListener('click',()=>{const pos=Number(button.dataset.verifyPos),input=card.querySelector(`input[data-pos="${pos}"]`);croatianValidateSingleFill(i,input);});});}
+function croatianSubmitSetAnswer(i,pos){
+ const card=document.getElementById('hrq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;const slot=card.querySelector(`[data-set-pos="${pos}"]`),input=slot?.querySelector('[data-set-input]');if(!slot||!input||input.disabled)return;const value=input.value.trim();if(!value)return;const values=getSetFieldValues(q,pos),used=(slot.dataset.used||'').split(',').filter(Boolean).map(Number);const duplicate=values.findIndex((v,idx)=>used.includes(idx)&&normAnswer(v)===normAnswer(value));if(duplicate>=0){input.value='';input.placeholder='Resposta já indicada';return;}const matched=values.findIndex((v,idx)=>!used.includes(idx)&&normAnswer(v)===normAnswer(value));if(matched<0){input.classList.add('multi-train-wrong');revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);return;}used.push(matched);slot.dataset.used=used.join(',');const accepted=slot.querySelector('[data-set-accepted]');if(accepted){const chip=document.createElement('span');chip.className='multi-train-chip';chip.textContent=values[matched];accepted.appendChild(chip);}const counter=slot.querySelector('[data-set-counter]');if(counter)counter.textContent=`${used.length}/${values.length}`;input.value='';if(used.length===values.length){input.disabled=true;slot.querySelector('[data-set-submit]')?.setAttribute('disabled','disabled');}croatianMaybeFinishFill(i);
+}
+function croatianBindSetFields(card,i){if(!card)return;card.querySelectorAll('[data-set-pos]').forEach(slot=>{const pos=Number(slot.dataset.setPos),input=slot.querySelector('[data-set-input]'),btn=slot.querySelector('[data-set-submit]');if(input&&!input.dataset.hrBound){input.dataset.hrBound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();croatianSubmitSetAnswer(i,pos);}});}if(btn&&!btn.dataset.hrBound){btn.dataset.hrBound='1';btn.addEventListener('click',()=>croatianSubmitSetAnswer(i,pos));}});}
+function croatianCheckFill(i){
+ const q=questions[i],card=document.getElementById('hrq'+i);if(!card||card.dataset.done==='1')return;const pending=[...card.querySelectorAll('input[data-pos]')].filter(inp=>inp.dataset.validated!=='1');const empty=pending.find(inp=>!inp.value.trim());if(empty){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);return;}for(const input of pending){croatianValidateSingleFill(i,input);if(card.dataset.done==='1')return;}const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return used<total;});if(incompleteSet){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);return;}croatianMaybeFinishFill(i);
+}
+function croatianCheckChoice(i,originalIndex,btn){const q=questions[i],ok=originalIndex===q.resposta_correta;if(!registerCroatianAttempt(i,ok))return;document.querySelectorAll(`#hrq${i} .choice`).forEach(b=>{b.disabled=true;const oi=Number(b.dataset.originalIndex);if(oi===q.resposta_correta)b.style.background='#ecfdf3';if(oi===originalIndex&&!ok)b.style.background='#fef3f2';});croatianFeedback(i,ok,q.explicacao);}
+function croatianCorrectStep(i,yes,btn){const q=questions[i],card=document.getElementById('hrq'+i);if(!card||card.dataset.done==='1')return;if(q.frase_correta){if(registerCroatianAttempt(i,yes)){document.querySelectorAll(`#hryn${i} button`).forEach(b=>b.disabled=true);croatianFeedback(i,yes,q.explicacao);}return;}if(yes){if(registerCroatianAttempt(i,false)){document.querySelectorAll(`#hryn${i} button`).forEach(b=>b.disabled=true);croatianFeedback(i,false,q.explicacao);}}else{document.getElementById('hrfix'+i)?.classList.remove('hidden');document.querySelectorAll(`#hryn${i} button`).forEach(b=>b.disabled=true);btn.style.background='#ecfdf3';}}
+function croatianFinishCorrection(i){const q=questions[i],inp=document.getElementById('hrfixInput'+i),card=document.getElementById('hrq'+i);if(!card||!inp||card.dataset.done==='1')return;const ok=normAnswer(inp.value)===normAnswer(q.palavra_correta);inp.style.background=ok?'#ecfdf3':'#fef3f2';inp.disabled=true;if(registerCroatianAttempt(i,ok))croatianFeedback(i,ok,q.explicacao);}
 
 function renderPracticeIdle(){
  const host=document.getElementById('practiceQuiz');
@@ -5460,3 +6809,19 @@ document.addEventListener('keydown',e=>{
 });
 
 setTimeout(installAnswerAutocomplete,0);
+
+setTimeout(()=>{loadCroatianSuggestionsPreference();installCroatianKeyboardTracking();},0);
+
+
+document.getElementById('questionArea')?.addEventListener('change',togglePhysicsEditor);
+document.getElementById('physicsKind')?.addEventListener('change',()=>{
+ // Sugestão inicial para perguntas novas; as opções continuam independentes do tipo.
+ if(!document.getElementById('editId')?.value){const math=document.getElementById('physicsKind')?.value==='matemática';physicsSetEditorRequirements(!math,!math);}
+ updatePhysicsFormulaEditorPreview();
+});
+setTimeout(()=>{renderPhysicsEditorSymbolPalette();togglePhysicsEditor();updatePhysicsFormulaEditorPreview();},0);
+
+
+document.addEventListener('keydown',e=>{
+ if(e.target?.id==='physicsEditorNameInput'&&e.key==='Enter'){e.preventDefault();physicsEditorAddName();}
+});
