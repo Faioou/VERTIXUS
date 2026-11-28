@@ -17,6 +17,15 @@
 .physics-mixed-display .physics-inline-math mjx-container{margin:0!important;min-width:0!important;}
 .physics-mixed-display .physics-display-gap{height:0.45em;flex:none;}
 #physicsFormulaLatex{white-space:pre-wrap;overflow-wrap:break-word;min-height:140px;}
+
+.physics-category-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:7px;max-height:260px;overflow:auto;margin:10px 0;padding:3px;}
+.physics-category-option{display:flex!important;align-items:center;gap:9px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:.86rem;cursor:pointer;margin:0!important;}
+.physics-category-option input{width:auto!important;min-width:0!important;flex:none;accent-color:#155eef;}
+.physics-category-option span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;}
+.physics-inline-category{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;}
+.physics-inline-category input{width:auto!important;min-width:min(220px,100%);max-width:100%;flex:1;}
+.physics-inline-category .bank-category-actions.hidden{display:none!important;}
+#physicsActiveCategories{overflow-wrap:anywhere;}
 </style>
 </head>
 <body>
@@ -294,6 +303,17 @@
       <span>✅ Fórmula original</span><span>🔵 Derivada</span><span>🧱 Regime estacionário</span><span>🟠 Valor de referência</span><span>🔁 Conversão</span><span>📐 Geometria</span>
     </div>
   </div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Treinar por categorias</h3>
+    <div id="physicsActiveCategories" style="font-weight:700" aria-live="polite">Treino geral — todas as categorias</div>
+    <p class="small">Escolha uma ou várias categorias. Cada seleção tem progresso próprio, separado do treino geral.</p>
+    <div id="physicsTrainingCategories" class="physics-category-options" aria-label="Categorias de Física"></div>
+    <div id="physicsCategoryDraftCount" class="small" aria-live="polite"></div>
+    <div class="actions" style="margin-top:8px">
+      <button id="physicsApplyCategories" type="button" class="primary" onclick="applyPhysicsTrainingCategories(false)" disabled>Começar / retomar seleção</button>
+      <button type="button" class="secondary" onclick="applyPhysicsTrainingCategories(true)">Todas as categorias — treino geral</button>
+    </div>
+  </div>
   <div id="physicsQuiz"></div>
 </section>
 
@@ -315,6 +335,7 @@
       <div><label>Categoria</label><select id="physicsCategoryFilter" onchange="renderPhysicsBank()"><option value="">Todas</option></select></div>
     </div>
   </div>
+  <datalist id="physicsBankCategorySuggestions"></datalist>
   <div id="physicsBankList"></div>
 </section>
 
@@ -323,7 +344,7 @@
 <h2 id="editorTitle">Criar nova pergunta</h2>
 <input type="hidden" id="editId">
 <div class="grid">
-<div><label>Categoria</label><input id="category" placeholder="Ex.: Hierarquia da sinalização"></div>
+<div><label>Categoria</label><input id="category" list="editorCategorySuggestions" placeholder="Escolha uma categoria existente ou escreva uma nova"><datalist id="editorCategorySuggestions"></datalist></div>
 <div><label>Tipo</label><select id="type" onchange="toggleFields()"><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Frase certa/errada + corrigir palavra</option></select></div>
 <div><label>Área de treino</label><select id="questionArea" onchange="togglePhysicsEditor()"><option value="teoria">Teoria / Código da Estrada</option><option value="pratica">Prática de condução</option><option value="croata">🇭🇷 Croata</option><option value="fisica">⚛️ Física</option></select></div>
 </div>
@@ -509,6 +530,6 @@ window.MathJax={
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js"></script>
-<script src="app.js?v=20261127-fisica-campos-opcionais-v1"></script>
+<script src="app.js?v=20261128-fisica-parede-plana-v2"></script>
 </body>
 </html>

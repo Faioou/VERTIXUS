@@ -14505,5 +14505,24 @@
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
+  },
+  {
+    "id": "phy-exponents-add-sub-20261127-01",
+    "categoria": "Matemática aplicada à Física — Exponenciação e unidades",
+    "tipo": "fill",
+    "grupo": "fisica",
+    "fisica_tipo": "matemática",
+    "fisica_foco": "",
+    "pergunta": "Adição e subtração de números em notação científica com o mesmo expoente. Complete os seis espaços: os expoentes e o sinal que relaciona os coeficientes em cada operação.",
+    "explicacao": "Quando as potências de 10 têm o mesmo expoente n, somam-se ou subtraem-se os coeficientes e mantém-se 10 elevado a n. Se os expoentes forem diferentes, igualam-se primeiro. Se necessário, normaliza-se o resultado para obter notação científica.",
+    "imagem": "",
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "fisica_formula_latex": "a\\times10^n+b\\times10^{[[n]]}=(a[[+]]b)\\times10^{[[n]]}\n\na\\times10^n-b\\times10^{[[n]]}=(a[[-|−]]b)\\times10^{[[n]]}",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false
   }
 ]
