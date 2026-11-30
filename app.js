@@ -304,7 +304,7 @@ function typesetPhysicsMath(host){
    Promise.resolve(mj.startup?.promise).then(()=>{
      if(!host.isConnected)return;
      if(mj.typesetPromise)return mj.typesetPromise([host]);
-   }).catch(()=>{});
+   }).then(()=>{if(host.isConnected&&typeof host._physicsAfterTypeset==='function')host._physicsAfterTypeset();}).catch(()=>{});
  },65);
 }
 
@@ -527,6 +527,7 @@ function physicsFailFormulaQuestion(i){
  document.getElementById('physicsFormulaEntry')?.setAttribute('disabled','disabled');
  card.querySelectorAll('[data-physics-name-input],[data-physics-name-submit]').forEach(el=>el.disabled=true);
  card.classList.add('physics-formula-wrong');
+ lockFillQuestion(card);
  if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);
 }
 
@@ -560,7 +561,7 @@ function physicsFormulaQuestionHTML(q,i){
      <div><label>Escrever no espaço ativo</label><input id="physicsFormulaEntry" autocomplete="off" oninput="physicsFormulaEntryChanged(this.value)" placeholder="Símbolo, número ou valor">${physicsValuePaletteHTML()}</div>
      ${physicsRequiresUnit(q)?`<div><label>Unidade SI</label><input id="physicsUnitEntry" autocomplete="off" placeholder="Escreva a unidade SI">${physicsUnitPaletteHTML('game')}</div>`:''}
    </div>
-   <div class="actions"><button class="primary" onclick="physicsCheckFormulaQuestion(${i})">Corrigir resposta</button><button class="secondary" onclick="physicsClearActiveBlank()">Limpar espaço ativo</button></div>`;
+   <div class="actions"><button class="primary" onclick="physicsCheckFormulaQuestion(${i})">Corrigir resposta</button><button type="button" class="secondary" onclick="physicsCheckFormulaQuestion(${i},true)">Não quero responder</button><button class="secondary" onclick="physicsClearActiveBlank()">Limpar espaço ativo</button><span class="small" data-answer-completion-message role="status" aria-live="polite"></span></div>`;
 }
 
 function physicsClearActiveBlank(){
@@ -568,11 +569,25 @@ function physicsClearActiveBlank(){
  state.values[state.active]='';const input=document.getElementById('physicsFormulaEntry');if(input){input.value='';input.focus();}physicsRenderCurrentFormula();
 }
 
-function physicsCheckFormulaQuestion(i){
+function physicsCheckFormulaQuestion(i,skip=false){
  const q=questions[i],card=document.getElementById('phq'+i),state=currentPhysicsFormulaState;if(!q||!card||!state||card.dataset.done==='1')return;
  const unitInput=document.getElementById('physicsUnitEntry');
  const unitValue=unitInput?.value?.trim()||'';
  const unitAnswers=physicsUnitAnswers(q);
+ if(skip){answerCompletionMessage(card,'');physicsFailFormulaQuestion(i);return;}
+ const nameEntry=card.querySelector('[data-physics-name-input]');
+ const missingFormula=state.markers.some((m,idx)=>!String(state.values[idx]??'').trim());
+ const missingName=physicsRequiresName(q)&&!physicsNamesComplete(q)&&!nameEntry?.value?.trim();
+ const missingUnit=physicsRequiresUnit(q)&&!unitValue;
+ if(missingFormula||missingName||missingUnit){
+   const missing=[];
+   if(missingFormula)missing.push('os espaços da fórmula');
+   if(missingName)missing.push('a designação');
+   if(missingUnit)missing.push('a unidade SI');
+   answerCompletionMessage(card,'Preencha '+missing.join(', ')+' antes de corrigir a resposta.');
+   return;
+ }
+ answerCompletionMessage(card,'');
  const formulaOK=state.markers.every((m,idx)=>state.values[idx] && physicsFormulaAnswerMatches(state.values[idx],m.answers));
  const unitOK=!physicsRequiresUnit(q)||(!!unitValue&&unitAnswers.some(a=>physicsUnitNorm(a)===physicsUnitNorm(unitValue)));
  const nameField=card.querySelector('[data-physics-name-input]');
@@ -588,6 +603,7 @@ function physicsCheckFormulaQuestion(i){
    const nameInput=card.querySelector('[data-physics-name-input]'),nameBtn=card.querySelector('[data-physics-name-submit]');if(nameInput)nameInput.disabled=true;if(nameBtn)nameBtn.disabled=true;
    state.reveal=true;physicsRenderCurrentFormula();
    document.getElementById('physicsFormulaEntry')?.setAttribute('disabled','disabled');
+   lockFillQuestion(card);
    if(registerPhysicsAttempt(i,true))physicsFeedback(i,true,q.explicacao);
    return;
  }
@@ -630,6 +646,22 @@ function physicsEditorWrapBold(){
  updatePhysicsFormulaEditorPreview();
 }
 
+// Convert only the selected horizontal whitespace into LaTeX non-breaking spaces.
+function physicsEditorConvertSpacesToTilde(){
+ const el=document.getElementById('physicsFormulaLatex');if(!el||el.disabled||el.readOnly)return;
+ const a=el.selectionStart??0,b=el.selectionEnd??a,direction=el.selectionDirection||'none';
+ const selected=el.value.slice(a,b),converted=selected.replace(/[ \t\u00a0]/g,'~');
+ el.focus({preventScroll:true});
+ el.setSelectionRange(a,b,direction);
+ if(a===b||selected===converted)return;
+ // A native editing operation preserves the textarea's undo history in Chromium.
+ const before=el.value,expected=before.slice(0,a)+converted+before.slice(b);
+ try{document.execCommand('insertText',false,converted);}catch{}
+ if(el.value!==expected){el.value=before;el.setRangeText(converted,a,b,'select');}
+ el.setSelectionRange(a,a+converted.length,direction);
+ updatePhysicsFormulaEditorPreview();
+}
+
 function physicsEditorWrapBlank(){
  const el=document.getElementById('physicsFormulaLatex');if(!el)return;
  const a=el.selectionStart??0,b=el.selectionEnd??a,selected=el.value.slice(a,b);
@@ -638,11 +670,89 @@ function physicsEditorWrapBlank(){
  el.focus();el.setSelectionRange(a+2,a+2+selected.length);updatePhysicsFormulaEditorPreview();
 }
 
+// Editor only: preview the solution using the same renderer as the game.
+function togglePhysicsEditorPreviewAnswers(){
+ const button=document.getElementById('physicsPreviewAnswersToggle');
+ if(!button)return;
+ button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+ updatePhysicsFormulaEditorPreview();
+}
+// Editor layout and scroll-follow: never modify the saved question.
+function togglePhysicsLiveExpanded(force){
+ const workspace=document.getElementById('physicsLiveWorkspace'),button=document.getElementById('physicsLiveExpand');
+ if(!workspace||!button)return;
+ const expanded=typeof force==='boolean'?force:!workspace.classList.contains('physics-live-expanded');
+ workspace.classList.toggle('physics-live-expanded',expanded);
+ document.body.classList.toggle('physics-live-lock',expanded);
+ button.setAttribute('aria-pressed',String(expanded));
+ button.textContent=expanded?'⛶ Sair da vista ampliada':'⛶ Ampliar editor';
+ requestAnimationFrame(()=>physicsLiveFollowCaret());
+}
+function physicsLiveFollowEnabled(){
+ return !!document.getElementById('physicsLiveFollow')?.checked;
+}
+function physicsLiveFollowCaret(){
+ if(!physicsLiveFollowEnabled())return;
+ const source=document.getElementById('physicsFormulaLatex'),host=document.getElementById('physicsFormulaEditorPreview');
+ if(!source||!host||!host.clientHeight||!host.children.length)return;
+ // Use the same line splitter as the actual renderer; a partial expression
+ // within an aligned environment or a fraction stays on its current row.
+ const prefix=source.value.slice(0,source.selectionEnd??source.value.length);
+ const index=Math.max(0,physicsDisplayLines(prefix).length-1);
+ const row=host.children[Math.min(index,host.children.length-1)];
+ if(!row)return;
+ const box=host.getBoundingClientRect(),r=row.getBoundingClientRect();
+ const pad=12;
+ if(r.height>host.clientHeight-pad*2){
+   if(r.top>box.bottom-pad||r.bottom<box.top+pad)host.scrollTop+=r.top-box.top-pad;
+ }else if(r.bottom>box.bottom-pad){host.scrollTop+=r.bottom-box.bottom+pad;}
+ else if(r.top<box.top+pad){host.scrollTop+=r.top-box.top-pad;}
+}
+function installPhysicsLiveEditor(){
+ const source=document.getElementById('physicsFormulaLatex'),host=document.getElementById('physicsFormulaEditorPreview');
+ if(!source||!host||source.dataset.liveInstalled)return;
+ source.dataset.liveInstalled='1';
+ let scrollFrame=0;
+ source.addEventListener('scroll',()=>{
+   if(!physicsLiveFollowEnabled())return;
+   cancelAnimationFrame(scrollFrame);
+   scrollFrame=requestAnimationFrame(()=>{
+     const max=source.scrollHeight-source.clientHeight;
+     if(max>0)host.scrollTop=(source.scrollTop/max)*Math.max(0,host.scrollHeight-host.clientHeight);
+   });
+ });
+ for(const evt of ['click','keyup'])source.addEventListener(evt,()=>physicsLiveFollowCaret());
+ document.getElementById('physicsLiveFollow')?.addEventListener('change',()=>physicsLiveFollowCaret());
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded')){
+     e.preventDefault();togglePhysicsLiveExpanded(false);
+   }
+ });
+}
+
 function updatePhysicsFormulaEditorPreview(){
  const host=document.getElementById('physicsFormulaEditorPreview'),src=document.getElementById('physicsFormulaLatex')?.value||'';if(!host)return;
- if(!src.trim()){host.innerHTML='<span class="small">A fórmula aparecerá aqui.</span>';return;}
- const state={markers:physicsFormulaMarkers(src),values:Array(physicsFormulaMarkers(src).length).fill(''),active:0};
- setPhysicsMath(host,physicsTemplateToTex(src,state,false));
+ const button=document.getElementById('physicsPreviewAnswersToggle');
+ const reveal=button?.getAttribute('aria-pressed')==='true';
+ const markers=physicsFormulaMarkers(src);
+ if(button){button.textContent=reveal?'Ocultar respostas':'Mostrar respostas';button.disabled=!markers.length;}
+ const note=document.getElementById('physicsPreviewAnswersNote');
+ if(note)note.textContent=reveal?'Respostas visíveis — é mostrada a primeira alternativa de cada espaço. Apenas no editor.':'Modo de jogo — espaços de resposta vazios.';
+ if(!src.trim()){
+   clearTimeout(host._physicsMathTimer);
+   if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([host]);}catch{}
+   host.innerHTML='<span class="small">A fórmula aparecerá aqui.</span>';return;
+ }
+ const state={markers,values:Array(markers.length).fill(''),active:0};
+ const previousScroll=host.scrollTop;
+ const revision=(host._physicsLiveRevision||0)+1;host._physicsLiveRevision=revision;
+ host._physicsAfterTypeset=()=>{
+   if(host._physicsLiveRevision!==revision)return;
+   host.scrollTop=previousScroll;
+   physicsLiveFollowCaret();
+ };
+ setPhysicsMath(host,physicsTemplateToTex(src,state,reveal));
+ host.scrollTop=previousScroll;
 }
 
 function physicsUnitEditorValues(){
@@ -2202,6 +2312,15 @@ function mergePhysicsAddSubQuestions(base){
 function physicsAddSubImportDone(){try{return localStorage.getItem(PHYSICS_ADD_SUB_IMPORT_KEY)==='1';}catch{return false;}}
 function markPhysicsAddSubImported(){try{localStorage.setItem(PHYSICS_ADD_SUB_IMPORT_KEY,'1');}catch{}}
 
+const PHYSICS_METRIC_TABLE_IMPORT_KEY='codigoEstrada.physicsMetricLengthTableImport.20261130.v1';
+const PHYSICS_METRIC_TABLE_QUESTION={"id":"phy-metric-length-table-20261130-01","categoria":"Conversões — Múltiplos e submúltiplos do metro","tipo":"fill","grupo":"fisica","fisica_tipo":"conversão","fisica_foco":"","pergunta":"****Múltiplos e submúltiplos do metro****\nComplete a tabela, da maior para a menor unidade de comprimento, tendo apenas o metro como referência. Use potências de base 10 relativas ao metro (por exemplo, 10^0).\n{{tbl64:eyJoZWFkZXJzIjpbIk3Dumx0aXBsbyIsIk5vbWUiLCJTw61tYm9sbyJdLCJyb3dMYWJlbHMiOmZhbHNlLCJyb3dzIjpbeyJuYW1lIjoiIiwiY2VsbHMiOlsiW1sxXV0iLCJbWzJdXSIsIltbM11dIl19LHsibmFtZSI6IiIsImNlbGxzIjpbIltbNF1dIiwiW1s1XV0iLCJbWzZdXSJdfSx7Im5hbWUiOiIiLCJjZWxscyI6WyJbWzddXSIsIltbOF1dIiwiW1s5XV0iXX0seyJuYW1lIjoiIiwiY2VsbHMiOlsiMTDigbAiLCJtZXRybyIsIm0iXX0seyJuYW1lIjoiIiwiY2VsbHMiOlsiW1sxMF1dIiwiW1sxMV1dIiwiW1sxMl1dIl19LHsibmFtZSI6IiIsImNlbGxzIjpbIltbMTNdXSIsIltbMTRdXSIsIltbMTVdXSJdfSx7Im5hbWUiOiIiLCJjZWxscyI6WyJbWzE2XV0iLCJbWzE3XV0iLCJbWzE4XV0iXX0seyJuYW1lIjoiIiwiY2VsbHMiOlsiW1sxOV1dIiwiW1syMF1dIiwiW1syMV1dIl19LHsibmFtZSI6IiIsImNlbGxzIjpbIltbMjJdXSIsIltbMjNdXSIsIltbMjRdXSJdfV19}}","explicacao":"Cada potência indica o fator de conversão para metros. As linhas estão ordenadas por tamanho decrescente. Para os expoentes pode usar a notação 10^n ou os caracteres sobrescritos. µm e μm representam o micrómetro; um é aceite como alternativa de teclado.","imagem":"","respostas":[["10³","10^3"],["quilómetro"],["km"],["10²","10^2"],["hectómetro"],["hm"],["10¹","10^1"],["decâmetro"],["dam"],["10⁻¹","10^-1"],["decímetro"],["dm"],["10⁻²","10^-2"],["centímetro"],["cm"],["10⁻³","10^-3"],["milímetro"],["mm"],["10⁻⁶","10^-6"],["micrómetro"],["µm","μm","um"],["10⁻⁹","10^-9"],["nanómetro"],["nm"]],"respostas_multiplas":[],"campos_resposta":[{"modo":"single","respostas":["10³","10^3"]},{"modo":"single","respostas":["quilómetro"]},{"modo":"single","respostas":["km"]},{"modo":"single","respostas":["10²","10^2"]},{"modo":"single","respostas":["hectómetro"]},{"modo":"single","respostas":["hm"]},{"modo":"single","respostas":["10¹","10^1"]},{"modo":"single","respostas":["decâmetro"]},{"modo":"single","respostas":["dam"]},{"modo":"single","respostas":["10⁻¹","10^-1"]},{"modo":"single","respostas":["decímetro"]},{"modo":"single","respostas":["dm"]},{"modo":"single","respostas":["10⁻²","10^-2"]},{"modo":"single","respostas":["centímetro"]},{"modo":"single","respostas":["cm"]},{"modo":"single","respostas":["10⁻³","10^-3"]},{"modo":"single","respostas":["milímetro"]},{"modo":"single","respostas":["mm"]},{"modo":"single","respostas":["10⁻⁶","10^-6"]},{"modo":"single","respostas":["micrómetro"]},{"modo":"single","respostas":["µm","μm","um"]},{"modo":"single","respostas":["10⁻⁹","10^-9"]},{"modo":"single","respostas":["nanómetro"]},{"modo":"single","respostas":["nm"]}],"fisica_exige_nome":false,"fisica_exige_unidade":false,"fisica_nomes":[],"fisica_unidades":[]};
+function mergePhysicsMetricTable(base){
+ if(base.some(q=>String(q.id)===PHYSICS_METRIC_TABLE_QUESTION.id))return 0;
+ base.push(JSON.parse(JSON.stringify(PHYSICS_METRIC_TABLE_QUESTION)));return 1;
+}
+function physicsMetricTableImportDone(){try{return localStorage.getItem(PHYSICS_METRIC_TABLE_IMPORT_KEY)==='1';}catch{return false;}}
+function markPhysicsMetricTableImported(){try{localStorage.setItem(PHYSICS_METRIC_TABLE_IMPORT_KEY,'1');}catch{}}
+
 async function fetchQuestions(){
  const url = IS_ADMIN ? '/api/questions' : `data/perguntas.json?v=${Date.now()}`;
  const r=await fetch(url,{cache:'no-store'});
@@ -2284,6 +2403,10 @@ async function fetchQuestions(){
    if(mergePhysicsWallDimQuestions(base))window.__physicsWallDimNeedSave=true;
    else markPhysicsWallDimImported();
  }else if(!IS_ADMIN && !hadPhysics){mergePhysicsWallDimQuestions(base);}
+ if(IS_ADMIN && !physicsMetricTableImportDone()){
+   if(mergePhysicsMetricTable(base))window.__physicsMetricTableNeedSave=true;
+   else markPhysicsMetricTableImported();
+ }else if(!IS_ADMIN && !hadPhysics){mergePhysicsMetricTable(base);}
  return base;
 }
 async function persistQuestions(){
@@ -2304,7 +2427,7 @@ async function loadQuestions(){
      if(ensurePhysicsFormulaMetadata(q))physicsFormulaUpgraded=true;
    });
 
-   if(IS_ADMIN && (window.__croatianSeedJustImported||window.__physicsSeedJustImported||window.__physicsInterfacesNeedSave||window.__physicsIceNeedSave||window.__physicsAreaNormalizationNeedSave||window.__physicsGradientNeedSave||window.__physicsExponentNeedSave||window.__physicsScientificNeedSave||window.__physicsAddSubNeedSave||window.__physicsWallDimNeedSave||physicsFormulaUpgraded)){
+   if(IS_ADMIN && (window.__croatianSeedJustImported||window.__physicsSeedJustImported||window.__physicsInterfacesNeedSave||window.__physicsIceNeedSave||window.__physicsAreaNormalizationNeedSave||window.__physicsGradientNeedSave||window.__physicsExponentNeedSave||window.__physicsScientificNeedSave||window.__physicsAddSubNeedSave||window.__physicsWallDimNeedSave||window.__physicsMetricTableNeedSave||physicsFormulaUpgraded)){
      await persistQuestions();
      window.__croatianSeedJustImported=false;
      window.__physicsSeedJustImported=false;
@@ -2316,6 +2439,7 @@ async function loadQuestions(){
      if(window.__physicsScientificNeedSave){markPhysicsScientificImported();window.__physicsScientificNeedSave=false;}
      if(window.__physicsAddSubNeedSave){markPhysicsAddSubImported();window.__physicsAddSubNeedSave=false;}
      if(window.__physicsWallDimNeedSave){markPhysicsWallDimImported();window.__physicsWallDimNeedSave=false;}
+     if(window.__physicsMetricTableNeedSave){markPhysicsMetricTableImported();window.__physicsMetricTableNeedSave=false;}
    }
 
    loadTrainingProgress();
@@ -2858,7 +2982,7 @@ function renderQuiz(){
  if(!q){ nextTrainingQuestion(); return; }
  const i=questions.findIndex(x=>x.id===q.id);
  let controls='';
- if(q.tipo==='fill') controls=`<div class="actions"><button class="primary" onclick="checkFill(${i})">Corrigir resposta</button></div>`;
+ if(q.tipo==='fill') controls=`<div class="actions"><button class="primary" onclick="checkFill(${i})">Corrigir resposta</button><button type="button" class="secondary" onclick="checkFill(${i},true)">Não quero responder</button><span class="small" data-answer-completion-message role="status" aria-live="polite"></span></div>`;
  if(q.tipo==='choice'){
    currentChoiceOrder=shuffledChoiceOrder(q);
    controls=currentChoiceOrder.map((originalIndex,displayIndex)=>`<button class="choice" data-original-index="${originalIndex}" onclick="checkChoice(${i},${originalIndex},this)">${String.fromCharCode(65+displayIndex)}. ${esc(q.opcoes[originalIndex])}</button>`).join('');
@@ -3205,8 +3329,32 @@ function allFillAndMultiAnsweredCorrect(card,q){
  return normalOk&&multiOk;
 }
 
+// A submissão global verifica primeiro a presença das respostas, sem as avaliar.
+function answerCompletionMessage(card,message){
+ const host=card?.querySelector('[data-answer-completion-message]');
+ if(host)host.textContent=message;
+}
+function trainingLegacyFieldsComplete(card,q){
+ return [...card.querySelectorAll('[data-multi-pos]')].every(slot=>{
+   const total=getMultiSlotValues(q,Number(slot.dataset.multiPos)).length;
+   const used=new Set((slot.dataset.used||'').split(',').filter(Boolean).map(Number));
+   return total>0&&used.size===total;
+ });
+}
+function allTrainingFillEntriesPresent(card,q){
+ const missing=[...card.querySelectorAll('input[data-pos]')].filter(input=>input.dataset.validated!=='1'&&!input.value.trim());
+ const incompleteSets=!setFieldsComplete(card,q)||!trainingLegacyFieldsComplete(card,q);
+ if(missing.length||incompleteSets){
+   answerCompletionMessage(card,missing.length?'Preencha todos os espaços antes de corrigir a resposta.':'Complete os conjuntos de respostas (confirme cada elemento com OK) antes de corrigir.');
+   return false;
+ }
+ answerCompletionMessage(card,'');
+ return true;
+}
+
 function lockFillQuestion(card){
  if(!card)return;
+ answerCompletionMessage(card,'');
 
  // Bloqueia apenas elementos de resposta.
  // O botão "Próxima pergunta" tem de continuar utilizável.
@@ -3285,7 +3433,7 @@ function submitMultiSlotAnswer(i,pos,isPractice=false){
 
  // If this question has only multi fields, completion can be automatic.
  const hasNormal=card.querySelector('[data-pos]');
- if(!hasNormal && allFillAndMultiAnsweredCorrect(card,q)){
+ if(!hasNormal && allFillAndMultiAnsweredCorrect(card,q) && setFieldsComplete(card,q)){
    lockFillQuestion(card);
    if(isPractice){
      if(registerPracticeAttempt(i,true))practiceFeedback(i,true,q.explicacao);
@@ -3353,7 +3501,7 @@ function maybeFinishFillQuestion(i,isPractice=false){
  const q=questions[i];
  if(!card||!q||card.dataset.done==='1')return;
 
- if(normalFillFieldsComplete(card,q) && setFieldsComplete(card,q)){
+ if(normalFillFieldsComplete(card,q) && setFieldsComplete(card,q) && trainingLegacyFieldsComplete(card,q)){
    lockFillQuestion(card);
 
    if(isPractice){
@@ -3496,49 +3644,22 @@ function bindImmediateFillValidation(card,i,isPractice=false){
    });
  });
 }
-function checkFill(i){
- const q=questions[i];
- const card=document.getElementById('q'+i);
- if(!card||card.dataset.done==='1')return;
-
- const pending=[...card.querySelectorAll('input[data-pos]')]
-   .filter(inp=>inp.dataset.validated!=='1');
-
- const emptyPending=pending.find(inp=>!inp.value.trim());
-
- if(emptyPending){
+function checkFill(i,skip=false){
+ const q=questions[i],card=document.getElementById('q'+i);
+ if(!q||!card||card.dataset.done==='1')return;
+ if(skip){
+   answerCompletionMessage(card,'');
    revealAllRemainingFillAnswers(card,q);
    lockFillQuestion(card);
    if(registerAttempt(i,false))feedback(i,false,q.explicacao);
    return;
  }
-
- for(const input of pending){
+ if(!allTrainingFillEntriesPresent(card,q))return;
+ for(const input of card.querySelectorAll('input[data-pos]')){
+   if(input.dataset.validated==='1')continue;
    validateSingleFillField(i,input,false);
    if(card.dataset.done==='1')return;
  }
-
- const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{
-   const pos=Number(slot.dataset.setPos);
-   const total=getSetFieldValues(q,pos).length;
-   const used=(slot.dataset.used||'').split(',').filter(Boolean).length;
-   return used<total;
- });
-
- const incompleteLegacy=[...card.querySelectorAll('[data-multi-pos]')].some(slot=>{
-   const pos=Number(slot.dataset.multiPos);
-   const total=getMultiSlotValues(q,pos).length;
-   const used=(slot.dataset.used||'').split(',').filter(Boolean).length;
-   return used<total;
- });
-
- if(incompleteSet||incompleteLegacy){
-   revealAllRemainingFillAnswers(card,q);
-   lockFillQuestion(card);
-   if(registerAttempt(i,false))feedback(i,false,q.explicacao);
-   return;
- }
-
  maybeFinishFillQuestion(i,false);
 }
 function checkChoice(i,originalIndex,btn){
@@ -5704,7 +5825,7 @@ function renderCategoryGameQuiz(){
   let controls='';
 
   if(q.tipo==='fill'){
-    controls=`<div class="actions"><button class="primary" onclick="categoryCheckFill(${i})">Corrigir resposta</button></div>`;
+    controls=`<div class="actions"><button class="primary" onclick="categoryCheckFill(${i})">Corrigir resposta</button><button type="button" class="secondary" onclick="categoryCheckFill(${i},true)">Não quero responder</button><span class="small" data-answer-completion-message role="status" aria-live="polite"></span></div>`;
   }
 
   if(q.tipo==='choice'){
@@ -5841,49 +5962,22 @@ function categoryBindNormalFill(card,i){
   });
 }
 
-function categoryCheckFill(i){
- const q=questions[i];
- const card=document.getElementById('cq'+i);
- if(!card||card.dataset.done==='1')return;
-
- const pending=[...card.querySelectorAll('input[data-pos]')]
-   .filter(inp=>inp.dataset.validated!=='1');
-
- const emptyPending=pending.find(inp=>!inp.value.trim());
-
- if(emptyPending){
+function categoryCheckFill(i,skip=false){
+ const q=questions[i],card=document.getElementById('cq'+i);
+ if(!q||!card||card.dataset.done==='1')return;
+ if(skip){
+   answerCompletionMessage(card,'');
    revealAllRemainingFillAnswers(card,q);
    lockFillQuestion(card);
    if(categoryGameRegisterAttempt(i,false))categoryGameFeedback(i,false,q.explicacao);
    return;
  }
-
- for(const input of pending){
+ if(!allTrainingFillEntriesPresent(card,q))return;
+ for(const input of card.querySelectorAll('input[data-pos]')){
+   if(input.dataset.validated==='1')continue;
    categoryValidateSingleFill(i,input);
    if(card.dataset.done==='1')return;
  }
-
- const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{
-   const pos=Number(slot.dataset.setPos);
-   const total=getSetFieldValues(q,pos).length;
-   const used=(slot.dataset.used||'').split(',').filter(Boolean).length;
-   return used<total;
- });
-
- const incompleteLegacy=[...card.querySelectorAll('[data-multi-pos]')].some(slot=>{
-   const pos=Number(slot.dataset.multiPos);
-   const total=getMultiSlotValues(q,pos).length;
-   const used=(slot.dataset.used||'').split(',').filter(Boolean).length;
-   return used<total;
- });
-
- if(incompleteSet||incompleteLegacy){
-   revealAllRemainingFillAnswers(card,q);
-   lockFillQuestion(card);
-   if(categoryGameRegisterAttempt(i,false))categoryGameFeedback(i,false,q.explicacao);
-   return;
- }
-
  categoryMaybeFinishFill(i);
 }
 function categorySubmitSetAnswer(i,pos){
@@ -6106,14 +6200,14 @@ function renderPhysicsQuiz(){
  const i=questions.findIndex(x=>String(x.id)===String(q.id));let controls='';
  const hasFormula=q.tipo==='fill'&&!!q.fisica_formula_latex;
  if(hasFormula)controls=physicsFormulaQuestionHTML(q,i);
- else if(q.tipo==='fill')controls=`<div class="actions"><button class="primary" onclick="physicsCheckFill(${i})">Corrigir resposta</button></div>`;
+ else if(q.tipo==='fill')controls=`<div class="actions"><button class="primary" onclick="physicsCheckFill(${i})">Corrigir resposta</button><button type="button" class="secondary" onclick="physicsCheckFill(${i},true)">Não quero responder</button><span class="small" data-answer-completion-message role="status" aria-live="polite"></span></div>`;
  if(q.tipo==='choice'){currentPhysicsChoiceOrder=shuffledChoiceOrder(q);controls=currentPhysicsChoiceOrder.map((originalIndex,displayIndex)=>`<button class="choice" data-original-index="${originalIndex}" onclick="physicsCheckChoice(${i},${originalIndex},this)">${String.fromCharCode(65+displayIndex)}. ${esc(q.opcoes[originalIndex])}</button>`).join('');}else currentPhysicsChoiceOrder=[];
  if(q.tipo==='correct')controls=`<div id="phyn${i}" class="actions"><button class="secondary" onclick="physicsCorrectStep(${i},true,this)">Sim, está certa</button><button class="secondary" onclick="physicsCorrectStep(${i},false,this)">Não, está errada</button></div><div id="phfix${i}" class="ans hidden">Altere <strong>${esc(q.palavra_errada||'')}</strong> para <input id="phfixInput${i}" class="blank" value="${esc(q.palavra_errada||'')}"><button class="primary" onclick="physicsFinishCorrection(${i})">Validar</button></div>`;
  const remaining=physicsTrainingPool().length-physicsCorrect;
  const prompt=hasFormula?physicsCleanLegacyPrompt(q):promptHTML(q);
  document.getElementById('physicsQuiz').innerHTML=`<div class="card physics-question-card" id="phq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><div><span class="tag">⚛️ ${esc(q.categoria||'Física')}</span><span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}${prompt?`<div class="q physics-prompt">${prompt}</div>`:''}${controls}<div id="phfb${i}" class="feedback"></div><div id="phnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextPhysicsQuestion()">Próxima pergunta →</button></div></div>`;
  if(hasFormula){physicsRenderCurrentFormula();setTimeout(()=>{const input=document.querySelector('#phq'+i+' [data-physics-name-input]');if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();physicsSubmitName(i);}});}},0);return;}
- setTimeout(()=>{const card=document.getElementById('phq'+i);physicsBindNormalFill(card,i);physicsBindSetFields(card,i);},0);
+ setTimeout(()=>{const card=document.getElementById('phq'+i);physicsBindNormalFill(card,i);physicsBindSetFields(card,i);bindAdditionalLegacyFields(card,i,registerPhysicsAttempt,physicsFeedback,physicsMaybeFinishFill);},0);
 }
 
 function physicsCleanLegacyPromptText(q){
@@ -6170,13 +6264,78 @@ function physicsFeedback(i,ok,text){
  }else if(q.tipo==='fill')f.innerHTML=`${intro}<div style="margin-top:8px"><strong>Os campos a vermelho mostram as respostas corretas.</strong></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
  else f.innerHTML=`${intro}<div class="correct-answer-reveal"><div class="correct-answer-title">Resposta correta</div><div class="correct-answer-value">${correctAnswerHTML(q)}</div></div><div style="margin-top:8px"><strong>Esta pergunta voltará a aparecer mais tarde.</strong></div>`;
 }
-function physicsFillComplete(card,q){const normal=[...card.querySelectorAll('input[data-pos]')].every(inp=>inp.dataset.validated==='1'&&(((q.campos_resposta?.[Number(inp.dataset.pos)]?.respostas)||q.respostas?.[Number(inp.dataset.pos)]||[]).map(normAnswer).includes(normAnswer(inp.dataset.originalValue??inp.value))));const sets=[...card.querySelectorAll('[data-set-pos]')].every(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return total>0&&used===total;});return normal&&sets;}
+function physicsTablePowerExponent(value){
+ const text=String(value??'').trim().replace(/\s/g,'').replace(/−/g,'-');
+ const sup={'⁻':'-','⁺':'+','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+ const superscript=text.match(/^10([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
+ const normalized=superscript?'10^'+[...superscript[1]].map(c=>sup[c]).join(''):text;
+ const match=normalized.match(/^10\^(?:\{([+-]?\d+)\}|\(([+-]?\d+)\)|([+-]?\d+))$/);
+ if(!match)return null;
+ const exponent=Number(match[1]??match[2]??match[3]);
+ return Number.isSafeInteger(exponent)?exponent:null;
+}
+function physicsSingleFieldMatches(q,accepted,value){
+ const answers=Array.isArray(accepted)?accepted:[];
+ const powerAnswers=String(q?.id)===PHYSICS_METRIC_TABLE_QUESTION.id?answers.map(physicsTablePowerExponent).filter(x=>x!==null):[];
+ if(powerAnswers.length){
+   const entered=physicsTablePowerExponent(value);
+   return entered!==null&&powerAnswers.includes(entered);
+ }
+ if(String(q?.id)===PHYSICS_METRIC_TABLE_QUESTION.id&&/^(?:km|hm|dam|dm|cm|mm|[µμu]m|nm)$/.test(answers[0]||'')){
+   const normalizeSymbol=x=>String(x??'').trim().replace(/μ/g,'µ');
+   return answers.some(a=>normalizeSymbol(a)===normalizeSymbol(value));
+ }
+ return answers.map(normAnswer).includes(normAnswer(value));
+}
+function physicsFillComplete(card,q){const normal=[...card.querySelectorAll('input[data-pos]')].every(inp=>inp.dataset.validated==='1'&&physicsSingleFieldMatches(q,q.campos_resposta?.[Number(inp.dataset.pos)]?.respostas||q.respostas?.[Number(inp.dataset.pos)]||[],inp.dataset.originalValue??inp.value));const sets=[...card.querySelectorAll('[data-set-pos]')].every(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return total>0&&used===total;});return normal&&sets&&trainingLegacyFieldsComplete(card,q);}
 function physicsMaybeFinishFill(i){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;if(physicsFillComplete(card,q)){lockFillQuestion(card);if(registerPhysicsAttempt(i,true))physicsFeedback(i,true,q.explicacao);}}
-function physicsValidateSingleFill(i,input){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||!input||card.dataset.done==='1'||input.dataset.validated==='1')return;const value=input.value.trim();if(!value)return;const pos=Number(input.dataset.pos),field=q.campos_resposta?.[pos],respostas=field?.modo==='single'?(field.respostas||[]):(q.respostas?.[pos]||[]),hit=respostas.map(normAnswer).includes(normAnswer(value));input.dataset.validated='1';input.dataset.originalValue=value;input.disabled=true;const verify=card.querySelector(`[data-verify-pos="${pos}"]`);if(verify)verify.disabled=true;input.classList.remove('fill-result-correct','fill-result-wrong');if(hit){input.classList.add('fill-result-correct');physicsMaybeFinishFill(i);return;}const correctValue=respostas[0]||'';input.classList.add('fill-result-wrong');input.value=correctValue;input.title=`A sua resposta: ${value} | Correta: ${correctValue}`;revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);}
+function physicsValidateSingleFill(i,input){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||!input||card.dataset.done==='1'||input.dataset.validated==='1')return;const value=input.value.trim();if(!value)return;const pos=Number(input.dataset.pos),field=q.campos_resposta?.[pos],respostas=field?.modo==='single'?(field.respostas||[]):(q.respostas?.[pos]||[]),hit=physicsSingleFieldMatches(q,respostas,value);input.dataset.validated='1';input.dataset.originalValue=value;input.disabled=true;const verify=card.querySelector(`[data-verify-pos="${pos}"]`);if(verify)verify.disabled=true;input.classList.remove('fill-result-correct','fill-result-wrong');if(hit){input.classList.add('fill-result-correct');physicsMaybeFinishFill(i);return;}const correctValue=respostas[0]||'';input.classList.add('fill-result-wrong');input.value=correctValue;input.title=`A sua resposta: ${value} | Correta: ${correctValue}`;revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);}
 function physicsBindNormalFill(card,i){if(!card)return;card.querySelectorAll('[data-verify-pos]').forEach(button=>{if(button.dataset.phBound==='1')return;button.dataset.phBound='1';button.addEventListener('click',()=>{const pos=Number(button.dataset.verifyPos),input=card.querySelector(`input[data-pos="${pos}"]`);physicsValidateSingleFill(i,input);});});}
 function physicsSubmitSetAnswer(i,pos){const card=document.getElementById('phq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;const slot=card.querySelector(`[data-set-pos="${pos}"]`),input=slot?.querySelector('[data-set-input]');if(!slot||!input||input.disabled)return;const value=input.value.trim();if(!value)return;const values=getSetFieldValues(q,pos),used=(slot.dataset.used||'').split(',').filter(Boolean).map(Number);const duplicate=values.findIndex((v,idx)=>used.includes(idx)&&normAnswer(v)===normAnswer(value));if(duplicate>=0){input.value='';input.placeholder='Resposta já indicada';return;}const matched=values.findIndex((v,idx)=>!used.includes(idx)&&normAnswer(v)===normAnswer(value));if(matched<0){input.classList.add('multi-train-wrong');revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);return;}used.push(matched);slot.dataset.used=used.join(',');const accepted=slot.querySelector('[data-set-accepted]');if(accepted){const chip=document.createElement('span');chip.className='multi-train-chip';chip.textContent=values[matched];accepted.appendChild(chip);}const counter=slot.querySelector('[data-set-counter]');if(counter)counter.textContent=`${used.length}/${values.length}`;input.value='';if(used.length===values.length){input.disabled=true;slot.querySelector('[data-set-submit]')?.setAttribute('disabled','disabled');}physicsMaybeFinishFill(i);}
 function physicsBindSetFields(card,i){if(!card)return;card.querySelectorAll('[data-set-pos]').forEach(slot=>{const pos=Number(slot.dataset.setPos),input=slot.querySelector('[data-set-input]'),btn=slot.querySelector('[data-set-submit]');if(input&&!input.dataset.phBound){input.dataset.phBound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();physicsSubmitSetAnswer(i,pos);}});}if(btn&&!btn.dataset.phBound){btn.dataset.phBound='1';btn.addEventListener('click',()=>physicsSubmitSetAnswer(i,pos));}});}
-function physicsCheckFill(i){const q=questions[i],card=document.getElementById('phq'+i);if(!card||card.dataset.done==='1')return;const pending=[...card.querySelectorAll('input[data-pos]')].filter(inp=>inp.dataset.validated!=='1');const empty=pending.find(inp=>!inp.value.trim());if(empty){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);return;}for(const input of pending){physicsValidateSingleFill(i,input);if(card.dataset.done==='1')return;}const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return used<total;});if(incompleteSet){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);return;}physicsMaybeFinishFill(i);}
+function bindAdditionalLegacyFields(card,i,register,feedbackFn,finish){
+ if(!card)return;
+ const q=questions[i];
+ card.querySelectorAll('[data-multi-pos]').forEach(slot=>{
+   const input=slot.querySelector('[data-multi-input]'),btn=slot.querySelector('[data-multi-submit]');
+   if(!input||!btn||btn.dataset.extraLegacyBound)return;
+   btn.dataset.extraLegacyBound='1';
+   const submit=()=>{
+     if(card.dataset.done==='1'||input.disabled)return;
+     const value=input.value.trim();if(!value)return;
+     const values=getMultiSlotValues(q,Number(slot.dataset.multiPos));
+     const used=(slot.dataset.used||'').split(',').filter(Boolean).map(Number);
+     if(values.some((v,idx)=>used.includes(idx)&&normAnswer(v)===normAnswer(value))){input.value='';input.placeholder='Resposta já indicada';return;}
+     const matched=values.findIndex((v,idx)=>!used.includes(idx)&&normAnswer(v)===normAnswer(value));
+     if(matched<0){input.classList.add('multi-train-wrong');revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(register(i,false))feedbackFn(i,false,q.explicacao);return;}
+     used.push(matched);slot.dataset.used=used.join(',');
+     const chip=document.createElement('span');chip.className='multi-train-chip';chip.textContent=values[matched];slot.querySelector('[data-multi-accepted]')?.appendChild(chip);
+     const counter=slot.querySelector('[data-multi-counter]');if(counter)counter.textContent=`${used.length}/${values.length}`;
+     input.value='';if(used.length===values.length){input.disabled=true;btn.disabled=true;}
+     finish(i);
+   };
+   btn.addEventListener('click',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
+ });
+}
+
+function physicsCheckFill(i,skip=false){
+ const q=questions[i],card=document.getElementById('phq'+i);
+ if(!q||!card||card.dataset.done==='1')return;
+ if(skip){
+   answerCompletionMessage(card,'');
+   revealAllRemainingFillAnswers(card,q);
+   lockFillQuestion(card);
+   if(registerPhysicsAttempt(i,false))physicsFeedback(i,false,q.explicacao);
+   return;
+ }
+ if(!allTrainingFillEntriesPresent(card,q))return;
+ for(const input of card.querySelectorAll('input[data-pos]')){
+   if(input.dataset.validated==='1')continue;
+   physicsValidateSingleFill(i,input);
+   if(card.dataset.done==='1')return;
+ }
+ physicsMaybeFinishFill(i);
+}
 function physicsCheckChoice(i,originalIndex,btn){const q=questions[i],ok=originalIndex===q.resposta_correta;if(!registerPhysicsAttempt(i,ok))return;document.querySelectorAll(`#phq${i} .choice`).forEach(b=>{b.disabled=true;const oi=Number(b.dataset.originalIndex);if(oi===q.resposta_correta)b.style.background='#ecfdf3';if(oi===originalIndex&&!ok)b.style.background='#fef3f2';});physicsFeedback(i,ok,q.explicacao);}
 function physicsCorrectStep(i,yes,btn){const q=questions[i],card=document.getElementById('phq'+i);if(!card||card.dataset.done==='1')return;if(q.frase_correta){if(registerPhysicsAttempt(i,yes)){document.querySelectorAll(`#phyn${i} button`).forEach(b=>b.disabled=true);physicsFeedback(i,yes,q.explicacao);}return;}if(yes){if(registerPhysicsAttempt(i,false)){document.querySelectorAll(`#phyn${i} button`).forEach(b=>b.disabled=true);physicsFeedback(i,false,q.explicacao);}}else{document.getElementById('phfix'+i)?.classList.remove('hidden');document.querySelectorAll(`#phyn${i} button`).forEach(b=>b.disabled=true);btn.style.background='#ecfdf3';}}
 function physicsFinishCorrection(i){const q=questions[i],inp=document.getElementById('phfixInput'+i),card=document.getElementById('phq'+i);if(!card||!inp||card.dataset.done==='1')return;const ok=normAnswer(inp.value)===normAnswer(q.palavra_correta);inp.style.background=ok?'#ecfdf3':'#fef3f2';inp.disabled=true;if(registerPhysicsAttempt(i,ok))physicsFeedback(i,ok,q.explicacao);}
@@ -6186,7 +6345,7 @@ function renderCroatianQuiz(){
  if(!q){nextCroatianQuestion();return;}
  const i=questions.findIndex(x=>String(x.id)===String(q.id));
  let controls='';
- if(q.tipo==='fill')controls=`<div class="actions"><button class="primary" onclick="croatianCheckFill(${i})">Corrigir resposta</button></div>`;
+ if(q.tipo==='fill')controls=`<div class="actions"><button class="primary" onclick="croatianCheckFill(${i})">Corrigir resposta</button><button type="button" class="secondary" onclick="croatianCheckFill(${i},true)">Não quero responder</button><span class="small" data-answer-completion-message role="status" aria-live="polite"></span></div>`;
  if(q.tipo==='choice'){
    currentCroatianChoiceOrder=shuffledChoiceOrder(q);
    controls=currentCroatianChoiceOrder.map((originalIndex,displayIndex)=>`<button class="choice" data-original-index="${originalIndex}" onclick="croatianCheckChoice(${i},${originalIndex},this)">${String.fromCharCode(65+displayIndex)}. ${esc(q.opcoes[originalIndex])}</button>`).join('');
@@ -6197,7 +6356,7 @@ function renderCroatianQuiz(){
  setTimeout(()=>{
    const card=document.getElementById('hrq'+i);
    croatianBindNormalFill(card,i);
-   croatianBindSetFields(card,i);
+   croatianBindSetFields(card,i);bindAdditionalLegacyFields(card,i,registerCroatianAttempt,croatianFeedback,croatianMaybeFinishFill);
    croatianActiveAnswerInput=card?.querySelector(
      '.train-fill-input:not([disabled]),.multi-train-input:not([disabled]),[data-set-input]:not([disabled]),[data-multi-input]:not([disabled]),[id^="hrfixInput"]:not([disabled])'
    )||null;
@@ -6215,7 +6374,7 @@ function croatianFeedback(i,ok,text){
 function croatianFillComplete(card,q){
  const normal=[...card.querySelectorAll('input[data-pos]')].every(inp=>inp.dataset.validated==='1'&&(((q.campos_resposta?.[Number(inp.dataset.pos)]?.respostas)||q.respostas?.[Number(inp.dataset.pos)]||[]).map(normAnswer).includes(normAnswer(inp.dataset.originalValue??inp.value))));
  const sets=[...card.querySelectorAll('[data-set-pos]')].every(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return total>0&&used===total;});
- return normal&&sets;
+ return normal&&sets&&trainingLegacyFieldsComplete(card,q);
 }
 function croatianMaybeFinishFill(i){const card=document.getElementById('hrq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;if(croatianFillComplete(card,q)){lockFillQuestion(card);if(registerCroatianAttempt(i,true))croatianFeedback(i,true,q.explicacao);}}
 function croatianValidateSingleFill(i,input){
@@ -6230,8 +6389,23 @@ function croatianSubmitSetAnswer(i,pos){
  const card=document.getElementById('hrq'+i),q=questions[i];if(!card||!q||card.dataset.done==='1')return;const slot=card.querySelector(`[data-set-pos="${pos}"]`),input=slot?.querySelector('[data-set-input]');if(!slot||!input||input.disabled)return;const value=input.value.trim();if(!value)return;const values=getSetFieldValues(q,pos),used=(slot.dataset.used||'').split(',').filter(Boolean).map(Number);const duplicate=values.findIndex((v,idx)=>used.includes(idx)&&normAnswer(v)===normAnswer(value));if(duplicate>=0){input.value='';input.placeholder='Resposta já indicada';return;}const matched=values.findIndex((v,idx)=>!used.includes(idx)&&normAnswer(v)===normAnswer(value));if(matched<0){input.classList.add('multi-train-wrong');revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);return;}used.push(matched);slot.dataset.used=used.join(',');const accepted=slot.querySelector('[data-set-accepted]');if(accepted){const chip=document.createElement('span');chip.className='multi-train-chip';chip.textContent=values[matched];accepted.appendChild(chip);}const counter=slot.querySelector('[data-set-counter]');if(counter)counter.textContent=`${used.length}/${values.length}`;input.value='';if(used.length===values.length){input.disabled=true;slot.querySelector('[data-set-submit]')?.setAttribute('disabled','disabled');}croatianMaybeFinishFill(i);
 }
 function croatianBindSetFields(card,i){if(!card)return;card.querySelectorAll('[data-set-pos]').forEach(slot=>{const pos=Number(slot.dataset.setPos),input=slot.querySelector('[data-set-input]'),btn=slot.querySelector('[data-set-submit]');if(input&&!input.dataset.hrBound){input.dataset.hrBound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();croatianSubmitSetAnswer(i,pos);}});}if(btn&&!btn.dataset.hrBound){btn.dataset.hrBound='1';btn.addEventListener('click',()=>croatianSubmitSetAnswer(i,pos));}});}
-function croatianCheckFill(i){
- const q=questions[i],card=document.getElementById('hrq'+i);if(!card||card.dataset.done==='1')return;const pending=[...card.querySelectorAll('input[data-pos]')].filter(inp=>inp.dataset.validated!=='1');const empty=pending.find(inp=>!inp.value.trim());if(empty){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);return;}for(const input of pending){croatianValidateSingleFill(i,input);if(card.dataset.done==='1')return;}const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{const pos=Number(slot.dataset.setPos),total=getSetFieldValues(q,pos).length,used=(slot.dataset.used||'').split(',').filter(Boolean).length;return used<total;});if(incompleteSet){revealAllRemainingFillAnswers(card,q);lockFillQuestion(card);if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);return;}croatianMaybeFinishFill(i);
+function croatianCheckFill(i,skip=false){
+ const q=questions[i],card=document.getElementById('hrq'+i);
+ if(!q||!card||card.dataset.done==='1')return;
+ if(skip){
+   answerCompletionMessage(card,'');
+   revealAllRemainingFillAnswers(card,q);
+   lockFillQuestion(card);
+   if(registerCroatianAttempt(i,false))croatianFeedback(i,false,q.explicacao);
+   return;
+ }
+ if(!allTrainingFillEntriesPresent(card,q))return;
+ for(const input of card.querySelectorAll('input[data-pos]')){
+   if(input.dataset.validated==='1')continue;
+   croatianValidateSingleFill(i,input);
+   if(card.dataset.done==='1')return;
+ }
+ croatianMaybeFinishFill(i);
 }
 function croatianCheckChoice(i,originalIndex,btn){const q=questions[i],ok=originalIndex===q.resposta_correta;if(!registerCroatianAttempt(i,ok))return;document.querySelectorAll(`#hrq${i} .choice`).forEach(b=>{b.disabled=true;const oi=Number(b.dataset.originalIndex);if(oi===q.resposta_correta)b.style.background='#ecfdf3';if(oi===originalIndex&&!ok)b.style.background='#fef3f2';});croatianFeedback(i,ok,q.explicacao);}
 function croatianCorrectStep(i,yes,btn){const q=questions[i],card=document.getElementById('hrq'+i);if(!card||card.dataset.done==='1')return;if(q.frase_correta){if(registerCroatianAttempt(i,yes)){document.querySelectorAll(`#hryn${i} button`).forEach(b=>b.disabled=true);croatianFeedback(i,yes,q.explicacao);}return;}if(yes){if(registerCroatianAttempt(i,false)){document.querySelectorAll(`#hryn${i} button`).forEach(b=>b.disabled=true);croatianFeedback(i,false,q.explicacao);}}else{document.getElementById('hrfix'+i)?.classList.remove('hidden');document.querySelectorAll(`#hryn${i} button`).forEach(b=>b.disabled=true);btn.style.background='#ecfdf3';}}
@@ -6334,7 +6508,7 @@ function renderPracticeQuiz(){
  let controls='';
 
  if(q.tipo==='fill'){
-   controls=`<div class="actions"><button class="primary" onclick="practiceCheckFill(${i})">Corrigir resposta</button></div>`;
+   controls=`<div class="actions"><button class="primary" onclick="practiceCheckFill(${i})">Corrigir resposta</button><button type="button" class="secondary" onclick="practiceCheckFill(${i},true)">Não quero responder</button><span class="small" data-answer-completion-message role="status" aria-live="polite"></span></div>`;
  }
  if(q.tipo==='unordered'){
    const total=(q.respostas_lista||[]).length;
@@ -6521,49 +6695,22 @@ function practiceSubmitUnorderedAnswer(i){
  }
 }
 
-function practiceCheckFill(i){
- const q=questions[i];
- const card=document.getElementById('pq'+i);
- if(!card||card.dataset.done==='1')return;
-
- const pending=[...card.querySelectorAll('input[data-pos]')]
-   .filter(inp=>inp.dataset.validated!=='1');
-
- const emptyPending=pending.find(inp=>!inp.value.trim());
-
- if(emptyPending){
+function practiceCheckFill(i,skip=false){
+ const q=questions[i],card=document.getElementById('pq'+i);
+ if(!q||!card||card.dataset.done==='1')return;
+ if(skip){
+   answerCompletionMessage(card,'');
    revealAllRemainingFillAnswers(card,q);
    lockFillQuestion(card);
    if(registerPracticeAttempt(i,false))practiceFeedback(i,false,q.explicacao);
    return;
  }
-
- for(const input of pending){
+ if(!allTrainingFillEntriesPresent(card,q))return;
+ for(const input of card.querySelectorAll('input[data-pos]')){
+   if(input.dataset.validated==='1')continue;
    validateSingleFillField(i,input,true);
    if(card.dataset.done==='1')return;
  }
-
- const incompleteSet=[...card.querySelectorAll('[data-set-pos]')].some(slot=>{
-   const pos=Number(slot.dataset.setPos);
-   const total=getSetFieldValues(q,pos).length;
-   const used=(slot.dataset.used||'').split(',').filter(Boolean).length;
-   return used<total;
- });
-
- const incompleteLegacy=[...card.querySelectorAll('[data-multi-pos]')].some(slot=>{
-   const pos=Number(slot.dataset.multiPos);
-   const total=getMultiSlotValues(q,pos).length;
-   const used=(slot.dataset.used||'').split(',').filter(Boolean).length;
-   return used<total;
- });
-
- if(incompleteSet||incompleteLegacy){
-   revealAllRemainingFillAnswers(card,q);
-   lockFillQuestion(card);
-   if(registerPracticeAttempt(i,false))practiceFeedback(i,false,q.explicacao);
-   return;
- }
-
  maybeFinishFillQuestion(i,true);
 }
 function practiceCheckChoice(i,originalIndex,btn){
@@ -6923,3 +7070,4 @@ setTimeout(()=>{renderPhysicsEditorSymbolPalette();togglePhysicsEditor();updateP
 document.addEventListener('keydown',e=>{
  if(e.target?.id==='physicsEditorNameInput'&&e.key==='Enter'){e.preventDefault();physicsEditorAddName();}
 });
+installPhysicsLiveEditor();

@@ -26,6 +26,42 @@
 .physics-inline-category input{width:auto!important;min-width:min(220px,100%);max-width:100%;flex:1;}
 .physics-inline-category .bank-category-actions.hidden{display:none!important;}
 #physicsActiveCategories{overflow-wrap:anywhere;}
+.physics-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;}
+#physicsPreviewAnswersToggle{width:auto;min-width:0;}
+#physicsPreviewAnswersToggle[aria-pressed="true"]{background:#e8f5ed;color:#166534;border-color:#86c99b;}
+#physicsPreviewAnswersNote{margin-bottom:8px;}
+
+/* Editor LaTeX: código e resultado simultâneos, sem alterar o jogo. */
+#physicsLiveWorkspace{min-width:0;margin-top:12px;}
+.physics-live-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.physics-live-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.physics-live-actions button{width:auto;min-width:0;}
+.physics-live-follow{display:flex!important;align-items:center;gap:6px;margin:0!important;font-size:.8rem;cursor:pointer;}
+.physics-live-follow input{width:auto!important;min-width:0!important;margin:0!important;accent-color:#155eef;}
+.physics-live-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;min-width:0;--physics-live-height:clamp(280px,55vh,650px);}
+.physics-live-pane{min-width:0;display:flex;flex-direction:column;}
+.physics-live-pane-title{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;margin-bottom:4px;flex-wrap:wrap;}
+.physics-live-pane-title label{margin:0!important;}
+#physicsLiveWorkspace #physicsFormulaLatex,#physicsLiveWorkspace #physicsFormulaEditorPreview{height:var(--physics-live-height);min-height:0!important;max-height:none;box-sizing:border-box;width:100%;margin:0;overflow-y:auto!important;overscroll-behavior:contain;}
+#physicsLiveWorkspace #physicsFormulaLatex{resize:none;line-height:1.55;font-family:ui-monospace,Consolas,monospace;font-size:15px;}
+#physicsLiveWorkspace #physicsFormulaEditorPreview{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow-x:hidden!important;}
+#physicsLiveWorkspace #physicsFormulaEditorPreview > *{flex-shrink:0;}
+#physicsLiveWorkspace .physics-preview-heading{margin:0 0 4px;min-height:42px;}
+#physicsLiveWorkspace #physicsPreviewAnswersNote{margin:6px 0 0;}
+.physics-live-help{margin-top:8px;}
+.physics-live-help summary{cursor:pointer;}
+.physics-live-help div{margin-top:6px;}
+#physicsLiveWorkspace.physics-live-expanded{position:fixed;inset:0;z-index:20000;background:#f5f7fb;padding:clamp(10px,2vw,24px);margin:0;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;}
+#physicsLiveWorkspace.physics-live-expanded .physics-live-grid{flex:1;min-height:280px;grid-template-rows:minmax(0,1fr);align-items:stretch;}
+#physicsLiveWorkspace.physics-live-expanded .physics-live-pane{min-height:0;}
+#physicsLiveWorkspace.physics-live-expanded #physicsFormulaLatex,#physicsLiveWorkspace.physics-live-expanded #physicsFormulaEditorPreview{flex:1;height:auto;min-height:180px!important;}
+body.physics-live-lock{overflow:hidden;}
+@media(max-width:700px){
+ .physics-live-grid{grid-template-columns:1fr;--physics-live-height:clamp(180px,30vh,340px);}
+ #physicsLiveWorkspace.physics-live-expanded .physics-live-grid{flex:none;grid-template-rows:auto;}
+ #physicsLiveWorkspace.physics-live-expanded #physicsFormulaLatex,#physicsLiveWorkspace.physics-live-expanded #physicsFormulaEditorPreview{height:var(--physics-live-height);flex:none;}
+}
+
 </style>
 </head>
 <body>
@@ -391,7 +427,14 @@
     <div class="small">Desmarque para não pedir a designação no jogo.</div>
   </div>
 
-  <label>Fórmula em LaTeX</label>
+  <div id="physicsLiveWorkspace">
+    <div class="physics-live-head">
+      <strong>Editor LaTeX em tempo real</strong>
+      <div class="physics-live-actions">
+        <label class="physics-live-follow"><input type="checkbox" id="physicsLiveFollow" checked> Acompanhar edição</label>
+        <button type="button" class="secondary" id="physicsLiveExpand" aria-pressed="false" onclick="togglePhysicsLiveExpanded()">⛶ Ampliar editor</button>
+      </div>
+    </div>
   <div class="physics-formula-toolbar" id="physicsFormulaToolbar">
     <button type="button" class="secondary" onclick="physicsEditorInsert('\\frac{}{}')">a/b</button>
     <button type="button" class="secondary" onclick="physicsEditorInsert('^{}')">xⁿ</button>
@@ -402,6 +445,7 @@
     <button type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorWrapBold()"><strong>B</strong> Negrito</button>
     <button type="button" class="secondary" onclick="physicsEditorInsert('\n')">↵ Nova linha</button>
     <button type="button" class="secondary" onclick="physicsEditorInsert('\\quad ')">↔ Espaço matemático</button>
+    <button id="physicsConvertSpacesBtn" type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorConvertSpacesToTilde()" title="Substituir espaços do texto selecionado por ~, mantendo as quebras de linha">Espaços → ~</button>
     <span class="physics-toolbar-separator"></span>
     <button type="button" onclick="physicsEditorInsert('\\Delta ')">Δ</button>
     <button type="button" onclick="physicsEditorInsert('\\lambda ')">λ</button>
@@ -416,12 +460,23 @@
   </div>
   <div class="small" style="margin-top:4px"><strong>Paleta completa de símbolos</strong></div>
   <div id="physicsEditorSymbolPalette" class="physics-symbol-palette physics-editor-symbol-palette"></div>
-  <textarea id="physicsFormulaLatex" class="physics-formula-source" placeholder="Ex.: q=kA\\frac{[[ΔT]]}{\\Delta x}" oninput="updatePhysicsFormulaEditorPreview()"></textarea>
-  <div class="small">Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito, escreva <code>**texto**</code> ou <code>****texto****</code>, ou selecione o texto e use o botão Negrito.</div>
-
-  <div class="physics-editor-preview-wrap">
-    <div class="small"><strong>Pré-visualização do jogo</strong></div>
-    <div id="physicsFormulaEditorPreview" class="physics-formula-display physics-formula-editor-preview"></div>
+    <div class="physics-live-grid">
+      <div class="physics-live-pane">
+        <div class="physics-live-pane-title"><label for="physicsFormulaLatex">Fórmula em LaTeX</label></div>
+        <textarea id="physicsFormulaLatex" class="physics-formula-source" placeholder="Ex.: q=kA\\frac{[[ΔT]]}{\\Delta x}" oninput="updatePhysicsFormulaEditorPreview()"></textarea>
+      </div>
+      <div class="physics-live-pane">
+    <div class="physics-preview-heading">
+      <div class="small"><strong>Pré-visualização do jogo</strong></div>
+      <button type="button" class="secondary" id="physicsPreviewAnswersToggle" aria-pressed="false" aria-controls="physicsFormulaEditorPreview" onmousedown="event.preventDefault()" onclick="togglePhysicsEditorPreviewAnswers()">Mostrar respostas</button>
+    </div>
+        <div id="physicsFormulaEditorPreview" class="physics-formula-display physics-formula-editor-preview"></div>
+        <div class="small" id="physicsPreviewAnswersNote" aria-live="polite">Modo de jogo — espaços de resposta vazios.</div>
+      </div>
+    </div>
+    <details class="physics-live-help"><summary class="small">Ajuda de formatação</summary>
+      <div class="small">Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito, escreva <code>**texto**</code> ou <code>****texto****</code>, ou selecione o texto e use o botão Negrito. Para converter os espaços de um excerto em <code>~</code>, selecione-o e clique em <strong>Espaços → ~</strong>.</div>
+    </details>
   </div>
 
   <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:12px"><input id="physicsRequireUnit" type="checkbox" checked onchange="physicsSyncEditorRequirements()" style="width:auto;flex:none"> Exigir unidade SI</label>
@@ -530,6 +585,6 @@ window.MathJax={
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js"></script>
-<script src="app.js?v=20261128-fisica-parede-plana-v2"></script>
+<script src="app.js?v=20261130-corrigir-ou-desistir-v1"></script>
 </body>
 </html>

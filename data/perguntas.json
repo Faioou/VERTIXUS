@@ -9555,9 +9555,10 @@
       "watts"
     ],
     "fisica_nomes": [
-      "Potência térmica média durante um intervalo de tempo",
-      "fluxo de calor médio durante um intervalo de tempo"
+      "potência térmica média durante um intervalo de tempo NESTE CASO é o mesmo que a quantidade de calor/energia por unidade de tempo"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -9566,7 +9567,7 @@
     "id": "phy-seed-0002",
     "categoria": "1. Potência térmica e quantidade de calor",
     "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Quantidade de calor transferida****",
+    "pergunta": "****Fórmula de Física****",
     "grupo": "fisica",
     "explicacao": "",
     "imagem": "",
@@ -9579,8 +9580,10 @@
       "joules"
     ],
     "fisica_nomes": [
-      "Quantidade total de calor transferida durante um intervalo de tempo"
+      "Quantidade de calor/energia transferido durante um intervalo de tempo"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -10838,55 +10841,6 @@
     "campos_resposta": []
   },
   {
-    "id": "phy-seed-0041",
-    "categoria": "5. Radiação térmica",
-    "tipo": "fill",
-    "pergunta": "🟠 ****Referência — Emissividade de corpo negro ideal****\n****Símbolo/grandeza em foco: ε****\n---\nComplete:\nε = [[1]]\n---\nUnidade de ****ε****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "referência",
-    "fisica_foco": "ε",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "1",
-        "1,0"
-      ],
-      [
-        "sem unidade",
-        "adimensional",
-        "1"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "1",
-          "1,0"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "sem unidade",
-          "adimensional",
-          "1"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "\\varepsilon = [[1|1,0]]",
-    "fisica_unidades": [
-      "sem unidade",
-      "adimensional",
-      "1"
-    ],
-    "fisica_nomes": [
-      "emissividade"
-    ]
-  },
-  {
     "id": "phy-seed-0042",
     "categoria": "5. Radiação térmica",
     "tipo": "fill",
@@ -10919,7 +10873,7 @@
     "imagem": "",
     "fisica_tipo": "derivada",
     "fisica_foco": "P_emitida",
-    "fisica_formula_latex": "[[P_emitida]] = \\varepsilon\\sigma A T_f^{4}",
+    "fisica_formula_latex": "[[P_emitida]] = \\varepsilon\\sigma A_f T_f^{4}",
     "fisica_unidades": [
       "W",
       "watt",
@@ -10928,6 +10882,8 @@
     "fisica_nomes": [
       "potência térmica emitida"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -10965,7 +10921,7 @@
     "imagem": "",
     "fisica_tipo": "derivada",
     "fisica_foco": "q_perdida",
-    "fisica_formula_latex": "[[q_perdida]] = \\varepsilon\\sigma A\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)",
+    "fisica_formula_latex": "[[q_{perdida_f}]] = \\varepsilon_f\\sigma A_f\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)\n\nA_f~é~o~objeto-alvo,~ou~seja,~o~corpo~em~estudo",
     "fisica_unidades": [
       "W",
       "watt",
@@ -10974,6 +10930,8 @@
     "fisica_nomes": [
       "potência térmica líquida perdida"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -10988,7 +10946,7 @@
     "imagem": "",
     "fisica_tipo": "derivada",
     "fisica_foco": "q_recebida",
-    "fisica_formula_latex": "[[q_recebida]] = \\varepsilon\\sigma A\\left(T_{\\mathrm{viz}}^{4}-T_f^{4}\\right)",
+    "fisica_formula_latex": "[[q_{recebida_f}]] = \\varepsilon_f\\sigma A_f\\left(T_{\\mathrm{viz}}^{4}-T_f^{4}\\right)\n\nA_f~é~o~objeto-alvo,~ou~seja,~o~corpo~em~estudo",
     "fisica_unidades": [
       "W",
       "watt",
@@ -10997,6 +10955,8 @@
     "fisica_nomes": [
       "potência térmica líquida recebida"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -11025,60 +10985,6 @@
     "campos_resposta": []
   },
   {
-    "id": "phy-seed-0048",
-    "categoria": "5. Radiação térmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Lei de Wien****\n****Símbolo/grandeza em foco: λ_max·T****\n---\nComplete:\nλ_max·T = [[1]]\n---\nUnidade de ****λ_max·T****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "λ_max·T",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "2,898×10⁻³",
-        "2.898e-3",
-        "2,898e-3",
-        "2.898x10^-3"
-      ],
-      [
-        "m·K",
-        "m K",
-        "metro kelvin"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "2,898×10⁻³",
-          "2.898e-3",
-          "2,898e-3",
-          "2.898x10^-3"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m·K",
-          "m K",
-          "metro kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[λ_max·T|lambda max T]] = 2{,}898\\times10^{-3}",
-    "fisica_unidades": [
-      "m·K",
-      "m K",
-      "metro kelvin"
-    ],
-    "fisica_nomes": [
-      "produto do comprimento de onda de máxima emissão pela temperatura",
-      "constante de Wien"
-    ]
-  },
-  {
     "id": "phy-seed-0049",
     "categoria": "5. Radiação térmica",
     "tipo": "fill",
@@ -11088,15 +10994,17 @@
     "imagem": "",
     "fisica_tipo": "derivada",
     "fisica_foco": "λ_max",
-    "fisica_formula_latex": "[[λ_max|lambda max]] = \\frac{2{,}898\\times10^{-3}}{T}",
+    "fisica_formula_latex": "\\lambda_{max_{campista}} = \\frac{[[2{,}898\\times10^{-3}]]}{[[T_{campista}]]}",
     "fisica_unidades": [
       "m",
       "metro",
       "metros"
     ],
     "fisica_nomes": [
-      "comprimento de onda máximo"
+      "comprimento de onda máximo emitido pelo campista"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -11117,8 +11025,10 @@
       "kelvin"
     ],
     "fisica_nomes": [
-      "temperatura"
+      "temperatura da superfície emissora"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -11127,43 +11037,12 @@
     "id": "phy-seed-0051",
     "categoria": "6. Calor específico",
     "tipo": "fill",
-    "pergunta": "✅ ****Original — Calor sem mudança de estado****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "pergunta": "✅ ****Original — Calor sem mudança de estado****",
     "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "Q",
     "explicacao": "",
     "imagem": "",
-    "respostas": [
-      [
-        "cmΔT",
-        "c*m*Delta T",
-        "c m DT"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "cmΔT",
-          "c*m*Delta T",
-          "c m DT"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
+    "fisica_tipo": "original",
+    "fisica_foco": "Q",
     "fisica_formula_latex": "[[Q]] = c m \\Delta T",
     "fisica_unidades": [
       "J",
@@ -11171,9 +11050,13 @@
       "joules"
     ],
     "fisica_nomes": [
-      "quantidade de calor",
-      "calor"
-    ]
+      "(Quantidade de) calor/energia transferido, recebido ou perdido"
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-seed-0052",
@@ -12330,58 +12213,6 @@
     ]
   },
   {
-    "id": "phy-seed-0076",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "± ****Sinais — Trabalho realizado pelo sistema****\n****Símbolo/grandeza em foco: W****\n---\nComplete:\nW = [[1]]\n---\nUnidade de ****W****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "sinais",
-    "fisica_foco": "W",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "<0",
-        "negativo",
-        "W<0"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "<0",
-          "negativo",
-          "W<0"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "W = [[<0|negativo|W<0]]",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "trabalho realizado pelo sistema",
-      "trabalho pelo sistema"
-    ]
-  },
-  {
     "id": "phy-seed-0077",
     "categoria": "9. Fórmulas geométricas",
     "tipo": "fill",
@@ -12501,7 +12332,7 @@
     "imagem": "",
     "fisica_tipo": "geometria",
     "fisica_foco": "A_face",
-    "fisica_formula_latex": "[[A_face]] = \\frac{A_{\\mathrm{total}}}{6}",
+    "fisica_formula_latex": "A_{face} = \\frac{[[A_{\\mathrm{total}}|A_{cubo}|A_{total}]]}{[[6]]}",
     "fisica_unidades": [
       "m²",
       "m2",
@@ -12509,8 +12340,11 @@
       "metros quadrados"
     ],
     "fisica_nomes": [
-      "Área de uma face do cubo perpendicular ao fluxo de calor"
+      "Área de uma face do cubo perpendicular ao fluxo de calor",
+      "Área da face de um cubo perpendicular ao fluxo de calor"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -12629,42 +12463,13 @@
     "id": "phy-seed-0082",
     "categoria": "10. Conversões e valores",
     "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Celsius para kelvin****\n****Símbolo/grandeza em foco: T(K)****\n---\nComplete:\nT(K) = [[1]]\n---\nUnidade de ****T(K)****: [[2]]",
+    "pergunta": "🔁 ****Conversão — Celsius para kelvin****",
     "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "T(K)",
     "explicacao": "",
     "imagem": "",
-    "respostas": [
-      [
-        "t(°C)+273,15",
-        "t+273.15",
-        "t(C)+273,15"
-      ],
-      [
-        "K",
-        "kelvin"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "t(°C)+273,15",
-          "t+273.15",
-          "t(C)+273,15"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K",
-          "kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "T(\\mathrm{K}) = [[t(°C)+273,15|t+273.15|t(C)+273,15]]",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "T(K)",
+    "fisica_formula_latex": "T(\\mathrm{K}) = t(°C)[[+273,15|+273.15|]]",
     "fisica_unidades": [
       "K",
       "kelvin"
@@ -12672,59 +12477,12 @@
     "fisica_nomes": [
       "temperatura em kelvin",
       "temperatura absoluta"
-    ]
-  },
-  {
-    "id": "phy-seed-0083",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Kelvin para Celsius****\n****Símbolo/grandeza em foco: t(°C)****\n---\nComplete:\nt(°C) = [[1]]\n---\nUnidade de ****t(°C)****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "t(°C)",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "T(K)−273,15",
-        "T-273.15",
-        "T(K)-273,15"
-      ],
-      [
-        "°C",
-        "C",
-        "graus Celsius"
-      ]
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "T(K)−273,15",
-          "T-273.15",
-          "T(K)-273,15"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "°C",
-          "C",
-          "graus Celsius"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "t(^{\\circ}\\mathrm{C}) = [[T(K)−273,15|T-273.15|T(K)-273,15]]",
-    "fisica_unidades": [
-      "°C",
-      "C",
-      "graus Celsius"
-    ],
-    "fisica_nomes": [
-      "temperatura em graus Celsius",
-      "temperatura Celsius"
-    ]
+    "campos_resposta": []
   },
   {
     "id": "phy-seed-0084",
@@ -12753,7 +12511,7 @@
     "id": "phy-seed-0085",
     "categoria": "10. Conversões e valores",
     "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Centímetro para metro****\n****Símbolo/grandeza em foco: 1 cm****\n---\nComplete:\n1 cm = [[1]]\n---\nUnidade de ****1 cm****: [[2]]",
+    "pergunta": "🔁 ****Conversão — Centímetro para metro****\n****S��mbolo/grandeza em foco: 1 cm****\n---\nComplete:\n1 cm = [[1]]\n---\nUnidade de ****1 cm****: [[2]]",
     "grupo": "fisica",
     "fisica_tipo": "conversão",
     "fisica_foco": "1 cm",
@@ -13287,198 +13045,15 @@
     ]
   },
   {
-    "id": "phy-seed-0097",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🟠 ****Referência — Emissividade de corpo negro (memorização)****\n****Símbolo/grandeza em foco: ε****\n---\nComplete:\n�� = [[1]]\n---\nUnidade de ****ε****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "referência",
-    "fisica_foco": "ε",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "1"
-      ],
-      [
-        "sem unidade",
-        "adimensional",
-        "1"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "1"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "sem unidade",
-          "adimensional",
-          "1"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "\\varepsilon = [[1]]",
-    "fisica_unidades": [
-      "sem unidade",
-      "adimensional",
-      "1"
-    ],
-    "fisica_nomes": [
-      "emissividade"
-    ]
-  },
-  {
-    "id": "phy-seed-0098",
-    "categoria": "13. Caixa: madeira + poliuretano",
-    "tipo": "fill",
-    "pergunta": "📐 ****Geometria — Área de uma face****\n****Símbolo/grandeza em foco: A_face****\n---\nComplete:\nA_face = [[1]]\n---\nUnidade de ****A_face****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "geometria",
-    "fisica_foco": "A_face",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "A_total/6",
-        "Atotal/6"
-      ],
-      [
-        "m²",
-        "m2",
-        "metro quadrado",
-        "metros quadrados"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "A_total/6",
-          "Atotal/6"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m²",
-          "m2",
-          "metro quadrado",
-          "metros quadrados"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[A_face]] = \\frac{A_{\\mathrm{total}}}{6}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área de uma face do cubo",
-      "área de uma face"
-    ]
-  },
-  {
-    "id": "phy-seed-0099",
-    "categoria": "13. Caixa: madeira + poliuretano",
-    "tipo": "fill",
-    "pergunta": "🧱 ****Regime estacionário — Resistência térmica da madeira****\n****Símbolo/grandeza em foco: R_m****\n---\nComplete:\nR_m = [[1]]\n---\nUnidade de ****R_m****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "R_m",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "Δx_m/(k_mA_face)",
-        "Dx_m/(k_m*A_face)",
-        "Delta x m/(k m A face)"
-      ],
-      [
-        "K/W",
-        "K por W",
-        "kelvin por watt"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "Δx_m/(k_mA_face)",
-          "Dx_m/(k_m*A_face)",
-          "Delta x m/(k m A face)"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K/W",
-          "K por W",
-          "kelvin por watt"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[R_m]] = \\frac{\\Delta x_m}{k_m A_{\\mathrm{face}}}",
-    "fisica_unidades": [
-      "K/W",
-      "K por W",
-      "kelvin por watt"
-    ],
-    "fisica_nomes": [
-      "resistência térmica da madeira",
-      "resistência da madeira"
-    ]
-  },
-  {
     "id": "phy-seed-0100",
     "categoria": "13. Caixa: madeira + poliuretano",
     "tipo": "fill",
-    "pergunta": "🧱 ****Regime estacionário — Resistência térmica do poliuretano****\n****Símbolo/grandeza em foco: R_p****\n---\nComplete:\nR_p = [[1]]\n---\nUnidade de ****R_p****: [[2]]",
+    "pergunta": "🧱 ****Regime estacionário — Resistência térmica do poliuretano****",
     "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "R_p",
     "explicacao": "",
     "imagem": "",
-    "respostas": [
-      [
-        "Δx_p/(k_pA_face)",
-        "Dx_p/(k_p*A_face)",
-        "Delta x p/(k p A face)"
-      ],
-      [
-        "K/W",
-        "K por W",
-        "kelvin por watt"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "Δx_p/(k_pA_face)",
-          "Dx_p/(k_p*A_face)",
-          "Delta x p/(k p A face)"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K/W",
-          "K por W",
-          "kelvin por watt"
-        ]
-      }
-    ],
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "R_p",
     "fisica_formula_latex": "[[R_p]] = \\frac{\\Delta x_p}{k_p A_{\\mathrm{face}}}",
     "fisica_unidades": [
       "K/W",
@@ -13486,9 +13061,13 @@
       "kelvin por watt"
     ],
     "fisica_nomes": [
-      "resistência térmica do poliuretano",
-      "resistência do poliuretano"
-    ]
+      "resistência térmica"
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-seed-0101",
@@ -13854,16 +13433,13 @@
     "id": "phy-ice-20261127-01",
     "categoria": "Térmica — Conservação de energia e fusão do gelo",
     "tipo": "fill",
-    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nComplete a igualdade entre a energia que entra e a energia recebida.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
+    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que há conservação de energia e, dentro da caixa, o único calor que sabemos é o do gelo.\nQual é a quantidade de calor da caixa, ou seja, o calor que atravessa a caixa?",
     "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "ΔQ_caixa",
     "explicacao": "Conservação da energia: o calor que atravessa a caixa é igual ao calor absorvido pelo gelo.",
     "imagem": "imagens/fisica_conservacao_caixa_gelo.png",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[ΔQ_caixa|Delta Q_caixa]]= [[Q_gelo]]",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔQ_caixa",
+    "fisica_formula_latex": "\\Delta Q_{caixa}= [[Q_{gelo}]]",
     "fisica_unidades": [
       "J",
       "joule",
@@ -13872,22 +13448,24 @@
     "fisica_nomes": [
       "quantidade de calor transferida para o interior da caixa",
       "energia térmica recebida pela caixa"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-ice-20261127-02",
     "categoria": "Térmica — Conservação de energia e fusão do gelo",
     "tipo": "fill",
-    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total constante durante o intervalo de tempo.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
+    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que há conservação de energia e, dentro da caixa, o único calor que sabemos é o do gelo.\nDurante quanto tempo, o gelo absorve a mesma quantidade de calor?\n\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro",
     "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "ΔQ_caixa",
     "explicacao": "Multiplique a potência térmica total que atravessa a caixa pelo intervalo de tempo, admitindo potência constante.",
     "imagem": "imagens/fisica_conservacao_caixa_gelo.png",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[ΔQ_caixa|Delta Q_caixa]]= [[q_caixa]]\\Delta t",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔQ_caixa",
+    "fisica_formula_latex": "\\Delta t = \\frac{[[ΔQ_caixa|Delta Q_{caixa}]]}{[[q_{caixa}]]}",
     "fisica_unidades": [
       "J",
       "joule",
@@ -13896,22 +13474,24 @@
     "fisica_nomes": [
       "quantidade de calor transferida para o interior da caixa",
       "energia térmica recebida pela caixa"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-ice-20261127-03",
     "categoria": "Térmica — Conservação de energia e fusão do gelo",
     "tipo": "fill",
-    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere apenas a energia associada à mudança de estado físico.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
+    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). \nQual é a quantidade de calor que o gelo absorve?",
     "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "Q_gelo",
     "explicacao": "Durante a fusão, o calor absorvido é o produto da massa fundida pelo calor latente específico de fusão.",
     "imagem": "imagens/fisica_conservacao_caixa_gelo.png",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[Q_gelo]]= [[m_gelo]]\\lambda_{\\mathrm{gelo}}",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "Q_gelo",
+    "fisica_formula_latex": "Q_{gelo}= [[m_gelo]] \\times [[\\lambda_{\\mathrm{gelo}}]]",
     "fisica_unidades": [
       "J",
       "joule",
@@ -13920,79 +13500,12 @@
     "fisica_nomes": [
       "quantidade de calor absorvida pelo gelo",
       "energia térmica absorvida pelo gelo"
-    ]
-  },
-  {
-    "id": "phy-ice-20261127-04",
-    "categoria": "Térmica — Conservação de energia e fusão do gelo",
-    "tipo": "fill",
-    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total constante durante a fusão.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "m_gelo",
-    "explicacao": "Igualando a energia que entra na caixa à energia necessária à fusão: q_caixa Δt = m_gelo λ_gelo. Isole a massa.",
-    "imagem": "imagens/fisica_conservacao_caixa_gelo.png",
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[m_gelo]]=\\frac{[[q_caixa]]\\Delta t}{[[λ_gelo|lambda gelo|lambda_gelo]]}",
-    "fisica_unidades": [
-      "kg",
-      "quilograma",
-      "quilogramas"
-    ],
-    "fisica_nomes": [
-      "massa de gelo fundido",
-      "massa de gelo que derrete"
-    ]
-  },
-  {
-    "id": "phy-ice-20261127-05",
-    "categoria": "Térmica — Conservação de energia e fusão do gelo",
-    "tipo": "fill",
-    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total constante durante a fusão.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "Δt",
-    "explicacao": "Para fundir a massa indicada, divida a energia de fusão pela potência térmica total constante.",
-    "imagem": "imagens/fisica_conservacao_caixa_gelo.png",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[Δt|Delta t]]=\\frac{[[m_gelo]]\\lambda_{\\mathrm{gelo}}}{[[q_caixa]]}",
-    "fisica_unidades": [
-      "s",
-      "segundo",
-      "segundos"
-    ],
-    "fisica_nomes": [
-      "intervalo de tempo",
-      "tempo de fusão"
-    ]
-  },
-  {
-    "id": "phy-ice-20261127-06",
-    "categoria": "Térmica — Conservação de energia e fusão do gelo",
-    "tipo": "fill",
-    "pergunta": "Caixa isolante com gelo a 0 °C (à pressão atmosférica). Admita que todo o calor que entra é utilizado exclusivamente na fusão do gelo, sem outras trocas ou acumulação de energia.\nConsidere a potência térmica total média durante o processo de fusão.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "q_caixa",
-    "explicacao": "A potência térmica média que entra na caixa corresponde à energia de fusão dividida pelo intervalo de tempo.",
-    "imagem": "imagens/fisica_conservacao_caixa_gelo.png",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[q_caixa]]=\\frac{[[m_gelo]]\\lambda_{\\mathrm{gelo}}}{[[Δt|Delta t]]}",
-    "fisica_unidades": [
-      "W",
-      "watt",
-      "watts"
-    ],
-    "fisica_nomes": [
-      "potência térmica total que entra na caixa",
-      "fluxo de calor total para o interior da caixa"
-    ]
+    "campos_resposta": []
   },
   {
     "id": "phy-area-norm-20261127-01",
@@ -14045,66 +13558,16 @@
     ]
   },
   {
-    "id": "phy-area-norm-20261127-03",
-    "categoria": "Térmica — Área desconhecida e grandezas normalizadas",
-    "tipo": "fill",
-    "pergunta": "Para vários materiais em série e com a mesma área transversal, a resistência térmica equivalente normalizada pela área é a soma das resistências normalizadas de cada camada.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "R''_eq",
-    "explicacao": "Em série, as resistências normalizadas pela área somam-se diretamente.",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[R''_eq|Rpp_eq|R areica equivalente]]=R^{\\prime\\prime}_{1}+R^{\\prime\\prime}_{2}+\\cdots+R^{\\prime\\prime}_{n}",
-    "fisica_unidades": [
-      "m²·K/W",
-      "m² K/W",
-      "m2K/W",
-      "metro quadrado kelvin por watt"
-    ],
-    "fisica_nomes": [
-      "resistência térmica equivalente normalizada pela área",
-      "resistência térmica equivalente por unidade de área"
-    ]
-  },
-  {
-    "id": "phy-area-norm-20261127-04",
-    "categoria": "Térmica — Área desconhecida e grandezas normalizadas",
-    "tipo": "fill",
-    "pergunta": "Quando a área é desconhecida, também é útil trabalhar com a potência térmica por unidade de área.\nComplete a expressão da potência térmica areica em função da diferença de temperatura total e da resistência equivalente normalizada pela área.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "q''",
-    "explicacao": "A potência térmica por unidade de área é dada por q'' = ΔT_total / R''_eq.",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[q''|qpp|q areica]]=\\frac{[[ΔT_total|Delta T_total]]}{[[R''_eq|Rpp_eq]]}",
-    "fisica_unidades": [
-      "W/m²",
-      "W/m2",
-      "watt por metro quadrado"
-    ],
-    "fisica_nomes": [
-      "potência térmica por unidade de área",
-      "fluxo de calor por unidade de área",
-      "potência térmica areica"
-    ]
-  },
-  {
     "id": "phy-area-norm-20261127-05",
     "categoria": "Térmica — Área desconhecida e grandezas normalizadas",
     "tipo": "fill",
     "pergunta": "Se mais tarde conhecer a área, pode recuperar a resistência térmica comum a partir da resistência normalizada.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
     "grupo": "fisica",
+    "explicacao": "Da relação R'' = R A resulta R = R''/A.",
+    "imagem": "",
     "fisica_tipo": "derivada",
     "fisica_foco": "R",
-    "explicacao": "Da relação R'' = R A resulta R = R''/A.",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[R]]=\\frac{[[R''|Rpp]]}{[[A]]}",
+    "fisica_formula_latex": "R=\\frac{[[R''|Rpp]]}{[[A]]}, mas~nos~exercicios~do~professor~R = [[R'']],~quando~não~se~sabe~A,~pensando~na~resistência~por~metro~cúbico",
     "fisica_unidades": [
       "K/W",
       "K por W",
@@ -14113,7 +13576,12 @@
     "fisica_nomes": [
       "resistência térmica",
       "resistência térmica total"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-gradient-20261127-01",
@@ -14129,37 +13597,6 @@
     "respostas_multiplas": [],
     "campos_resposta": [],
     "fisica_formula_latex": "[[g]]=\\frac{\\left|\\Delta T\\right|}{[[Δx|Delta x|\\Delta x]]}",
-    "fisica_unidades": [
-      "K/m",
-      "K·m⁻¹",
-      "K m^-1",
-      "K/m^1",
-      "kelvin por metro",
-      "kelvins por metro"
-    ],
-    "fisica_nomes": [
-      "gradiente de temperatura",
-      "gradiente térmico",
-      "módulo do gradiente de temperatura",
-      "módulo do gradiente térmico",
-      "magnitude do gradiente de temperatura",
-      "módulo do gradiente médio de temperatura"
-    ]
-  },
-  {
-    "id": "phy-gradient-20261127-02",
-    "categoria": "Térmica — Condução térmica",
-    "tipo": "fill",
-    "pergunta": "Considere uma camada plana de material homogéneo, em regime estacionário unidimensional, com condutividade constante e sem geração interna de calor. Complete a expressão e indique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "g",
-    "explicacao": "O módulo do quociente ΔT/Δx é igual a |ΔT|/Δx quando Δx > 0. Numa camada homogénea com perfil linear, coincide com o módulo do gradiente local. A unidade SI é K/m.",
-    "imagem": "",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[g]]=\\left|\\frac{[[ΔT|Delta T|\\Delta T]]}{\\Delta x}\\right|",
     "fisica_unidades": [
       "K/m",
       "K·m⁻¹",
@@ -14524,5 +13961,571 @@
     "fisica_nomes": [],
     "fisica_exige_nome": false,
     "fisica_exige_unidade": false
+  },
+  {
+    "id": "phy-wall-dimensions-20261128-01",
+    "categoria": "Térmica — Parede plana: dimensões, área e fluxo",
+    "tipo": "fill",
+    "grupo": "fisica",
+    "fisica_tipo": "geometria",
+    "fisica_foco": "",
+    "pergunta": "Observe a figura e identifique as quatro grandezas assinaladas. A seta indica o sentido do fluxo de calor.\n\nX1 = [[1]]\nX2 = [[2]]\nX3 = [[3]]\nX4 = [[4]]\n\n**Ordem das dimensões:** largura × altura × espessura.\nIndique a sequência correspondente, utilizando X1, X2, X3 ou X4:\n[[5]] × [[6]] × [[7]]",
+    "explicacao": "X1: altura (H); X2: largura (L); X3: espessura total (Δx_total); X4: área frontal de transferência de calor (A = L × H). A seta representa a potência térmica q. Na convenção pedida, largura × altura × espessura = L × H × Δx_total = X2 × X1 × X3.",
+    "imagem": "imagens/fisica_parede_plana_x1_x4.png",
+    "respostas": [
+      [
+        "altura",
+        "altura da parede",
+        "H"
+      ],
+      [
+        "largura",
+        "largura da parede",
+        "L"
+      ],
+      [
+        "espessura",
+        "espessura total",
+        "espessura da parede",
+        "Δx",
+        "Δx_total",
+        "Delta x total",
+        "Delta x"
+      ],
+      [
+        "área frontal",
+        "área da face frontal",
+        "área de transferência",
+        "área de transferência de calor",
+        "área perpendicular ao fluxo de calor",
+        "área",
+        "A"
+      ],
+      [
+        "X2"
+      ],
+      [
+        "X1"
+      ],
+      [
+        "X3"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "altura",
+          "altura da parede",
+          "H"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "largura",
+          "largura da parede",
+          "L"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "espessura",
+          "espessura total",
+          "espessura da parede",
+          "Δx",
+          "Δx_total",
+          "Delta x total",
+          "Delta x"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "área frontal",
+          "área da face frontal",
+          "área de transferência",
+          "área de transferência de calor",
+          "área perpendicular ao fluxo de calor",
+          "área",
+          "A"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "X2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "X1"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "X3"
+        ]
+      }
+    ],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false
+  },
+  {
+    "id": "phy-metric-length-table-20261130-01",
+    "categoria": "Conversões — Múltiplos e submúltiplos do metro",
+    "tipo": "fill",
+    "grupo": "fisica",
+    "fisica_tipo": "conversão",
+    "fisica_foco": "",
+    "pergunta": "****Múltiplos e submúltiplos do metro****\nComplete a tabela, da maior para a menor unidade de comprimento, tendo apenas o metro como referência. Use potências de base 10 relativas ao metro (por exemplo, 10^0).\n{{tbl64:eyJoZWFkZXJzIjpbIk3Dumx0aXBsbyIsIk5vbWUiLCJTw61tYm9sbyJdLCJyb3dMYWJlbHMiOmZhbHNlLCJyb3dzIjpbeyJuYW1lIjoiIiwiY2VsbHMiOlsiW1sxXV0iLCJbWzJdXSIsIltbM11dIl19LHsibmFtZSI6IiIsImNlbGxzIjpbIltbNF1dIiwiW1s1XV0iLCJbWzZdXSJdfSx7Im5hbWUiOiIiLCJjZWxscyI6WyJbWzddXSIsIltbOF1dIiwiW1s5XV0iXX0seyJuYW1lIjoiIiwiY2VsbHMiOlsiMTDigbAiLCJtZXRybyIsIm0iXX0seyJuYW1lIjoiIiwiY2VsbHMiOlsiW1sxMF1dIiwiW1sxMV1dIiwiW1sxMl1dIl19LHsibmFtZSI6IiIsImNlbGxzIjpbIltbMTNdXSIsIltbMTRdXSIsIltbMTVdXSJdfSx7Im5hbWUiOiIiLCJjZWxscyI6WyJbWzE2XV0iLCJbWzE3XV0iLCJbWzE4XV0iXX0seyJuYW1lIjoiIiwiY2VsbHMiOlsiW1sxOV1dIiwiW1syMF1dIiwiW1syMV1dIl19LHsibmFtZSI6IiIsImNlbGxzIjpbIltbMjJdXSIsIltbMjNdXSIsIltbMjRdXSJdfV19}}",
+    "explicacao": "Cada potência indica o fator de conversão para metros. As linhas estão ordenadas por tamanho decrescente. Para os expoentes pode usar a notação 10^n ou os caracteres sobrescritos. µm e μm representam o micrómetro; um é aceite como alternativa de teclado.",
+    "imagem": "",
+    "respostas": [
+      [
+        "10³",
+        "10^3"
+      ],
+      [
+        "quilómetro"
+      ],
+      [
+        "km"
+      ],
+      [
+        "10²",
+        "10^2"
+      ],
+      [
+        "hectómetro"
+      ],
+      [
+        "hm"
+      ],
+      [
+        "10¹",
+        "10^1"
+      ],
+      [
+        "decâmetro"
+      ],
+      [
+        "dam"
+      ],
+      [
+        "10⁻¹",
+        "10^-1"
+      ],
+      [
+        "decímetro"
+      ],
+      [
+        "dm"
+      ],
+      [
+        "10⁻²",
+        "10^-2"
+      ],
+      [
+        "centímetro"
+      ],
+      [
+        "cm"
+      ],
+      [
+        "10⁻³",
+        "10^-3"
+      ],
+      [
+        "milímetro"
+      ],
+      [
+        "mm"
+      ],
+      [
+        "10⁻⁶",
+        "10^-6"
+      ],
+      [
+        "micrómetro"
+      ],
+      [
+        "µm",
+        "μm",
+        "um"
+      ],
+      [
+        "10⁻⁹",
+        "10^-9"
+      ],
+      [
+        "nanómetro"
+      ],
+      [
+        "nm"
+      ]
+    ],
+    "respostas_multiplas": [],
+    "campos_resposta": [
+      {
+        "modo": "single",
+        "respostas": [
+          "10³",
+          "10^3"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "quilómetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "km"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10²",
+          "10^2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "hectómetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "hm"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10¹",
+          "10^1"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "decâmetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "dam"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10⁻¹",
+          "10^-1"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "decímetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "dm"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10⁻²",
+          "10^-2"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "centímetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "cm"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10⁻³",
+          "10^-3"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "milímetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "mm"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10⁻⁶",
+          "10^-6"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "micrómetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "µm",
+          "μm",
+          "um"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "10⁻⁹",
+          "10^-9"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "nanómetro"
+        ]
+      },
+      {
+        "modo": "single",
+        "respostas": [
+          "nm"
+        ]
+      }
+    ],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "fisica_nomes": [],
+    "fisica_unidades": []
+  },
+  {
+    "id": "q-1796047077344",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Distinção entre potência térmica e quantidade de calor**\n\nA grandeza [[q]] representa a [[potência térmica|fluxo de calor]], isto é, a quantidade de calor transferida [[por]] unidade de tempo, sendo expressa em [[W|watt|watts]].\n\nA grandeza [[ΔQ]] representa a quantidade total de calor transferida [[durante]] um determinado intervalo de tempo, sendo expressa em [[J|joule|joules]].\n\n**Diferença entre «por» e «durante»:**\n\n«Por unidade de tempo» indica quanto calor é transferido em cada unidade de tempo, enquanto «durante um intervalo de tempo» indica a quantidade total de calor transferida ao longo desse intervalo.\n\nPor exemplo, se forem transferidos 20 J por segundo, durante 5 segundos, à potência térmica constante:\n\nA potência térmica é de [[20]] W.\n\nA quantidade total de calor transferida é de [[100]] J.\n\n**Relação entre as duas grandezas:**\n\n[[q]]=\\frac{[[ΔQ]]}{[[Δt]]}\n\n**Regra para memorizar:**\n\nPor unidade de tempo → [[potência térmica|fluxo de calor]].\n\nDurante um intervalo de tempo → [[quantidade de calor transferida|quantidade total de calor transferida|energia térmica transferida]].",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796052154834",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Distinção entre P e q na radiação térmica**\n\nNo contexto da radiação térmica, a grandeza [[P]] considera apenas um sentido da transferência de energia, enquanto a grandeza [[q]] representa o saldo entre os dois sentidos da transferência.\n\nA palavra «líquida» significa que descontamos a potência que circula no sentido contrário.\n\n**LEIA O CHEATSHEET da folha 5 na parte \"Qual é a diferença entre potência térmica (P) e potência térmica líquida (q)\"**",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796056068210",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796056055494-Screenshot-2026-11-30-162653.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Radiação térmica e equilíbrio energético de um campista**\n\nObserve a ilustração e considere as diferentes origens e os sentidos da transferência de energia.\n\n**1. Origem da energia**\n\nA potência fornecida pelo metabolismo é representada por:\n\n[[P_metabolismo]]\n\nCorresponde à energia produzida [[internamente|no interior do corpo]] pelo metabolismo do campista, por unidade de tempo.\n\nA potência térmica absorvida é representada por:\n\n[[P_absorvida]]\n\nCorresponde à energia proveniente do [[exterior|céu|vizinhança]] que o campista absorve por radiação, por unidade de tempo.\n\nA potência térmica emitida é representada por:\n\n[[P_emitida]]\n\nCorresponde à energia que o campista [[emite]] para o exterior por radiação, por unidade de tempo.\n\nPortanto, a potência metabólica e a potência absorvida distinguem-se pela [[origem]] da energia.\n\n**2. Interpretação da ilustração**\n\nDe acordo com os valores apresentados na figura:\n\nP_{\\mathrm{metabolismo}}=[[50]]~W\n\nP_{\\mathrm{emitida}}=[[300]]~W\n\nP_{\\mathrm{absorvida}}=[[250]]~W\n\nA potência térmica líquida perdida corresponde à diferença entre a potência emitida e a potência absorvida.\n\nq_{\\mathrm{perdida}}=[[P_emitida]]-[[P_absorvida]]\n\nq_{\\mathrm{perdida}}=[[300]]-[[250]]=[[50]]~W\n\n**3. Equilíbrio energético**\n\nConsiderando apenas o metabolismo e as trocas de energia por radiação, existe equilíbrio energético quando a potência fornecida internamente, somada à potência absorvida do exterior, é [[igual]] à potência emitida.\n\n[[P_metabolismo]]+[[P_absorvida]]=[[P_emitida]]\n\nConsequentemente, em equilíbrio energético:\n\n[[P_metabolismo]]=[[q_perdida]]\n\nNeste caso, a temperatura do corpo mantém-se [[constante]], uma vez que não existe acumulação líquida de energia.\n\n**4. Influência do metabolismo na radiação térmica**\n\nA energia produzida internamente pelo metabolismo tende a [[aumentar]] a temperatura do corpo.\n\nO aumento da temperatura do corpo provoca um [[aumento]] da potência térmica emitida por radiação.\n\nMantendo constantes a temperatura da vizinhança, a área e a emissividade:\n\nA potência térmica líquida perdida $q_{\\mathrm{perdida}}$ [[aumenta]].\n\nA potência térmica líquida recebida $q_{\\mathrm{recebida}}$ [[diminui]].\n\nContudo, o metabolismo não aumenta diretamente a potência térmica [[absorvida]] do exterior.",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796056647064",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796064319851-Screenshot-2026-11-30-183625.png}} {{img:imagens/1796064334189-Screenshot-2026-11-30-183708.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Temperatura de equilíbrio e balanço energético**\n\nObserve as duas ilustrações: a Terra, cuja produção interna de energia térmica é desprezada, e o campista, cujo metabolismo fornece uma potência de 50 W.\n\n**1. Temperatura de equilíbrio**\n\nA temperatura de equilíbrio de um corpo f ($T_{f,eq}$) é a temperatura à qual existe [[equilíbrio energético]] no corpo, no modelo térmico considerado.\n\nNeste caso, o corpo encontra-se em regime térmico [[estacionário|permanente]], pois não existe acumulação líquida de energia térmica.\n\n\\Delta T_f=[[0]]\n\nIsto significa que a temperatura do corpo permanece [[constante]] ao longo do tempo, e não que seja necessariamente igual à temperatura da [[vizinhança|exterior]] (isso é chamado de balanço/equilíbrio térmico, mas não energético).\n\n**2. Fórmula geral do balanço energético**\n\nConsiderando apenas a produção interna de energia térmica e as trocas de energia por radiação, o saldo energético por unidade de tempo é dado por:\n\nP_{saldo}=[[P_interna]]+[[P_absorvida]]-[[P_emitida]]\n\nA potência interna corresponde à energia térmica produzida [[internamente]], por unidade de tempo.\n\nA potência absorvida corresponde à energia proveniente do [[exterior]], por unidade de tempo.\n\nA potência emitida corresponde à energia que [[sai]] do corpo, por unidade de tempo.\n\nTodas estas grandezas são expressas em [[W|watt|watts]].\n\nSe o saldo for positivo, a temperatura do corpo [[aumenta]].\n\nP_{\\mathrm{saldo}}>0\n\nSe o saldo for negativo, a temperatura do corpo [[diminui]].\n\nP_{\\mathrm{saldo}}<0\n\nSe o saldo for nulo, a temperatura permanece [[constante]].\n\nP_{\\mathrm{saldo}}=0\n\n**3. Condição geral de equilíbrio energético**\n\nEm equilíbrio energético, o saldo energético por unidade de tempo é [[nulo|zero]].\n\nP_{\\mathrm{saldo}}=[[0]]\n\nConsequentemente:\n\nP_{interna}+[[P_absorvida]]=[[P_emitida]]\n\nIsolando a potência interna:\n\nP_{interna}=[[P_emitida]]-[[P_absorvida]]\n\nSabendo que a potência térmica líquida perdida é dada por:\n\nq_{perdida}=[[P_emitida]]-[[P_absorvida]]\n\nConcluímos que, em equilíbrio energético:\n\n\\boxed{[[P_interna]]=[[q_perdida]]}\n\n**4. Primeiro caso — Terra (sem produção interna considerada)**\n\nObserve a ilustração da Terra.\n\nNeste exercício, desprezamos a produção interna de energia térmica.\n\nP_{\\mathrm{interna}}=[[0]]~W\n\nA Terra recebe energia proveniente do [[Sol]] e emite energia para o [[espaço]].\n\nComo se encontra em equilíbrio energético:\n\n[[P_absorvida]]=[[P_emitida]]\n\nUtilizando os valores ilustrativos:\n\nP_{\\mathrm{absorvida}}=[[500]]~W\n\nP_{\\mathrm{emitida}}=[[500]]~W\n\nP_{\\mathrm{saldo}}=[[0]]+[[500]]-[[500]]=[[0]]~W\n\nConsequentemente, a potência térmica líquida perdida é:\n\nq_{\\mathrm{perdida}}=[[0]]~W\n\nE a potência térmica líquida recebida é:\n\nq_{\\mathrm{recebida}}=[[0]]~W\n\nIsto não significa que a Terra não emite nem absorve energia, mas sim que [[absorve]] tanta energia como aquela que [[emite]], por unidade de tempo.\n\n**5. Segundo caso — Campista (com produção interna)**\n\nObserve a ilustração do campista.\n\nAo contrário do modelo da Terra, o campista possui uma fonte interna de energia térmica, denominada [[metabolismo]].\n\nP_{\\mathrm{metabolismo}}=[[50]]~W\n\nO campista possui duas fontes de energia térmica: uma de origem [[interna]], através do metabolismo, e outra de origem [[externa]], através da radiação absorvida do céu.\n\nEm equilíbrio energético:\n\nP_{emitida}=[[P_metabolismo]]+[[P_absorvida]]\n\nUtilizando os valores da ilustração:\n\nP_{\\mathrm{saldo}}=[[50]]+[[250]]-[[300]]=[[0]]~W\n\nContudo, a potência térmica líquida perdida não é nula.\n\nq_{\\mathrm{perdida}}=[[300]]-[[250]]=[[50]]~W\n\nAssim, a potência térmica líquida perdida compensa exatamente a potência fornecida pelo [[metabolismo]].\n\n\\boxed{q_{perdida}= [[P_metabolismo]]}\n\nA temperatura do campista permanece [[constante]], apesar de existir uma perda líquida de energia por radiação.\n\n**6. Temperatura inicial e temperatura de equilíbrio**\n\nSe um corpo inicialmente não se encontra em equilíbrio energético, a sua temperatura varia até atingir o equilíbrio, admitindo que as restantes condições se mantêm constantes e que o sistema converge para esse equilíbrio.\n\nSe a temperatura inicial for inferior à temperatura de equilíbrio, a temperatura tende a [[aumentar]].\n\nSe a temperatura inicial for superior à temperatura de equilíbrio, a temperatura tende a [[diminuir]].\n\nAssim, quando a temperatura inicial não corresponde à temperatura de equilíbrio:\n\n\\boxed{T_f\\neq T_{f,eq}}\n\nMantendo constantes a temperatura da vizinhança, a área e a emissividade, a potência térmica líquida perdida também será diferente:\n\n\\boxed{q_{\\mathrm{perdida},f}\\neq q_{\\mathrm{perdida},f,eq}}\n\nNo exercício do campista, quando se atinge a temperatura de equilíbrio:\n\n\\boxed{q_{\\mathrm{perdida},H,eq}=[[P_metabolismo]]}\n\n**7. Identificação através das palavras do enunciado**\n\nQuando o enunciado refere «temperatura de equilíbrio», «regime estacionário» ou «temperatura constante», devemos considerar que o saldo energético é [[nulo|zero|0]].\n\nQuando refere «metabolismo» ou «produção interna de energia térmica», devemos considerar a existência de uma potência de origem [[interna]].\n\nQuando refere que devemos desprezar a produção interna de energia térmica:\n\nP_{\\mathrm{interna}}=[[0]]",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796058690886",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "Considerando x não negativo:\n\nx^n=y\n\nx=\\sqrt[n]{[[y]]}=y^{\\frac{[[1]]}{[[n]]}}",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796066841704",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "W = [[<0|negativo|W<0]]",
+    "fisica_unidades": [
+      "J",
+      "Joules",
+      "joule"
+    ],
+    "fisica_nomes": [
+      "trabalho pelo sistema",
+      "trabalho realizado pelo sistema"
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796075704032",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Tipos de temperatura absoluta**\n\nNas fórmulas de Física em que aparece a temperatura absoluta $T$, esta pode representar diferentes tipos de temperatura, dependendo das condições físicas e do objetivo do exercício.\n\n**1. Temperatura do objeto**\n\n[[T]]\n\nAplica-se quando pretendemos conhecer a temperatura de um objeto considerado termicamente [[uniforme]].\n\n**2. Temperatura de equilíbrio**\n\n[[T_eq]]\n\nAplica-se quando pretendemos determinar a temperatura à qual um corpo se encontra em [[equilíbrio energético]], permanecendo [[constante]] ao longo do tempo, no modelo considerado.\n\n**3. Temperatura média efetiva**\n\n[[T_{média}]]\n\nAplica-se quando uma superfície apresenta [[diferentes]] temperaturas e pretendemos representar a sua emissão térmica através de uma única temperatura [[efetiva]].\n\n**4. Temperatura média efetiva de equilíbrio**\n\n[[T_{média,eq}]]\n\nAplica-se quando se verificam simultaneamente as duas condições anteriores: pretendemos determinar uma temperatura [[média efetiva]] de um corpo que se encontra em [[equilíbrio energético]], como no exercício da Terra.",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796077610874",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796077399008-Screenshot-2026-11-30-222305.png}} {{img:imagens/1796077399036-Screenshot-2026-11-30-222250.png}} {{img:imagens/1796077591678-Screenshot-2026-11-30-222558.png}}{{img:imagens/1796078732101-Screenshot-2026-11-30-224459.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Relação entre a potência emitida e a potência absorvida por corpos diferentes**\n\nNos exercícios de radiação térmica, não devemos assumir que toda a potência [[emitida]] por um corpo é [[absorvida]] por outro.\n\nNão podemos, portanto, assumir a seguinte igualdade:\n\nP_{absorvida,Terra}=P_{emitida,Sol}\nLembre-se~sempre:\nP_{absorvida,A}\\not=P_{emitida,B}\n\nPara descobrir qual é a parcela da potência emitida pelo Sol que atinge a Terra, veja a terceira imagem anexada. Veja como:\nI_{Sol->Terra}\nfaz a ponte entre as duas potências.",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796079798467",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796080374941-Screenshot-2026-11-30-231223.png}} {{img:imagens/1796080374963-Screenshot-2026-11-30-230419.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Intensidade da radiação e potência absorvida pela Terra**\n\n\nI=\\frac{[[P]]}{[[A]]}\n\nNo contexto da radiação solar absorvida pela Terra:\n\nI_{Sol\\to Terra}=\\frac{[[P_{absorvida,Terra}]]}{[[A_{interceção,Terra}]]}\n\n**Significado dos símbolos:**\n\n$I_{Sol\\to Terra}$ representa a intensidade da radiação solar à distância da Terra, sendo expressa em [[W/m²|W/m^2|W·m⁻²]]. Com ela podemos obter a potência absorvida pela Terra \n\nMas também podemos obter a potência emitida pelo Sol:\n\nI_{Sol\\to Terra}=\\frac{[[P_{emitida,Sol}]]}{[[A_{distribuição}]]} \n\nTexto: A_distribuição -> (1ª Imagem anexada)\n\n**(2ª Imagem anexada) Interpretação da distância Sol–Terra**\n\nQuando o enunciado fornece a distância Sol–Terra, assume-se, por convenção, que esta corresponde à distância entre os [[centros]] dos dois corpos.\n\nPor conseguinte, não precisamos de somar o [[raio do Sol]] nem o [[raio da Terra]] à distância fornecida, uma vez que esta já corresponde à distância entre os respetivos centros.\n.",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796081524341",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Áreas utilizadas nos exercícios de radiação térmica**\n\nObserve a ilustração e distinga os três tipos de área.\n\nA área de distribuição da radiação e a área superficial de um corpo esférico são calculadas utilizando a fórmula da área de uma esfera.\n\nA=[[4]]\\pi [[R^2]]\n\nContudo, o raio utilizado depende da área que pretendemos calcular.\n\n**3. Área de interceção onde a Terra interceta a radiação**\n\nTratando-se da Terra, essa superfície corresponde à projeção de um [[círculo|disco]].\n\nA_{interceção}=[[\\pi]][[R_{Terra}^2]]",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   }
 ]
