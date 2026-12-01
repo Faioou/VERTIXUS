@@ -9542,13 +9542,13 @@
     "id": "phy-seed-0001",
     "categoria": "1. Potência térmica e quantidade de calor",
     "tipo": "fill",
-    "pergunta": "✅ ****Original — Potência térmica****",
+    "pergunta": "****Fórmula de Física****",
     "grupo": "fisica",
     "explicacao": "",
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "q",
-    "fisica_formula_latex": "[[q]] = \\frac{\\Delta Q}{\\Delta t}",
+    "fisica_formula_latex": "[[q_{recebida}]] = \\frac{\\Delta Q_{recebida}}{\\Delta t}\n\nTexto: se o objeto em questão é mais [[frio]] do que o exterior ou vizinhança, ou seja, o fluxo de calor vai na sua direção\n\n[[q_{perdida}]] = \\frac{\\Delta Q_{perdida}}{\\Delta t}\n\nTexto: se o objeto em questão é mais [[quente]] do que o exterior ou vizinhança, ou seja, o fluxo de calor vai na sua direção [[oposta]]",
     "fisica_unidades": [
       "W",
       "watt",
@@ -10091,49 +10091,25 @@
     "id": "phy-seed-0016",
     "categoria": "2. Condução térmica",
     "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Diferença entre temperatura quente e fria****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
+    "pergunta": "🔵 ****Derivada — Diferença entre temperatura quente e fria****",
     "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "ΔT",
     "explicacao": "",
     "imagem": "",
-    "respostas": [
-      [
-        "T_quente−T_frio",
-        "Tquente-Tfrio",
-        "T quente - T frio"
-      ],
-      [
-        "K",
-        "kelvin"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "T_quente−T_frio",
-          "Tquente-Tfrio",
-          "T quente - T frio"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K",
-          "kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[ΔT|Delta T]] = T_{\\mathrm{quente}}-T_{\\mathrm{frio}}",
+    "fisica_tipo": "derivada",
+    "fisica_foco": "ΔT",
+    "fisica_formula_latex": "\\Delta T = T_{\\mathrm{[[quente]]}}-T_{\\mathrm{[[frio]]}}\n\nou\n\n\\Delta T = T_{\\mathrm{[[última]]}}-T_{\\mathrm{[[inicial]]}}",
     "fisica_unidades": [
       "K",
       "kelvin"
     ],
     "fisica_nomes": [
       "diferença de temperatura"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-seed-0017",
@@ -10413,28 +10389,6 @@
     ]
   },
   {
-    "id": "phy-seed-0024",
-    "categoria": "3. Resistências térmicas em série",
-    "tipo": "fill",
-    "pergunta": "🧱 ****Regime estacionário — Materiais em série****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "ΔT_total",
-    "fisica_formula_latex": "[[ΔT_total|Delta T_total]] = \\Delta T_{1}+\\Delta T_{2}+\\cdots",
-    "fisica_unidades": [
-      "K",
-      "kelvin"
-    ],
-    "fisica_nomes": [
-      "diferença de temperatura total"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
     "id": "phy-seed-0026",
     "categoria": "3. Resistências térmicas em paralelo",
     "tipo": "fill",
@@ -10467,7 +10421,7 @@
     "imagem": "",
     "fisica_tipo": "regime estacionário",
     "fisica_foco": "ΔT_total",
-    "fisica_formula_latex": "[[ΔT_total|Delta T_total]] = \\Delta T_{1}=\\Delta T_{2}",
+    "fisica_formula_latex": "Materiais em Paralelo:\n\n[[ΔT_total|Delta T_total]] = \\Delta T_{1}[[=]]\\Delta T_{2}",
     "fisica_unidades": [
       "K",
       "kelvin"
@@ -10475,6 +10429,8 @@
     "fisica_nomes": [
       "diferença de temperatura total"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -10539,7 +10495,7 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "q",
-    "fisica_formula_latex": "[[q]] = h A \\Delta T",
+    "fisica_formula_latex": "Sendo h o objeto em estudo:\n[[q_{perdido~ou~recebido,h,conv}]] = h_{conv,h} A_{superficie,h} \\Delta T\n\n[[q_{perdido~ou~recebido,h,conv}]] = h_{conv,h} A_{superficie,h} (T_{quente} - T_{fria})\n\n\n\\boxed{\n[[q_{perdido,conv,h}]]=h_{conv,h} A_{superficie,h}\n(T_{superficie,h}-T_{fluido|exterior})\n}\n\n\\boxed{\n[[q_{recebido,conv,h}]]=h_{conv,h} A_{superficie,h}\n(T_{fluido|exterior}-T_{superfície,h})\n}",
     "fisica_unidades": [
       "W",
       "watt",
@@ -10548,76 +10504,8 @@
     "fisica_nomes": [
       "potência térmica por convecção"
     ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0030",
-    "categoria": "4. Convecção térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Diferença de temperatura na convecção****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "ΔT",
-    "fisica_formula_latex": "[[ΔT|Delta T]] = \\frac{q}{\\left(h A\\right)}",
-    "fisica_unidades": [
-      "K",
-      "kelvin"
-    ],
-    "fisica_nomes": [
-      "diferença de temperatura"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0031",
-    "categoria": "4. Convecção térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Coeficiente de convecção****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "h",
-    "fisica_formula_latex": "[[h]] = \\frac{q}{\\left(A \\Delta T\\right)}",
-    "fisica_unidades": [
-      "W/(m²·K)",
-      "W/(m2 K)",
-      "W/m2K",
-      "watt por metro quadrado kelvin"
-    ],
-    "fisica_nomes": [
-      "coeficiente de convecção térmica"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0032",
-    "categoria": "4. Convecção térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Área de troca por convecção****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "A",
-    "fisica_formula_latex": "[[A]] = \\frac{q}{\\left(h \\Delta T\\right)}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área de troca térmica"
-    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
     "campos_resposta": []
@@ -10640,54 +10528,6 @@
     ],
     "fisica_nomes": [
       "resistência térmica por convecção"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0034",
-    "categoria": "4. Convecção térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Coeficiente h a partir de R****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "h",
-    "fisica_formula_latex": "[[h]] = \\frac{1}{\\left(R A\\right)}",
-    "fisica_unidades": [
-      "W/(m²·K)",
-      "W/(m2 K)",
-      "W/m2K",
-      "watt por metro quadrado kelvin"
-    ],
-    "fisica_nomes": [
-      "coeficiente de convecção térmica"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0035",
-    "categoria": "4. Convecção térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Área a partir de R e h****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "A",
-    "fisica_formula_latex": "[[A]] = \\frac{1}{\\left(R h\\right)}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área de troca térmica"
     ],
     "respostas": [],
     "respostas_multiplas": [],
@@ -10835,29 +10675,6 @@
     ],
     "fisica_nomes": [
       "constante de S-B"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0042",
-    "categoria": "5. Radiação térmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Potência térmica líquida por radiação****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "original",
-    "fisica_foco": "q",
-    "fisica_formula_latex": "[[q]] = \\varepsilon\\sigma A\\left(T_f^{4}-T_{\\mathrm{viz}}^{4}\\right)",
-    "fisica_unidades": [
-      "W",
-      "watt",
-      "watts"
-    ],
-    "fisica_nomes": [
-      "potência térmica líquida por radiação"
     ],
     "respostas": [],
     "respostas_multiplas": [],
@@ -11043,14 +10860,14 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "Q",
-    "fisica_formula_latex": "[[Q]] = c m \\Delta T",
+    "fisica_formula_latex": "[[Q]] = c m \\Delta T\n\nc = [[quantidade de energia necessária para aumentar a temperatura do objeto em estudo em 1 K]]\n\\Delta T = [[T_{final} - T_{inicial}]]\n\nTexto: Normalmente representa-se por:\n\nQ_{agua5ºC->agua0ºC} = Q_{agua,arrefecimento}",
     "fisica_unidades": [
       "J",
       "joule",
       "joules"
     ],
     "fisica_nomes": [
-      "(Quantidade de) calor/energia transferido, recebido ou perdido"
+      "(Quantidade de) calor/energia transferido, recebido ou perdido ao arrefecer/aquecer de T_inicial para T_final"
     ],
     "fisica_exige_nome": true,
     "fisica_exige_unidade": true,
@@ -11292,44 +11109,13 @@
     "id": "phy-seed-0057",
     "categoria": "6. Calor latente",
     "tipo": "fill",
-    "pergunta": "✅ ****Original — Calor numa mudança de estado****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
+    "pergunta": "✅ ****Original — Calor numa mudança de estado****",
     "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "Q",
     "explicacao": "",
     "imagem": "",
-    "respostas": [
-      [
-        "mλ",
-        "m*lambda",
-        "m lambda"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "mλ",
-          "m*lambda",
-          "m lambda"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[Q]] = m \\lambda",
+    "fisica_tipo": "original",
+    "fisica_foco": "Q",
+    "fisica_formula_latex": "[[Q]] = m \\lambda\n\nTexto: Exemplo: Normalmente representa-se por:\n\nQ_{agua->gelo} = Q_{solidificação}",
     "fisica_unidades": [
       "J",
       "joule",
@@ -11338,7 +11124,12 @@
     "fisica_nomes": [
       "quantidade de calor",
       "calor"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-seed-0058",
@@ -13122,55 +12913,6 @@
     ]
   },
   {
-    "id": "phy-seed-0102",
-    "categoria": "13. Caixa: madeira + poliuretano",
-    "tipo": "fill",
-    "pergunta": "🧱 ****Regime estacionário — Diferença de temperatura exterior-interior****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "ΔT",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "T_ext−T_int",
-        "Text-Tint",
-        "T ext - T int"
-      ],
-      [
-        "K",
-        "kelvin"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "T_ext−T_int",
-          "Text-Tint",
-          "T ext - T int"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K",
-          "kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[ΔT|Delta T]] = T_{\\mathrm{ext}}-T_{\\mathrm{int}}",
-    "fisica_unidades": [
-      "K",
-      "kelvin"
-    ],
-    "fisica_nomes": [
-      "diferença de temperatura exterior-interior",
-      "diferença de temperatura"
-    ]
-  },
-  {
     "id": "phy-seed-0103",
     "categoria": "13. Caixa: madeira + poliuretano",
     "tipo": "fill",
@@ -13411,23 +13153,25 @@
     "id": "phy-interface-20261126-09",
     "categoria": "Térmica — Materiais em série e interfaces",
     "tipo": "fill",
-    "pergunta": "Três materiais em série: complete a relação aditiva entre as três camadas.\nIndique os nomes e a unidade SI da grandeza do primeiro membro.",
+    "pergunta": "Três materiais em série: complete a relação aditiva entre as três camadas.\nIndique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
     "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "ΔT_total",
     "explicacao": "A diferença de temperatura total é a soma das diferenças em cada camada.",
     "imagem": "imagens/fisica_interfaces_3_materiais.png",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[ΔT_total|Delta T_total]]=\\Delta T_1+\\Delta T_2+[[ΔT_3|ΔT₃|Delta T3]]",
+    "fisica_tipo": "regime estacionário",
+    "fisica_foco": "ΔT_total",
+    "fisica_formula_latex": "Materiais em série:\n\n[[ΔT_{total}|Delta T_total]]=\\Delta T_1[[+]]\\Delta T_2[[+]]\\Delta T_3",
     "fisica_unidades": [
       "K",
       "kelvin"
     ],
     "fisica_nomes": [
       "diferença de temperatura total"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
   },
   {
     "id": "phy-ice-20261127-01",
@@ -13554,7 +13298,7 @@
     "fisica_nomes": [
       "resistência térmica normalizada pela área",
       "resistência térmica por unidade de área",
-      "resistência térmica areica"
+      "resist��ncia térmica areica"
     ]
   },
   {
@@ -14370,25 +14114,6 @@
     "campos_resposta": []
   },
   {
-    "id": "q-1796056068210",
-    "categoria": "Física — Térmica",
-    "tipo": "fill",
-    "pergunta": "{{img:imagens/1796056055494-Screenshot-2026-11-30-162653.png}}",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "original",
-    "fisica_foco": "",
-    "fisica_formula_latex": "**Radiação térmica e equilíbrio energético de um campista**\n\nObserve a ilustração e considere as diferentes origens e os sentidos da transferência de energia.\n\n**1. Origem da energia**\n\nA potência fornecida pelo metabolismo é representada por:\n\n[[P_metabolismo]]\n\nCorresponde à energia produzida [[internamente|no interior do corpo]] pelo metabolismo do campista, por unidade de tempo.\n\nA potência térmica absorvida é representada por:\n\n[[P_absorvida]]\n\nCorresponde à energia proveniente do [[exterior|céu|vizinhança]] que o campista absorve por radiação, por unidade de tempo.\n\nA potência térmica emitida é representada por:\n\n[[P_emitida]]\n\nCorresponde à energia que o campista [[emite]] para o exterior por radiação, por unidade de tempo.\n\nPortanto, a potência metabólica e a potência absorvida distinguem-se pela [[origem]] da energia.\n\n**2. Interpretação da ilustração**\n\nDe acordo com os valores apresentados na figura:\n\nP_{\\mathrm{metabolismo}}=[[50]]~W\n\nP_{\\mathrm{emitida}}=[[300]]~W\n\nP_{\\mathrm{absorvida}}=[[250]]~W\n\nA potência térmica líquida perdida corresponde à diferença entre a potência emitida e a potência absorvida.\n\nq_{\\mathrm{perdida}}=[[P_emitida]]-[[P_absorvida]]\n\nq_{\\mathrm{perdida}}=[[300]]-[[250]]=[[50]]~W\n\n**3. Equilíbrio energético**\n\nConsiderando apenas o metabolismo e as trocas de energia por radiação, existe equilíbrio energético quando a potência fornecida internamente, somada à potência absorvida do exterior, é [[igual]] à potência emitida.\n\n[[P_metabolismo]]+[[P_absorvida]]=[[P_emitida]]\n\nConsequentemente, em equilíbrio energético:\n\n[[P_metabolismo]]=[[q_perdida]]\n\nNeste caso, a temperatura do corpo mantém-se [[constante]], uma vez que não existe acumulação líquida de energia.\n\n**4. Influência do metabolismo na radiação térmica**\n\nA energia produzida internamente pelo metabolismo tende a [[aumentar]] a temperatura do corpo.\n\nO aumento da temperatura do corpo provoca um [[aumento]] da potência térmica emitida por radiação.\n\nMantendo constantes a temperatura da vizinhança, a área e a emissividade:\n\nA potência térmica líquida perdida $q_{\\mathrm{perdida}}$ [[aumenta]].\n\nA potência térmica líquida recebida $q_{\\mathrm{recebida}}$ [[diminui]].\n\nContudo, o metabolismo não aumenta diretamente a potência térmica [[absorvida]] do exterior.",
-    "fisica_unidades": [],
-    "fisica_nomes": [],
-    "fisica_exige_nome": false,
-    "fisica_exige_unidade": false,
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
     "id": "q-1796056647064",
     "categoria": "Física — Térmica",
     "tipo": "fill",
@@ -14398,7 +14123,7 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "",
-    "fisica_formula_latex": "**Temperatura de equilíbrio e balanço energético**\n\nObserve as duas ilustrações: a Terra, cuja produção interna de energia térmica é desprezada, e o campista, cujo metabolismo fornece uma potência de 50 W.\n\n**1. Temperatura de equilíbrio**\n\nA temperatura de equilíbrio de um corpo f ($T_{f,eq}$) é a temperatura à qual existe [[equilíbrio energético]] no corpo, no modelo térmico considerado.\n\nNeste caso, o corpo encontra-se em regime térmico [[estacionário|permanente]], pois não existe acumulação líquida de energia térmica.\n\n\\Delta T_f=[[0]]\n\nIsto significa que a temperatura do corpo permanece [[constante]] ao longo do tempo, e não que seja necessariamente igual à temperatura da [[vizinhança|exterior]] (isso é chamado de balanço/equilíbrio térmico, mas não energético).\n\n**2. Fórmula geral do balanço energético**\n\nConsiderando apenas a produção interna de energia térmica e as trocas de energia por radiação, o saldo energético por unidade de tempo é dado por:\n\nP_{saldo}=[[P_interna]]+[[P_absorvida]]-[[P_emitida]]\n\nA potência interna corresponde à energia térmica produzida [[internamente]], por unidade de tempo.\n\nA potência absorvida corresponde à energia proveniente do [[exterior]], por unidade de tempo.\n\nA potência emitida corresponde à energia que [[sai]] do corpo, por unidade de tempo.\n\nTodas estas grandezas são expressas em [[W|watt|watts]].\n\nSe o saldo for positivo, a temperatura do corpo [[aumenta]].\n\nP_{\\mathrm{saldo}}>0\n\nSe o saldo for negativo, a temperatura do corpo [[diminui]].\n\nP_{\\mathrm{saldo}}<0\n\nSe o saldo for nulo, a temperatura permanece [[constante]].\n\nP_{\\mathrm{saldo}}=0\n\n**3. Condição geral de equilíbrio energético**\n\nEm equilíbrio energético, o saldo energético por unidade de tempo é [[nulo|zero]].\n\nP_{\\mathrm{saldo}}=[[0]]\n\nConsequentemente:\n\nP_{interna}+[[P_absorvida]]=[[P_emitida]]\n\nIsolando a potência interna:\n\nP_{interna}=[[P_emitida]]-[[P_absorvida]]\n\nSabendo que a potência térmica líquida perdida é dada por:\n\nq_{perdida}=[[P_emitida]]-[[P_absorvida]]\n\nConcluímos que, em equilíbrio energético:\n\n\\boxed{[[P_interna]]=[[q_perdida]]}\n\n**4. Primeiro caso — Terra (sem produção interna considerada)**\n\nObserve a ilustração da Terra.\n\nNeste exercício, desprezamos a produção interna de energia térmica.\n\nP_{\\mathrm{interna}}=[[0]]~W\n\nA Terra recebe energia proveniente do [[Sol]] e emite energia para o [[espaço]].\n\nComo se encontra em equilíbrio energético:\n\n[[P_absorvida]]=[[P_emitida]]\n\nUtilizando os valores ilustrativos:\n\nP_{\\mathrm{absorvida}}=[[500]]~W\n\nP_{\\mathrm{emitida}}=[[500]]~W\n\nP_{\\mathrm{saldo}}=[[0]]+[[500]]-[[500]]=[[0]]~W\n\nConsequentemente, a potência térmica líquida perdida é:\n\nq_{\\mathrm{perdida}}=[[0]]~W\n\nE a potência térmica líquida recebida é:\n\nq_{\\mathrm{recebida}}=[[0]]~W\n\nIsto não significa que a Terra não emite nem absorve energia, mas sim que [[absorve]] tanta energia como aquela que [[emite]], por unidade de tempo.\n\n**5. Segundo caso — Campista (com produção interna)**\n\nObserve a ilustração do campista.\n\nAo contrário do modelo da Terra, o campista possui uma fonte interna de energia térmica, denominada [[metabolismo]].\n\nP_{\\mathrm{metabolismo}}=[[50]]~W\n\nO campista possui duas fontes de energia térmica: uma de origem [[interna]], através do metabolismo, e outra de origem [[externa]], através da radiação absorvida do céu.\n\nEm equilíbrio energético:\n\nP_{emitida}=[[P_metabolismo]]+[[P_absorvida]]\n\nUtilizando os valores da ilustração:\n\nP_{\\mathrm{saldo}}=[[50]]+[[250]]-[[300]]=[[0]]~W\n\nContudo, a potência térmica líquida perdida não é nula.\n\nq_{\\mathrm{perdida}}=[[300]]-[[250]]=[[50]]~W\n\nAssim, a potência térmica líquida perdida compensa exatamente a potência fornecida pelo [[metabolismo]].\n\n\\boxed{q_{perdida}= [[P_metabolismo]]}\n\nA temperatura do campista permanece [[constante]], apesar de existir uma perda líquida de energia por radiação.\n\n**6. Temperatura inicial e temperatura de equilíbrio**\n\nSe um corpo inicialmente não se encontra em equilíbrio energético, a sua temperatura varia até atingir o equilíbrio, admitindo que as restantes condições se mantêm constantes e que o sistema converge para esse equilíbrio.\n\nSe a temperatura inicial for inferior à temperatura de equilíbrio, a temperatura tende a [[aumentar]].\n\nSe a temperatura inicial for superior à temperatura de equilíbrio, a temperatura tende a [[diminuir]].\n\nAssim, quando a temperatura inicial não corresponde à temperatura de equilíbrio:\n\n\\boxed{T_f\\neq T_{f,eq}}\n\nMantendo constantes a temperatura da vizinhança, a área e a emissividade, a potência térmica líquida perdida também será diferente:\n\n\\boxed{q_{\\mathrm{perdida},f}\\neq q_{\\mathrm{perdida},f,eq}}\n\nNo exercício do campista, quando se atinge a temperatura de equilíbrio:\n\n\\boxed{q_{\\mathrm{perdida},H,eq}=[[P_metabolismo]]}\n\n**7. Identificação através das palavras do enunciado**\n\nQuando o enunciado refere «temperatura de equilíbrio», «regime estacionário» ou «temperatura constante», devemos considerar que o saldo energético é [[nulo|zero|0]].\n\nQuando refere «metabolismo» ou «produção interna de energia térmica», devemos considerar a existência de uma potência de origem [[interna]].\n\nQuando refere que devemos desprezar a produção interna de energia térmica:\n\nP_{\\mathrm{interna}}=[[0]]",
+    "fisica_formula_latex": "**Temperatura de equilíbrio e balanço energético**\n\nObserve as duas ilustrações: a Terra, cuja produção interna de energia térmica é desprezada, e o campista, cujo metabolismo fornece uma potência de 50 W.\n\n**1. Temperatura de equilíbrio**\n\nA temperatura de equilíbrio de um corpo f ($T_{f,eq}$) é a temperatura à qual existe [[equilíbrio~energético]] no corpo, no modelo térmico considerado.\n\nNeste caso, o corpo encontra-se em regime térmico [[estacionário|permanente]], pois não existe acumulação líquida de energia térmica.\n\n\\Delta T_f=[[0]]\n\nIsto significa que a temperatura do corpo permanece [[constante]] ao longo do tempo, e não que seja necessariamente igual à temperatura da [[vizinhança|exterior]] (isso é chamado de balanço/equilíbrio térmico, mas não energético).\n\n**2. Fórmula geral do balanço energético**\n\nConsiderando apenas a produção interna de energia térmica e as trocas de energia por radiação, o saldo energético por unidade de tempo é dado por:\n\nP_{saldo}=[[P_{interna}]]+[[P_absorvida]]-[[P_emitida]]\n\nA potência interna corresponde à energia térmica produzida [[internamente]], por unidade de tempo.\n\nA potência absorvida corresponde à energia proveniente do [[exterior]], por unidade de tempo.\n\nA potência emitida corresponde à energia que [[sai]] do corpo, por unidade de tempo.\n\nTodas estas grandezas são expressas em [[W|watt|watts]].\n\nSe o saldo for positivo, a temperatura do corpo [[aumenta]].\n\nP_{\\mathrm{saldo}}>0\n\nSe o saldo for negativo, a temperatura do corpo [[diminui]].\n\nP_{\\mathrm{saldo}}<0\n\nSe o saldo for nulo, a temperatura permanece [[constante]].\n\nP_{\\mathrm{saldo}}=0\n\n**3. Condição geral de equilíbrio energético**\n\nEm equilíbrio energético, o saldo energético por unidade de tempo é [[nulo|zero]].\n\nP_{\\mathrm{saldo}}=[[0]]\n\nConsequentemente:\n\nP_{interna}+[[P_absorvida]]=[[P_emitida]]\n\nIsolando a potência interna:\n\nP_{interna}=[[P_emitida]]-[[P_absorvida]]\n\nSabendo que a potência térmica líquida perdida é dada por:\n\nq_{perdida}=[[P_emitida]]-[[P_absorvida]]\n\nConcluímos que, em equilíbrio energético:\n\n\\boxed{[[P_{interna}]]=[[q_perdida]]}\n\n**4. Primeiro caso — Terra (sem produção interna considerada)**\n\nObserve a ilustração da Terra.\n\nNeste exercício, desprezamos a produção interna de energia térmica.\n\nP_{\\mathrm{interna}}=[[0]]~W\n\nA Terra recebe energia proveniente do [[Sol]] e emite energia para o [[espaço]].\n\nComo se encontra em equilíbrio energético:\n\n[[P_absorvida]]=[[P_emitida]]\n\nUtilizando os valores ilustrativos:\n\nP_{\\mathrm{absorvida}}=[[500]]~W\n\nP_{\\mathrm{emitida}}=[[500]]~W\n\nP_{\\mathrm{saldo}}=[[0]]+[[500]]-[[500]]=[[0]]~W\n\nConsequentemente, a potência térmica líquida perdida é:\n\nq_{\\mathrm{perdida}}=[[0]]~W\n\nE a potência térmica líquida recebida é:\n\nq_{\\mathrm{recebida}}=[[0]]~W\n\nIsto não significa que a Terra não emite nem absorve energia, mas sim que [[absorve]] tanta energia como aquela que [[emite]], por unidade de tempo.\n\n**5. Segundo caso — Campista (com produção interna)**\n\nObserve a ilustração do campista.\n\nAo contrário do modelo da Terra, o campista possui uma fonte interna de energia térmica, denominada [[metabolismo]].\n\nP_{interna}=P_{\\mathrm{[[metabolismo]]}}=[[50]]~W\n\nO campista possui duas fontes de energia térmica: uma de origem [[interna]], através do metabolismo, e outra de origem [[externa]], através da radiação absorvida do céu.\n\nEm equilíbrio energético:\n\nP_{emitida}=[[P_{metabolismo}]]+[[P_absorvida]]\n\nUtilizando os valores da ilustração:\n\nP_{\\mathrm{saldo}}=[[50]]+[[250]]-[[300]]=[[0]]~W\n\nContudo, a potência térmica líquida perdida não é nula.\n\nq_{\\mathrm{perdida}}=[[300]]-[[250]]=[[50]]~W\n\nAssim, a potência térmica líquida perdida compensa exatamente a potência fornecida pelo [[metabolismo]].\n\n\\boxed{q_{perdida}= [[P_{metabolismo}]]}\n\nA temperatura do campista permanece [[constante]], apesar de existir uma perda líquida de energia por radiação.\n\n**6. Temperatura inicial e temperatura de equilíbrio**\n\nImagine que numa alínea anterior foi encontrada uma temperatura incial sem equilíbrio energético, mas noutra alínea encontrou-se outra temperatura em equilíbrio energético.\n\nAssim, a temperatura inicial não corresponde à temperatura de equilíbrio:\n\n\\boxed{T_f\\neq T_{f,eq}}\n\n também será diferente:\n\n\\boxed{q_{\\mathrm{perdida},f}\\neq q_{\\mathrm{perdida},f,eq}}\n\nNo exercício do campista, quando se atinge a temperatura de equilíbrio:\n\n\\boxed{q_{\\mathrm{perdida},H,eq}=[[P_{metabolismo}]]}\n\nMas imagine que o ritmo metabólico é 100 W, mas apenas 50% é convertida em calor:\n\n\\boxed{\nP_{metabolismo,calor}\n=\\eta_{calor}\\times P_{metabolismo,total}\n}\n\n\\boxed{\nP_{metabolismo,calor}\n=[[0,5]]\\times P_{metabolismo,total}\n}\n\n\\boxed{P_{metabolismo,calor}=[[50]]\\,kcal/h}\n\n\\boxed{q_{\\mathrm{perdida},H,eq}=[[P_{metabolismo,calor}]]}\n\n\n**7. Identificação através das palavras do enunciado**\n\nQuando o enunciado refere «temperatura de equilíbrio», «regime estacionário» ou «temperatura constante», devemos considerar que o saldo energético é [[nulo|zero|0]].\n\nQuando refere «metabolismo» ou «produção interna de energia térmica», devemos considerar a existência de uma potência de origem [[interna]].\n\nQuando refere que devemos desprezar a produção interna de energia térmica:\n\nP_{\\mathrm{interna}}=[[0]]",
     "fisica_unidades": [],
     "fisica_nomes": [],
     "fisica_exige_nome": false,
@@ -14520,6 +14245,101 @@
     "fisica_tipo": "original",
     "fisica_foco": "",
     "fisica_formula_latex": "**Áreas utilizadas nos exercícios de radiação térmica**\n\nObserve a ilustração e distinga os três tipos de área.\n\nA área de distribuição da radiação e a área superficial de um corpo esférico são calculadas utilizando a fórmula da área de uma esfera.\n\nA=[[4]]\\pi [[R^2]]\n\nContudo, o raio utilizado depende da área que pretendemos calcular.\n\n**3. Área de interceção onde a Terra interceta a radiação**\n\nTratando-se da Terra, essa superfície corresponde à projeção de um [[círculo|disco]].\n\nA_{interceção}=[[\\pi]][[R_{Terra}^2]]",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796130824931",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Quanto aumentou ou quantas vezes é maior?**\n\nQuando o enunciado pergunta «quanto aumentou?», \n\n[[\\Delta R]]=[[R_{final}]]-[[R_{inicial}]]\n\n\nQuando o enunciado pergunta «quantas vezes é maior?» ou «DE quanto aumenta» , pretende determinar a\n\nf=\\frac{[[R_{final}]]}{[[R_{inicial}]]}\n\nO resultado não possui unidade, porque as unidades do numerador e do denominador se anulam.",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796131532749",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796131522893-image.png}} {{img:imagens/1796130990256-image.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Interpretação da espessura de um vidro simples e de um vidro duplo**\n\nObserve a ilustração e considere o enunciado do exercício 13.\n\nQuando o enunciado indica que o vidro simples e o vidro duplo têm uma espessura de 0,5 cm e que existe uma caixa de ar de 0,15 cm no vidro duplo, a interpretação mais plausível é que os 0,5 cm correspondem à espessura de [[cada placa de vidro]], e não à espessura total do conjunto.\n\n**1. Constituição do vidro simples**\n\nO vidro simples é constituído por [[uma|1]] placa de vidro com uma espessura de [[0,5]] cm.\n\n\\Delta x_{simples}=[[0,5]]~\\mathrm{cm}\n\n**2. Constituição do vidro duplo**\n\nO vidro duplo é constituído por três camadas:\n\nPrimeira placa de vidro: [[0,5]] cm.\n\nCaixa de ar intermédia: [[0,15]] cm.\n\nSegunda placa de vidro: [[0,5]] cm.\n\nPortanto, existem [[duas|2]] placas de vidro separadas por uma [[caixa de ar|camada de ar]].\n\nEstas três camadas encontram-se associadas em [[série]] relativamente à transferência de calor através do conjunto.\n\n**3. Espessura total do vidro duplo**\n\nComo as camadas estão associadas em série, a espessura total corresponde ao [[somatório|soma]] das espessuras individuais.\n\n\\Delta x_{duplo,total}=[[\\Delta x_{vidro}]]+[[\\Delta x_{ar}]]+[[\\Delta x_{vidro}]]\n\nSubstituindo os valores:\n\n\\Delta x_{duplo,total}=[[0,5]]+[[0,15]]+[[0,5]]\n\n\\boxed{\\Delta x_{duplo,total}=[[1,15]]~\\mathrm{cm}}",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796144686713",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796144665003-Screenshot-2026-12-01-170416.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Potência térmica perdida ou recebida por condução**\n\nA fórmula\n\n[[q]]=kA\\frac{\\Delta T}{\\Delta x}\n\nrepresenta a quantidade de calor transferida por [[condução]] por unidade de [[tempo]].\n\nEsta potência térmica pode representar uma potência perdida ou recebida, dependendo do [[corpo|sistema|objeto]] que estamos a analisar.\n\nSe o calor sai do corpo:\n\n[[q_{perdida}]]\n\nSe o calor entra no corpo:\n\n[[q_{recebida}]]\n\n**Observe a ilustração da sala de aula:**\n\nO calor transfere-se espontaneamente do corpo mais [[quente]] para o mais [[frio]].\n\nRelativamente à sala de aula, a potência térmica é [[perdida]].\n\nRelativamente ao exterior, a potência térmica é [[recebida]].\n\nTexto: Por isso, o fluxo de calor tem o sentido da [[esquerda]] para a [[direita]].",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796154625072",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796153301224-image.png}} {{img:imagens/1796153321949-image.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Balanço de energia em regime estacionário**\n\nA temperatura que se pretende manter constante é a do espaço interior (por exemplo, 5 °C), embora os materiais nele contidos possam apresentar temperaturas diferentes (por exemplo, gelo a 0 ºC).\n\nComo $T_{ext}>T_{int}$, o espaço interior [[recebe]] calor através das paredes.\n\nq_{frigorifico} = q_{[[recebido]],frigorifico}\n\nContudo, também pode [[perder]] calor através de um mecanismo de extração de energia térmica, como um sistema de refrigeração.\n\n**1. Regime estacionário do espaço interior**\n\nDesprezando outras fontes e trocas de energia, não existe acumulação de energia térmica no espaço interior quando:\n\nq_{recebido,interior}=[[q_{perdido,interior}]]\n\nConsequentemente, para o mesmo intervalo de tempo:\n\n\\Delta Q_{recebido,interior}=\\Delta Q_{perdido,interior}\n\nTexto: Na primeira imagem anexada, o $\\Delta Q_{perdido,interior}$ = calor que precisa de perder/retirar para ficar a uma temperatura constante e isso inclui o calor perdido pela a água $\\Delta Q_{perdido,água}$, ou seja, o calor retirado à agua para arrefecer de 5 a 0 graus $|Q_{arrefecimento,água}|$ e solidificá-la $|Q_{solidificação,água}|$. Como não recebemos mais nenhuma informação do calor que o frigorifico tem de perder para além do da água, o calor perdido é apenas: \n\n\\boxed{\\Delta Q_{perdido,interior}\n= \\Delta Q_{perdido,água} = |Q_{arrefecimento,água}|+|Q_{solidificação,água}|}\n\n**2. Regime estacionário dos materiais**\n\nO regime estacionário do espaço interior não garante que os materiais nele contidos mantenham também as suas temperaturas constantes. No exemplo do frigorífico, a água não está em [[regime estacionário]].\n\nPara garantir essa condição através do equilíbrio energético, cada material deve encontrar-se, individualmente, em regime [[estacionário|permanente]].\n\nDesprezando outras fontes e trocas de energia, trabalho e mudanças de estado:\n\n[[q_{recebido,material}]]=[[q_{perdido,material}]]",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": []
+  },
+  {
+    "id": "q-1796163537431",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796163524672-image.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Convecção — Transferência de calor entre a pele e o ar**\n\nObserve a ilustração. Uma pessoa nua apresenta uma temperatura da pele de 30 °C e encontra-se rodeada por ar a 0 °C.\n\nA pele transfere calor para o ar que está em [[contacto]] com ela.\n\nÀ medida que esse ar aquece, torna-se menos [[denso]] e tende a [[subir]].\n\nO ar mais [[frio]] ocupa o lugar do ar aquecido, entrando em contacto com a pele.\n\nEste processo repete-se continuamente, fazendo com que a pessoa continue a [[perder]] calor.\n\nEste mecanismo de transferência de energia térmica através do movimento de um fluido denomina-se [[convecção]].",
     "fisica_unidades": [],
     "fisica_nomes": [],
     "fisica_exige_nome": false,

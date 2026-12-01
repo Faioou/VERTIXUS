@@ -175,6 +175,28 @@ function physicsFormulaAnswerMatches(value,accepted){
  });
 }
 
+// Textual answers are prose, not products of mathematical variables. Keep
+// ordinary whitespace in \text, while preserving the original math path.
+function physicsIsProseAnswer(value){
+ const text=String(value??'').trim().replace(/~/g,' ');
+ if(!text || /[\\{}_^=<>*/×·≤≥]/.test(text))return false;
+ const words=text.match(/\p{L}+/gu)||[];
+ if(!/\s/.test(text)||words.length<2)return false;
+ // Common ASCII spellings of mathematical symbols are not prose.
+ const aliases=new Set(['delta','lambda','epsilon','varepsilon','sigma','alpha','beta','gamma','theta','phi','rho','mu','tau','omega','max','min','sin','sen','cos','tan','tg','log','ln','exp','lim','sqrt','frac','kg','km','cm','mm','dm','dam','hm','nm','μm','µm','mol','pa','hz','kw','mw','kj','mj','pi']);
+ if(/^(?:lambda|λ)\s+gelo$/i.test(text))return false;
+ return words.some(w=>w.length>=2&&!aliases.has(w.toLowerCase()));
+}
+function physicsAnswerToTex(value,proseHint=false){
+ const raw=String(value??'').trim();
+ const plain=raw.replace(/[\s~]+/g,' ');
+ if(physicsIsProseAnswer(raw)||(proseHint&&plain&&!/[\\{}_^=<>*/×·≤≥]/.test(plain))){
+   // Escape TeX metacharacters in natural-language text, not the formula.
+   return '\\text{'+plain.replace(/[$%&#]/g,c=>'\\'+c)+'}';
+ }
+ return physicsValueToTex(raw);
+}
+
 function physicsTemplateToTex(template,state=null,reveal=false){
  let idx=0;
  return String(template||'').replace(/\[\[([\s\S]*?)\]\]/g,(_,body)=>{
@@ -184,10 +206,10 @@ function physicsTemplateToTex(template,state=null,reveal=false){
    const isActive=!reveal && state && idx===state.active;
    idx++;
    if(entered){
-     const tex=physicsValueToTex(entered);
+     const tex=physicsAnswerToTex(entered,physicsIsProseAnswer(correct));
      return `\\boxed{${tex}}`;
    }
-   const phantom=physicsValueToTex(correct)||'M';
+   const phantom=physicsAnswerToTex(correct)||'M';
    return `\\boxed{\\phantom{${phantom}}}`;
  });
 }
