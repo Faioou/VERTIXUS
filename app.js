@@ -2431,10 +2431,10 @@ async function fetchQuestions(){
  }else if(!IS_ADMIN && !hadPhysics){mergePhysicsMetricTable(base);}
  return base;
 }
-async function persistQuestions(){
+async function persistQuestions(nextQuestions=questions){
  invalidateAnswerWordVocabulary();
  if(!IS_ADMIN)throw new Error('A edição só está disponível em localhost.');
- const r=await fetch('/api/questions',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(questions)});
+ const r=await fetch('/api/questions',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(nextQuestions)});
  if(!r.ok)throw new Error('Não foi possível gravar data/perguntas.json.');
 }
 async function loadQuestions(){
@@ -2503,11 +2503,7 @@ async function loadQuestions(){
    document.getElementById('practiceCorrect').textContent=practiceCorrect;
    document.getElementById('practiceAnswered').textContent=practiceAnswered;
 
-   renderBank();
-   renderCroatianBank();
-   renderPhysicsBank();
-   loadCroatianProgress();
-   loadPhysicsProgress();
+   renderVisibleQuestionBank();
    updateCroatianStats();
    updatePhysicsStats();
    renderPhysicsTrainingCategories();
@@ -3900,14 +3896,53 @@ async function savePhysicsInlineCategory(q,card,input){
  }catch(e){q.categoria=previous;const status=card.querySelector('[data-physics-category-error]');if(status)status.textContent=e.message||'Não foi possível guardar a categoria.';}
  finally{card.dataset.categorySaving='0';input.disabled=false;buttons.forEach(b=>b.disabled=false);}
 }
+// Bank cards are retained by ID and content. Changing a single question only
+// builds that card again; filters still operate on the complete bank.
+function disposeQuestionBankCard(card){
+ const math=card.querySelector('[data-physics-formula-id]');
+ if(math){
+   clearTimeout(math._physicsMathTimer);
+   if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([math]);}catch{}
+ }
+ card.remove();
+}
+function reconcileQuestionBank(host,list,build,initialize){
+ const existing=new Map([...host.children].filter(el=>el.hasAttribute('data-question-id')).map(el=>[el.dataset.questionId,el]));
+ const wanted=new Set(list.map(q=>String(q.id)));
+ for(const el of [...host.children])if(!el.hasAttribute('data-question-id')||!wanted.has(el.dataset.questionId))disposeQuestionBankCard(el);
+ let cursor=host.firstElementChild;
+ for(const q of list){
+   const id=String(q.id),signature=JSON.stringify(q);
+   let card=existing.get(id);
+   const changed=!card||card._bankSignature!==signature;
+   if(changed){
+     const template=document.createElement('template');template.innerHTML=build(q).trim();
+     const fresh=template.content.firstElementChild;
+     if(!fresh)continue;
+     fresh._bankSignature=signature;
+     fresh.querySelectorAll('img').forEach(img=>{img.loading='lazy';img.decoding='async';});
+     if(card){if(cursor===card)cursor=card.nextElementSibling;host.insertBefore(fresh,card);disposeQuestionBankCard(card);}
+     card=fresh;
+   }
+   if(card===cursor){cursor=cursor.nextElementSibling;}
+   else if(card.parentNode!==host||card.nextElementSibling!==cursor){host.insertBefore(card,cursor);}
+   if(changed&&initialize)initialize(card,q);
+ }
+ if(!list.length){const empty=document.createElement('div');empty.className='card small';empty.textContent='Sem resultados.';host.appendChild(empty);}
+}
+function renderVisibleQuestionBank(){
+ if(document.getElementById('bank')?.classList.contains('active'))renderBank();
+ if(document.getElementById('croatianBase')?.classList.contains('active'))renderCroatianBank();
+ if(document.getElementById('physicsBase')?.classList.contains('active'))renderPhysicsBank();
+}
+
 function renderPhysicsBank(){
  const host=document.getElementById('physicsBankList');if(!host)return;syncPhysicsCategoryFilter();
  const datalist=document.getElementById('physicsBankCategorySuggestions');if(datalist)datalist.innerHTML=physicsCategoryNames().map(c=>`<option value="${esc(c)}"></option>`).join('');
  const s=norm(document.getElementById('physicsSearch')?.value||''),f=document.getElementById('physicsFilter')?.value||'',cat=document.getElementById('physicsCategoryFilter')?.value||'';
  const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||physicsCategoryOf(q)===cat)&&(!s||physicsBankSearchText(q).includes(s)));
  const count=document.getElementById('physicsBankCount');if(count)count.textContent=list.length===physicsQuestions().length?String(list.length):`${list.length} de ${physicsQuestions().length}`;
- host.innerHTML=list.map(q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}"><div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`).join('')||'<div class="card small">Sem resultados.</div>';
- list.forEach(q=>{if(!q.fisica_formula_latex)return;const el=host.querySelector(`[data-physics-formula-id="${CSS.escape(String(q.id))}"]`);if(el)setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));});
+ reconcileQuestionBank(host,list,q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}"><div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,(card,q)=>{if(!q.fisica_formula_latex)return;const el=card.querySelector('[data-physics-formula-id]');if(el)setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));});
 }
 
 function createPhysicsQuestion(){
@@ -3922,7 +3957,7 @@ function renderCroatianBank(){
  const list=croatianQuestions().filter(q=>(!f||q.tipo===f)&&(!s||norm((q.categoria||'')+' '+(q.pergunta||'')+' '+answerSummary(q)).includes(s)));
  const count=document.getElementById('croatianBankCount');
  if(count)count.textContent=croatianQuestions().length;
- host.innerHTML=list.map(q=>`<div class="card" data-question-id="${esc(q.id)}">
+ reconcileQuestionBank(host,list,q=>`<div class="card" data-question-id="${esc(q.id)}">
    <div class="toolbar">
      <div><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="tag question-area-tag">Croata</span></div>
      ${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}
@@ -3931,7 +3966,7 @@ function renderCroatianBank(){
    <div class="q">${formatQuestionText(q.pergunta,false)}</div>
    <div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>
    ${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Explicação:</strong> ${esc(q.explicacao)}</div>`:''}
- </div>`).join('')||'<div class="card small">Sem resultados.</div>';
+ </div>`);
 }
 
 function createCroatianQuestion(){
@@ -3965,7 +4000,7 @@ function renderBank(){
    document.body.appendChild(bankDatalist);
  }
  bankDatalist.innerHTML=bankCategoryDatalistHTML();
- document.getElementById('bankList').innerHTML=A.map(q=>`
+ reconcileQuestionBank(document.getElementById('bankList'),A,q=>`
  <div class="item bank-question-item" id="bank-question-${esc(q.id)}" data-question-id="${esc(q.id)}">
    <div class="head">
      <div class="bank-category-block">
@@ -4003,7 +4038,7 @@ function renderBank(){
    <div class="q">${formatQuestionText(q.pergunta,false)}</div>
    <div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>
    ${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Explicação:</strong> ${esc(q.explicacao)}</div>`:''}
- </div>`).join('')||'<div class="card small">Sem resultados.</div>';
+ </div>`);
 }
 
 
@@ -4049,25 +4084,33 @@ function editorSecondaryButton(){
  return buttons.find(b=>b.getAttribute('onclick')==='clearEditor()')||buttons.find(b=>/limpar|cancelar/i.test(b.textContent||''));
 }
 function updateEditorSecondaryButton(){const btn=editorSecondaryButton();if(btn)btn.textContent=questionEditContext?'Cancelar edição':'Limpar';}
-function captureQuestionEditContext(questionId){const q=questions.find(x=>String(x.id)===String(questionId));const g=q?.grupo||'teoria';const panel=g==='croata'?'croatianBase':g==='fisica'?'physicsBase':'bank';questionEditContext={id:questionId,panel,search:panel==='croatianBase'?(document.getElementById('croatianSearch')?.value||''):panel==='physicsBase'?(document.getElementById('physicsSearch')?.value||''):(document.getElementById('search')?.value||''),filter:panel==='croatianBase'?(document.getElementById('croatianFilter')?.value||''):panel==='physicsBase'?(document.getElementById('physicsFilter')?.value||''):(document.getElementById('filter')?.value||''),categoryFilter:panel==='physicsBase'?(document.getElementById('physicsCategoryFilter')?.value||''):'',scrollY:window.scrollY};updateEditorSecondaryButton();}
+function captureQuestionEditContext(questionId){const q=questions.find(x=>String(x.id)===String(questionId));const g=q?.grupo||'teoria';const panel=g==='croata'?'croatianBase':g==='fisica'?'physicsBase':'bank';questionEditContext={id:questionId,panel,search:panel==='croatianBase'?(document.getElementById('croatianSearch')?.value||''):panel==='physicsBase'?(document.getElementById('physicsSearch')?.value||''):(document.getElementById('search')?.value||''),filter:panel==='croatianBase'?(document.getElementById('croatianFilter')?.value||''):panel==='physicsBase'?(document.getElementById('physicsFilter')?.value||''):(document.getElementById('filter')?.value||''),categoryFilter:panel==='physicsBase'?(document.getElementById('physicsCategoryFilter')?.value||''):'',areaFilter:panel==='bank'?(document.getElementById('areaFilter')?.value||''):'',scrollY:window.scrollY};updateEditorSecondaryButton();}
 function returnToEditedQuestion(questionId,highlight=true){
+ const q=questions.find(x=>String(x.id)===String(questionId));
  const ctx=questionEditContext||{id:questionId,panel:'bank'};
- const panel=ctx.panel||'bank';
+ const group=q?.grupo||'teoria';
+ const panel=q?(group==='fisica'?'physicsBase':group==='croata'?'croatianBase':'bank'):ctx.panel;
+ const samePanel=ctx.panel===panel;
  activateQuestionPanel(panel);
- if(panel==='croatianBase'){
-   const search=document.getElementById('croatianSearch'),filter=document.getElementById('croatianFilter');
-   if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;renderCroatianBank();
- }else if(panel==='physicsBase'){
-   const search=document.getElementById('physicsSearch'),filter=document.getElementById('physicsFilter'),cat=document.getElementById('physicsCategoryFilter');
-   if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;renderPhysicsBank();if(cat&&ctx.categoryFilter!==undefined)cat.value=ctx.categoryFilter;renderPhysicsBank();
- }else{
-   const search=document.getElementById('search'),filter=document.getElementById('filter');
-   if(search&&ctx.search!==undefined)search.value=ctx.search;if(filter&&ctx.filter!==undefined)filter.value=ctx.filter;renderBank();
+ const ids=panel==='physicsBase'?['physicsSearch','physicsFilter','physicsCategoryFilter']:panel==='croatianBase'?['croatianSearch','croatianFilter']:['search','filter','areaFilter'];
+ const keys=panel==='physicsBase'?['search','filter','categoryFilter']:panel==='croatianBase'?['search','filter']:['search','filter','areaFilter'];
+ if(panel==='physicsBase')syncPhysicsCategoryFilter();
+ ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=samePanel?(ctx[keys[i]]||''):'';});
+ // If the edited content no longer matches an old filter, clear only the
+ // filters that exclude it, so the user always returns to the saved card.
+ if(q){
+   const search=document.getElementById(ids[0]);
+   const searchText=panel==='physicsBase'?physicsBankSearchText(q):norm((q.categoria||'')+' '+(q.pergunta||'')+' '+answerSummary(q));
+   if(search?.value&&!searchText.includes(norm(search.value)))search.value='';
+   const type=document.getElementById(ids[1]);if(type?.value&&type.value!==q.tipo)type.value='';
+   const extra=ids[2]&&document.getElementById(ids[2]);
+   if(extra?.value&&extra.value!==(panel==='physicsBase'?physicsCategoryOf(q):group))extra.value='';
  }
+ if(panel==='physicsBase')renderPhysicsBank();else if(panel==='croatianBase')renderCroatianBank();else renderBank();
  requestAnimationFrame(()=>{
-   const card=document.querySelector(`[data-question-id="${String(questionId).replace(/"/g,'\\"')}"]`);
-   if(card){card.scrollIntoView({behavior:'smooth',block:'center'});if(highlight){card.classList.add('question-edit-highlight');setTimeout(()=>card.classList.remove('question-edit-highlight'),3200);}}
-   else if(Number.isFinite(ctx.scrollY)){window.scrollTo({top:ctx.scrollY,behavior:'smooth'});}
+   const card=document.getElementById(panel)?.querySelector(`[data-question-id="${CSS.escape(String(questionId))}"]`);
+   if(card){card.scrollIntoView({behavior:'instant',block:'center'});if(highlight){card.classList.add('question-edit-highlight');setTimeout(()=>card.classList.remove('question-edit-highlight'),3200);}}
+   else if(Number.isFinite(ctx.scrollY))window.scrollTo({top:ctx.scrollY,behavior:'instant'});
  });
  questionEditContext=null;updateEditorSecondaryButton();
 }
@@ -5710,7 +5753,43 @@ document.getElementById('removeGeneralImageBtn')?.addEventListener('click',remov
 
 function saveMsg(msg,ok){const e=document.getElementById('saveMessage');e.className='feedback '+(ok?'ok':'bad');e.textContent=msg}
 async function uploadImageIfNeeded(){if(!currentImage||!currentImage.startsWith('data:'))return currentImage;const file=document.getElementById('imageFile').files[0],filename=file?.name||'imagem.png';const r=await fetch('/api/upload-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename,dataUrl:currentImage})});if(!r.ok)throw new Error('Não foi possível guardar a imagem.');return (await r.json()).path}
+// Save uses the already loaded question collection. Refresh affected queues from
+// their persisted ID-based progress, without a second HTTP GET or bank rebuild.
+function refreshAfterQuestionSave(previous,next){
+ const affected=new Set([previous?.grupo||'teoria',next?.grupo||'teoria']);
+ if(!previous)affected.delete('teoria');
+ affected.add(next?.grupo||'teoria');
+ const road=affected.has('teoria')||affected.has('pratica');
+ if(affected.has('teoria')){
+   rebuildTrainingForCategoryFilter('theory');
+   syncCategorySuggestions('theory');
+ }
+ if(affected.has('pratica')){
+   rebuildTrainingForCategoryFilter('practice');
+   syncCategorySuggestions('practice');
+ }
+ if(road){
+   renderCategoryGameSelection();
+   if(categoryGame.active&&affected.has(categoryGame.mode==='practice'?'pratica':'teoria')){
+     loadCategoryGameSession(categoryGame.mode,categoryGame.selected);
+     updateCategoryGameStats();nextCategoryGameQuestion(true);
+   }
+ }
+ if(affected.has('croata')){
+   loadCroatianProgress();currentCroatianId=null;previousCroatianId=null;currentCroatianChoiceOrder=[];
+   document.getElementById('croatianQuiz')?.replaceChildren();updateCroatianStats();
+ }
+ if(affected.has('fisica')){
+   loadPhysicsProgress();renderPhysicsTrainingCategories();updatePhysicsStats();
+ }
+ syncQuestionCategorySuggestions();
+}
+let questionSaveInFlight=false;
 async function saveQuestion(){
+ if(!IS_ADMIN||questionSaveInFlight)return;
+ questionSaveInFlight=true;
+ const saveButton=document.querySelector('#editor button[onclick="saveQuestion()"]');
+ if(saveButton){saveButton.disabled=true;saveButton.textContent='A guardar…';}
  try{
   if(!IS_ADMIN)return;const tipo=document.getElementById('type').value;let pergunta='',fillData=null;
   const area=document.getElementById('questionArea')?.value||'teoria';
@@ -5773,9 +5852,19 @@ async function saveQuestion(){
   }
   else if(tipo==='choice'){q.opcoes=[...document.querySelectorAll('.choice-option-input')].map(x=>x.value.trim());if(q.opcoes.length<2){saveMsg('Crie pelo menos duas respostas.',false);return}if(q.opcoes.some(x=>!x)){saveMsg('Preencha todas as respostas que escolheu.',false);return}q.resposta_correta=Number(document.getElementById('choiceAnswer').value)}
   else{q.frase_correta=document.getElementById('statementCorrect').value==='true';q.palavra_errada=document.getElementById('wrongWord').value.trim();q.palavra_correta=document.getElementById('correctWord').value.trim();if(!q.frase_correta&&(!q.palavra_errada||!q.palavra_correta)){saveMsg('Indique a palavra errada e a correta.',false);return}}
-  const idx=questions.findIndex(x=>x.id===id);const wasEditing=idx>=0&&!!questionEditContext;if(idx>=0)questions[idx]=q;else questions.push(q);
-  await persistQuestions();clearEditor(false);await loadQuestions();if(wasEditing)returnToEditedQuestion(id,true);else saveMsg('Pergunta gravada em data/perguntas.json.',true);
+  const idx=questions.findIndex(x=>x.id===id),wasEditing=idx>=0&&!!questionEditContext;
+  const next=questions.slice();if(idx>=0)next[idx]=q;else next.push(q);
+  ensurePhysicsFormulaMetadata(q);
+  await persistQuestions(next);
+  questions=next;
+  // The server has acknowledged the write; preserve the saved data even if a UI refresh fails.
+  try{
+    refreshAfterQuestionSave(previousQuestion,q);
+    clearEditor(false);
+    if(wasEditing)returnToEditedQuestion(id,true);else saveMsg('Pergunta gravada em data/perguntas.json.',true);
+  }catch(uiError){console.error(uiError);saveMsg('Pergunta gravada. Atualize a página se a lista não estiver atualizada.',true);}
  }catch(e){saveMsg(e.message,false)}
+ finally{questionSaveInFlight=false;if(saveButton){saveButton.disabled=false;saveButton.textContent='Guardar pergunta';}}
 }
 function clearEditor(returnAfterCancel=true){
  const cancelTarget=returnAfterCancel&&questionEditContext?questionEditContext.id:null;
