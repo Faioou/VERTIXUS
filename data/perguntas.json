@@ -9561,7 +9561,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0002",
@@ -9586,7 +9587,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0003",
@@ -9609,7 +9611,8 @@
     ],
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0004",
@@ -9635,7 +9638,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0009",
@@ -9660,49 +9664,19 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0013",
     "categoria": "2. Condução térmica",
     "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Fluxo de calor e resistência****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
+    "pergunta": "🔵 ****Derivada — Fluxo de calor e resistência****",
     "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "q",
     "explicacao": "",
     "imagem": "",
-    "respostas": [
-      [
-        "ΔT/R",
-        "Delta T/R",
-        "DT/R"
-      ],
-      [
-        "W",
-        "watt",
-        "watts"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "ΔT/R",
-          "Delta T/R",
-          "DT/R"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "W",
-          "watt",
-          "watts"
-        ]
-      }
-    ],
+    "fisica_tipo": "derivada",
+    "fisica_foco": "q",
     "fisica_formula_latex": "[[q]] = \\frac{\\Delta T}{R}",
     "fisica_unidades": [
       "W",
@@ -9711,8 +9685,15 @@
     ],
     "fisica_nomes": [
       "fluxo de calor",
-      "potência térmica"
-    ]
+      "potência térmica",
+      "taxa de transferência térmica"
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0014",
@@ -9760,7 +9741,8 @@
     ],
     "fisica_nomes": [
       "diferença de temperatura"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0015",
@@ -9811,7 +9793,8 @@
     ],
     "fisica_nomes": [
       "resistência térmica"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0016",
@@ -9835,115 +9818,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0019",
-    "categoria": "2. Condução térmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Condução unidimensional diferencial****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "q",
-    "explicacao": "A fonte alerta para a convenção de sinal.",
-    "imagem": "",
-    "respostas": [
-      [
-        "kA∂T/∂x",
-        "k*A*dT/dx",
-        "kA dT/dx"
-      ],
-      [
-        "W",
-        "watt",
-        "watts"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "kA∂T/∂x",
-          "k*A*dT/dx",
-          "kA dT/dx"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "W",
-          "watt",
-          "watts"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[q]] = k A\\frac{\\partial T}{\\partial x}",
-    "fisica_unidades": [
-      "W",
-      "watt",
-      "watts"
-    ],
-    "fisica_nomes": [
-      "fluxo de calor",
-      "potência térmica"
-    ]
-  },
-  {
-    "id": "phy-seed-0020",
-    "categoria": "2. Condução térmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Condução tridimensional diferencial****\n****Símbolo/grandeza em foco: q****\n---\nComplete:\nq = [[1]]\n---\nUnidade de ****q****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "q",
-    "explicacao": "A fonte alerta que esta expressão não tem dimensionalmente unidades de potência total W apesar da notação q.",
-    "imagem": "",
-    "respostas": [
-      [
-        "∂/∂x(k∂T/∂x)+∂/∂y(k∂T/∂y)+∂/∂z(k∂T/∂z)",
-        "d/dx(k dT/dx)+d/dy(k dT/dy)+d/dz(k dT/dz)"
-      ],
-      [
-        "não indicada como W",
-        "não indicada",
-        "nao indicada",
-        "não é W",
-        "nao e W"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "∂/∂x(k∂T/∂x)+∂/∂y(k∂T/∂y)+∂/∂z(k∂T/∂z)",
-          "d/dx(k dT/dx)+d/dy(k dT/dy)+d/dz(k dT/dz)"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "não indicada como W",
-          "não indicada",
-          "nao indicada",
-          "não é W",
-          "nao e W"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[q]] = \\frac{\\partial}{\\partial x}\\!\\left(k\\frac{\\partial T}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\!\\left(k\\frac{\\partial T}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\!\\left(k\\frac{\\partial T}{\\partial z}\\right)",
-    "fisica_unidades": [
-      "não indicada como W",
-      "não indicada",
-      "nao indicada",
-      "não é W",
-      "nao e W"
-    ],
-    "fisica_nomes": [
-      "fluxo de calor",
-      "notação de condução tridimensional"
-    ]
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0021",
@@ -9966,7 +9842,8 @@
     ],
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0023",
@@ -10016,7 +9893,8 @@
     "fisica_nomes": [
       "fluxo de calor total",
       "potência térmica total"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0026",
@@ -10041,7 +9919,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0027",
@@ -10053,7 +9932,7 @@
     "imagem": "",
     "fisica_tipo": "regime estacionário",
     "fisica_foco": "ΔT_total",
-    "fisica_formula_latex": "Materiais em Paralelo:\n\n[[ΔT_total|Delta T_total]] = \\Delta T_{1}[[=]]\\Delta T_{2}",
+    "fisica_formula_latex": "Materiais em Paralelo:\n\n[[ΔT_{total}|\\Delta T_{total}]] = \\Delta T_{1}[[=]]\\Delta T_{2}",
     "fisica_unidades": [
       "K",
       "kelvin"
@@ -10065,7 +9944,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0028",
@@ -10115,7 +9995,8 @@
     "fisica_nomes": [
       "fluxo de calor total",
       "potência térmica total"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0029",
@@ -10127,7 +10008,7 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "q",
-    "fisica_formula_latex": "Sendo h o objeto em estudo:\n[[q_{perdido~ou~recebido,conv,h}]] = h_{conv,h} A_{superficie,h} \\Delta T\n\n[[q_{perdido~ou~recebido,conv,h}]] = h_{conv,h} A_{superficie,h} (T_{quente} - T_{fria})\n\n\n\\boxed{\n[[q_{perdido,conv,h}]]=h_{conv,h} A_{superficie,h}\n(T_{superficie,h}-T_{fluido|exterior})\n}\n\n\\boxed{\n[[q_{recebido,conv,h}]]=h_{conv,h} A_{superficie,h}\n(T_{fluido|exterior}-T_{superfície,h})\n}\n\nA_{superficie,h} = Área~superficial~em~contacto~com~o~fluido.",
+    "fisica_formula_latex": "Sendo f o objeto/material em estudo\n[[q_{perdido~ou~recebido,conv,f}]] = h_{conv,f} A_{superficie,f} \\Delta T\n\n[[q_{perdido~ou~recebido,conv,f}]] = h_{conv,f} A_{superficie,f} (T_{quente} - T_{fria})\n\n\n\\boxed{\n[[q_{perdido,conv,f}]]=h_{conv,f} A_{superficie,f}\n(T_{superficie,f}-T_{fluido|exterior})\n}\n\n\\boxed{\n[[q_{recebido,conv,f}]]=h_{conv,f} A_{superficie,f}\n(T_{fluido|exterior}-T_{superfície,f})\n}\n\nA_{superficie,f} = Área~superficial~em~contacto~com~o~fluido.",
     "fisica_unidades": [
       "W",
       "watt",
@@ -10140,7 +10021,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0033",
@@ -10165,7 +10047,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0039",
@@ -10188,7 +10071,8 @@
     ],
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0043",
@@ -10213,7 +10097,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0044",
@@ -10238,7 +10123,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0045",
@@ -10263,7 +10149,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0046",
@@ -10288,7 +10175,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0047",
@@ -10311,56 +10199,8 @@
     ],
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0049",
-    "categoria": "5. Radiação térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Comprimento de onda de máxima emissão****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "λ_max",
-    "fisica_formula_latex": "\\lambda_{max_{campista}} = \\frac{[[2{,}898\\times10^{-3}]]}{[[T_{campista}]]}",
-    "fisica_unidades": [
-      "m",
-      "metro",
-      "metros"
-    ],
-    "fisica_nomes": [
-      "comprimento de onda máximo emitido pelo campista"
-    ],
-    "fisica_exige_nome": true,
-    "fisica_exige_unidade": true,
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0050",
-    "categoria": "5. Radiação térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Temperatura pela lei de Wien****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "T",
-    "fisica_formula_latex": "[[T]] = \\frac{2{,}898\\times10^{-3}}{\\lambda_{\\max}}",
-    "fisica_unidades": [
-      "K",
-      "kelvin"
-    ],
-    "fisica_nomes": [
-      "temperatura da superfície emissora"
-    ],
-    "fisica_exige_nome": true,
-    "fisica_exige_unidade": true,
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0051",
@@ -10372,7 +10212,7 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "Q",
-    "fisica_formula_latex": "[[Q]] = c m \\Delta T\n\nc = [[quantidade de energia necessária para aumentar a temperatura do objeto em estudo em 1 K]]\n\\Delta T = [[T_{final} - T_{inicial}]]\n\nTexto: Normalmente representa-se por:\n\nQ_{agua5ºC->agua0ºC} = Q_{agua,arrefecimento}",
+    "fisica_formula_latex": "[[Q_{h,T_{inicial}->h,T_{final}}]] = c_h m_h \\Delta T\nO~que~é~c_h?\nc_h = [[quantidade de energia necessária para aumentar a temperatura]]~do~objeto~em~estudo~(h)~[[em 1 K]] = [[calor específico]]~do~objeto~em~estudo~(h)\n\\Delta T = [[T_{final} - T_{inicial}]]\n\nTexto: Normalmente representa-se por:\n\nQ_{agua,5ºC->agua,0ºC} = Q_{agua,arrefecimento}",
     "fisica_unidades": [
       "J",
       "joule",
@@ -10385,61 +10225,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0052",
-    "categoria": "6. Calor específico",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Calor específico****\n****Símbolo/grandeza em foco: c****\n---\nComplete:\nc = [[1]]\n---\nUnidade de ****c****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "c",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "Q/(mΔT)",
-        "Q/(m*Delta T)",
-        "Q/(m DT)"
-      ],
-      [
-        "J/(kg·K)",
-        "J/(kg K)",
-        "J/kgK",
-        "joule por quilograma kelvin"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "Q/(mΔT)",
-          "Q/(m*Delta T)",
-          "Q/(m DT)"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J/(kg·K)",
-          "J/(kg K)",
-          "J/kgK",
-          "joule por quilograma kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[c]] = \\frac{Q}{\\left(m \\Delta T\\right)}",
-    "fisica_unidades": [
-      "J/(kg·K)",
-      "J/(kg K)",
-      "J/kgK",
-      "joule por quilograma kelvin"
-    ],
-    "fisica_nomes": [
-      "calor específico"
-    ]
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0053",
@@ -10490,132 +10277,8 @@
     ],
     "fisica_nomes": [
       "massa"
-    ]
-  },
-  {
-    "id": "phy-seed-0054",
-    "categoria": "6. Calor específico",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Variação de temperatura****\n****Símbolo/grandeza em foco: ΔT****\n---\nComplete:\nΔT = [[1]]\n---\nUnidade de ****ΔT****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "ΔT",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "Q/(cm)",
-        "Q/(c*m)",
-        "Q/cm"
-      ],
-      [
-        "K",
-        "kelvin"
-      ]
     ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "Q/(cm)",
-          "Q/(c*m)",
-          "Q/cm"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K",
-          "kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[ΔT|Delta T]] = \\frac{Q}{\\left(c m\\right)}",
-    "fisica_unidades": [
-      "K",
-      "kelvin"
-    ],
-    "fisica_nomes": [
-      "variação da temperatura",
-      "diferença de temperatura"
-    ]
-  },
-  {
-    "id": "phy-seed-0055",
-    "categoria": "6. Calor específico",
-    "tipo": "fill",
-    "pergunta": "🟠 ****Referência — Calor específico aproximado da água líquida****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "referência",
-    "fisica_foco": "c_água",
-    "fisica_formula_latex": "c_{\\mathrm{água}} = [[4184|4184,0]]",
-    "fisica_unidades": [
-      "J/(kg·K)",
-      "J/(kg K)",
-      "J/kgK",
-      "joule por quilograma kelvin"
-    ],
-    "fisica_nomes": [
-      "calor específico da água líquida"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0056",
-    "categoria": "6. Calor específico",
-    "tipo": "fill",
-    "pergunta": "🟠 ****Referência — Calor específico aproximado do gelo****\n****Símbolo/grandeza em foco: c_gelo****\n---\nComplete:\nc_gelo = [[1]]\n---\nUnidade de ****c_gelo****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "referência",
-    "fisica_foco": "c_gelo",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "2100",
-        "2100,0"
-      ],
-      [
-        "J/(kg·K)",
-        "J/(kg K)",
-        "J/kgK",
-        "joule por quilograma kelvin"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "2100",
-          "2100,0"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J/(kg·K)",
-          "J/(kg K)",
-          "J/kgK",
-          "joule por quilograma kelvin"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "c_{\\mathrm{gelo}} = [[2100|2100,0]]",
-    "fisica_unidades": [
-      "J/(kg·K)",
-      "J/(kg K)",
-      "J/kgK",
-      "joule por quilograma kelvin"
-    ],
-    "fisica_nomes": [
-      "calor específico do gelo"
-    ]
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0057",
@@ -10627,7 +10290,7 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "Q",
-    "fisica_formula_latex": "[[Q]] = m \\lambda\n\nTexto: Exemplo: Normalmente representa-se por:\n\nQ_{agua->gelo} = Q_{solidificação}",
+    "fisica_formula_latex": "[[Q_{h,estado~inical->h,estado~final}]] = m_h \\lambda_{h,estado~final}\nou\nm_hL_{h,estado~final} \n\nTexto: Exemplo: Normalmente representa-se por:\n\nQ_{agua->gelo} = Q_{solidificação}\n\nMuitas das vezes não especificam o estado final do calor latente do material, por isso temos de usar o senso comum. Por exemplo, num exercício em que diz que é juntada água com gelo e refere o valor do **calor latente do gelo**, esse valor diz respeito ao do calor latente da [[fusão do gelo]]\n\nSe o enunciado apresenta o valor do calor latente do gelo e pede que calculemos a quantidade de calor necessária para o gelo atingir 0 graus, mesmo que não explicite a importância de considerarmos que o gelo se transforma em água, devemos [[considerar]] na mesma.",
     "fisica_unidades": [
       "J",
       "joule",
@@ -10641,1126 +10304,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0058",
-    "categoria": "6. Calor latente",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Massa que muda de estado****\n****Símbolo/grandeza em foco: m****\n---\nComplete:\nm = [[1]]\n---\nUnidade de ****m****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "m",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "Q/λ",
-        "Q/lambda"
-      ],
-      [
-        "kg",
-        "quilograma",
-        "quilogramas"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "Q/λ",
-          "Q/lambda"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "kg",
-          "quilograma",
-          "quilogramas"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[m]] = \\frac{Q}{\\lambda}",
-    "fisica_unidades": [
-      "kg",
-      "quilograma",
-      "quilogramas"
-    ],
-    "fisica_nomes": [
-      "massa"
-    ]
-  },
-  {
-    "id": "phy-seed-0059",
-    "categoria": "6. Calor latente",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Calor latente específico****\n****Símbolo/grandeza em foco: λ****\n---\nComplete:\nλ = [[1]]\n---\nUnidade de ****λ****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "λ",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "Q/m"
-      ],
-      [
-        "J/kg",
-        "joule por quilograma"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "Q/m"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J/kg",
-          "joule por quilograma"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[λ|lambda]] = \\frac{Q}{m}",
-    "fisica_unidades": [
-      "J/kg",
-      "joule por quilograma"
-    ],
-    "fisica_nomes": [
-      "calor latente específico",
-      "calor latente"
-    ]
-  },
-  {
-    "id": "phy-seed-0060",
-    "categoria": "6. Calor latente",
-    "tipo": "fill",
-    "pergunta": "🟠 ****Referência — Calor latente de fusão do gelo****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "referência",
-    "fisica_foco": "λ_gelo",
-    "fisica_formula_latex": "\\lambda_{\\mathrm{gelo}} = [[3,34×10⁵|3.34e5|3,34e5|334000]]",
-    "fisica_unidades": [
-      "J/kg",
-      "joule por quilograma"
-    ],
-    "fisica_nomes": [
-      "calor latente de fusão do gelo"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0061",
-    "categoria": "6. Calor latente",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Relação energia-potência na fusão****\n****Símbolo/grandeza em foco: mλ****\n---\nComplete:\nmλ = [[1]]\n---\nUnidade de ****mλ****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "mλ",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "qΔt",
-        "q*Delta t",
-        "q Dt"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "qΔt",
-          "q*Delta t",
-          "q Dt"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[mλ|m lambda]] = q\\Delta t",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "quantidade de calor de mudança de estado",
-      "energia de mudança de estado"
-    ]
-  },
-  {
-    "id": "phy-seed-0062",
-    "categoria": "6. Calor latente",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Massa de gelo que derrete****\n****Símbolo/grandeza em foco: m****\n---\nComplete:\nm = [[1]]\n---\nUnidade de ****m****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "m",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "qΔt/λ",
-        "q*Delta t/lambda",
-        "q Dt/lambda"
-      ],
-      [
-        "kg",
-        "quilograma",
-        "quilogramas"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "qΔt/λ",
-          "q*Delta t/lambda",
-          "q Dt/lambda"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "kg",
-          "quilograma",
-          "quilogramas"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[m]] = \\frac{q \\Delta t}{\\lambda}",
-    "fisica_unidades": [
-      "kg",
-      "quilograma",
-      "quilogramas"
-    ],
-    "fisica_nomes": [
-      "massa de gelo que derrete",
-      "massa"
-    ]
-  },
-  {
-    "id": "phy-seed-0063",
-    "categoria": "6. Calor latente",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Tempo necessário para a fusão****\n****Símbolo/grandeza em foco: Δt****\n---\nComplete:\nΔt = [[1]]\n---\nUnidade de ****Δt****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "Δt",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "mλ/q",
-        "m*lambda/q",
-        "m lambda/q"
-      ],
-      [
-        "s",
-        "segundo",
-        "segundos"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "mλ/q",
-          "m*lambda/q",
-          "m lambda/q"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "s",
-          "segundo",
-          "segundos"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[Δt|Delta t]] = \\frac{m \\lambda}{q}",
-    "fisica_unidades": [
-      "s",
-      "segundo",
-      "segundos"
-    ],
-    "fisica_nomes": [
-      "intervalo de tempo",
-      "tempo"
-    ]
-  },
-  {
-    "id": "phy-seed-0064",
-    "categoria": "7. Dilatação térmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Dilatação linear****\n****Símbolo/grandeza em foco: Δl****\n---\nComplete:\nΔl = [[1]]\n---\nUnidade de ****Δl****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "Δl",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "lαΔT",
-        "l*alpha*Delta T",
-        "l alpha DT"
-      ],
-      [
-        "m",
-        "metro",
-        "metros"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "lαΔT",
-          "l*alpha*Delta T",
-          "l alpha DT"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m",
-          "metro",
-          "metros"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[Δl|Delta l]] = l\\alpha\\Delta T",
-    "fisica_unidades": [
-      "m",
-      "metro",
-      "metros"
-    ],
-    "fisica_nomes": [
-      "variação do comprimento",
-      "dilatação linear"
-    ]
-  },
-  {
-    "id": "phy-seed-0065",
-    "categoria": "7. Dilatação térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Comprimento final****\n****Símbolo/grandeza em foco: l_f****\n---\nComplete:\nl_f = [[1]]\n---\nUnidade de ****l_f****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "l_f",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "l_i+Δl",
-        "li+Delta l",
-        "li+Dl"
-      ],
-      [
-        "m",
-        "metro",
-        "metros"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "l_i+Δl",
-          "li+Delta l",
-          "li+Dl"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m",
-          "metro",
-          "metros"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[l_f]] = l_i+\\Delta l",
-    "fisica_unidades": [
-      "m",
-      "metro",
-      "metros"
-    ],
-    "fisica_nomes": [
-      "comprimento final"
-    ]
-  },
-  {
-    "id": "phy-seed-0066",
-    "categoria": "7. Dilatação térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Comprimento final direto****\n****Símbolo/grandeza em foco: l_f****\n---\nComplete:\nl_f = [[1]]\n---\nUnidade de ****l_f****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "l_f",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "l_i(1+αΔT)",
-        "li*(1+alpha*Delta T)",
-        "li(1+alpha DT)"
-      ],
-      [
-        "m",
-        "metro",
-        "metros"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "l_i(1+αΔT)",
-          "li*(1+alpha*Delta T)",
-          "li(1+alpha DT)"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m",
-          "metro",
-          "metros"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[l_f]] = l_i\\left(1+\\alpha\\Delta T\\right)",
-    "fisica_unidades": [
-      "m",
-      "metro",
-      "metros"
-    ],
-    "fisica_nomes": [
-      "comprimento final"
-    ]
-  },
-  {
-    "id": "phy-seed-0067",
-    "categoria": "7. Dilatação térmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Dilatação volumétrica****\n****Símbolo/grandeza em foco: ΔV****\n---\nComplete:\nΔV = [[1]]\n---\nUnidade de ****ΔV****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "original",
-    "fisica_foco": "ΔV",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "VβΔT",
-        "V*beta*Delta T",
-        "V beta DT"
-      ],
-      [
-        "m³",
-        "m3",
-        "metro cubico",
-        "metros cubicos"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "VβΔT",
-          "V*beta*Delta T",
-          "V beta DT"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m³",
-          "m3",
-          "metro cubico",
-          "metros cubicos"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[ΔV|Delta V]] = V\\beta\\Delta T",
-    "fisica_unidades": [
-      "m³",
-      "m3",
-      "metro cubico",
-      "metros cubicos"
-    ],
-    "fisica_nomes": [
-      "variação do volume",
-      "dilatação volumétrica"
-    ]
-  },
-  {
-    "id": "phy-seed-0068",
-    "categoria": "7. Dilatação térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Volume final****\n****Símbolo/grandeza em foco: V_f****\n---\nComplete:\nV_f = [[1]]\n---\nUnidade de ****V_f****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "V_f",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "V_i+ΔV",
-        "Vi+Delta V",
-        "Vi+DV"
-      ],
-      [
-        "m³",
-        "m3",
-        "metro cubico",
-        "metros cubicos"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "V_i+ΔV",
-          "Vi+Delta V",
-          "Vi+DV"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m³",
-          "m3",
-          "metro cubico",
-          "metros cubicos"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[V_f]] = V_i+\\Delta V",
-    "fisica_unidades": [
-      "m³",
-      "m3",
-      "metro cubico",
-      "metros cubicos"
-    ],
-    "fisica_nomes": [
-      "volume final"
-    ]
-  },
-  {
-    "id": "phy-seed-0069",
-    "categoria": "7. Dilatação térmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Volume final direto****\n****Símbolo/grandeza em foco: V_f****\n---\nComplete:\nV_f = [[1]]\n---\nUnidade de ****V_f****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "V_f",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "V_i(1+βΔT)",
-        "Vi*(1+beta*Delta T)",
-        "Vi(1+beta DT)"
-      ],
-      [
-        "m³",
-        "m3",
-        "metro cubico",
-        "metros cubicos"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "V_i(1+βΔT)",
-          "Vi*(1+beta*Delta T)",
-          "Vi(1+beta DT)"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m³",
-          "m3",
-          "metro cubico",
-          "metros cubicos"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[V_f]] = V_i\\left(1+\\beta\\Delta T\\right)",
-    "fisica_unidades": [
-      "m³",
-      "m3",
-      "metro cubico",
-      "metros cubicos"
-    ],
-    "fisica_nomes": [
-      "volume final"
-    ]
-  },
-  {
-    "id": "phy-seed-0070",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "✅ ****Original — Variação da energia interna****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "original",
-    "fisica_foco": "ΔE_int",
-    "fisica_formula_latex": "[[ΔE_int|Delta E_int]] = Q+W",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "variação da energia interna"
-    ],
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0071",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Calor recebido****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "Q",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "ΔE_int−W",
-        "Delta E int-W",
-        "DEint-W"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "ΔE_int−W",
-          "Delta E int-W",
-          "DEint-W"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[Q]] = \\Delta E_{\\mathrm{int}}-W",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "calor recebido pelo sistema",
-      "calor recebido"
-    ]
-  },
-  {
-    "id": "phy-seed-0072",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "🔵 ****Derivada — Trabalho sobre o sistema****\n****Símbolo/grandeza em foco: W****\n---\nComplete:\nW = [[1]]\n---\nUnidade de ****W****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "W",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "ΔE_int−Q",
-        "Delta E int-Q",
-        "DEint-Q"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "ΔE_int−Q",
-          "Delta E int-Q",
-          "DEint-Q"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[W]] = \\Delta E_{\\mathrm{int}}-Q",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "trabalho realizado sobre o sistema",
-      "trabalho sobre o sistema"
-    ]
-  },
-  {
-    "id": "phy-seed-0073",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "± ****Sinais — Sinal do calor recebido****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "sinais",
-    "fisica_foco": "Q",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        ">0",
-        "positivo",
-        "Q>0"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          ">0",
-          "positivo",
-          "Q>0"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "Q = [[>0|positivo|Q>0]]",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "calor recebido pelo sistema",
-      "calor recebido"
-    ]
-  },
-  {
-    "id": "phy-seed-0074",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "± ****Sinais — Sinal do calor perdido****\n****Símbolo/grandeza em foco: Q****\n---\nComplete:\nQ = [[1]]\n---\nUnidade de ****Q****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "sinais",
-    "fisica_foco": "Q",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "<0",
-        "negativo",
-        "Q<0"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "<0",
-          "negativo",
-          "Q<0"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "Q = [[<0|negativo|Q<0]]",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "calor perdido pelo sistema",
-      "calor perdido"
-    ]
-  },
-  {
-    "id": "phy-seed-0075",
-    "categoria": "8. Primeira lei da termodinâmica",
-    "tipo": "fill",
-    "pergunta": "± ****Sinais — Trabalho realizado sobre o sistema****\n****Símbolo/grandeza em foco: W****\n---\nComplete:\nW = [[1]]\n---\nUnidade de ****W****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "sinais",
-    "fisica_foco": "W",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        ">0",
-        "positivo",
-        "W>0"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          ">0",
-          "positivo",
-          "W>0"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "W = [[>0|positivo|W>0]]",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "trabalho realizado sobre o sistema",
-      "trabalho sobre o sistema"
-    ]
-  },
-  {
-    "id": "phy-seed-0077",
-    "categoria": "9. Fórmulas geométricas",
-    "tipo": "fill",
-    "pergunta": "📐 ****Geometria — Área de um retângulo****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "geometria",
-    "fisica_foco": "A",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "L·l",
-        "L*l",
-        "L vezes l"
-      ],
-      [
-        "m²",
-        "m2",
-        "metro quadrado",
-        "metros quadrados"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "L·l",
-          "L*l",
-          "L vezes l"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m²",
-          "m2",
-          "metro quadrado",
-          "metros quadrados"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[A]] = L \\, l",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área do retângulo",
-      "área"
-    ]
-  },
-  {
-    "id": "phy-seed-0078",
-    "categoria": "9. Fórmulas geométricas",
-    "tipo": "fill",
-    "pergunta": "📐 ****Geometria — Área total de um cubo****\n****Símbolo/grandeza em foco: A_total****\n---\nComplete:\nA_total = [[1]]\n---\nUnidade de ****A_total****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "geometria",
-    "fisica_foco": "A_total",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "6L²",
-        "6*L^2",
-        "6 L2"
-      ],
-      [
-        "m²",
-        "m2",
-        "metro quadrado",
-        "metros quadrados"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "6L²",
-          "6*L^2",
-          "6 L2"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m²",
-          "m2",
-          "metro quadrado",
-          "metros quadrados"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[A_total]] = 6 L^{2}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área total do cubo",
-      "área total"
-    ]
-  },
-  {
-    "id": "phy-seed-0079",
-    "categoria": "9. Fórmulas geométricas",
-    "tipo": "fill",
-    "pergunta": "📐 ****Geometria — Área de uma face do cubo****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "geometria",
-    "fisica_foco": "A_face",
-    "fisica_formula_latex": "A_{face} = \\frac{[[A_{\\mathrm{total}}|A_{cubo}|A_{total}]]}{[[6]]}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "Área de uma face do cubo perpendicular ao fluxo de calor",
-      "Área da face de um cubo perpendicular ao fluxo de calor"
-    ],
-    "fisica_exige_nome": true,
-    "fisica_exige_unidade": true,
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0080",
-    "categoria": "9. Fórmulas geométricas",
-    "tipo": "fill",
-    "pergunta": "📐 ****Geometria — Área de um círculo****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "geometria",
-    "fisica_foco": "A",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "πr²",
-        "pi*r^2",
-        "pi r2"
-      ],
-      [
-        "m²",
-        "m2",
-        "metro quadrado",
-        "metros quadrados"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "πr²",
-          "pi*r^2",
-          "pi r2"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m²",
-          "m2",
-          "metro quadrado",
-          "metros quadrados"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[A]] = \\pi r^{2}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área do círculo",
-      "área"
-    ]
-  },
-  {
-    "id": "phy-seed-0081",
-    "categoria": "9. Fórmulas geométricas",
-    "tipo": "fill",
-    "pergunta": "📐 ****Geometria — Área superficial de uma esfera****\n****Símbolo/grandeza em foco: A****\n---\nComplete:\nA = [[1]]\n---\nUnidade de ****A****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "geometria",
-    "fisica_foco": "A",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "4πr²",
-        "4*pi*r^2",
-        "4 pi r2"
-      ],
-      [
-        "m²",
-        "m2",
-        "metro quadrado",
-        "metros quadrados"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "4πr²",
-          "4*pi*r^2",
-          "4 pi r2"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m²",
-          "m2",
-          "metro quadrado",
-          "metros quadrados"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[A]] = 4\\pi r^{2}",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "área superficial da esfera",
-      "área superficial"
-    ]
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0082",
@@ -11785,7 +10330,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0084",
@@ -11808,7 +10354,8 @@
     ],
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0085",
@@ -11857,7 +10404,8 @@
     ],
     "fisica_nomes": [
       "centímetro"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0086",
@@ -11906,299 +10454,8 @@
     ],
     "fisica_nomes": [
       "milímetro"
-    ]
-  },
-  {
-    "id": "phy-seed-0087",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Centímetro quadrado para metro quadrado****\n****Símbolo/grandeza em foco: 1 cm²****\n---\nComplete:\n1 cm² = [[1]]\n---\nUnidade de ****1 cm²****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "1 cm²",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "10⁻⁴",
-        "1e-4",
-        "0.0001",
-        "10^-4"
-      ],
-      [
-        "m²",
-        "m2",
-        "metro quadrado",
-        "metros quadrados"
-      ]
     ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "10⁻⁴",
-          "1e-4",
-          "0.0001",
-          "10^-4"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "m²",
-          "m2",
-          "metro quadrado",
-          "metros quadrados"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "1\\,\\mathrm{cm}^2 = [[10⁻⁴|1e-4|0.0001|10^-4]]",
-    "fisica_unidades": [
-      "m²",
-      "m2",
-      "metro quadrado",
-      "metros quadrados"
-    ],
-    "fisica_nomes": [
-      "centímetro quadrado"
-    ]
-  },
-  {
-    "id": "phy-seed-0088",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Grama para quilograma****\n****Símbolo/grandeza em foco: 1 g****\n---\nComplete:\n1 g = [[1]]\n---\nUnidade de ****1 g****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "1 g",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "0,001",
-        "0.001"
-      ],
-      [
-        "kg",
-        "quilograma"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "0,001",
-          "0.001"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "kg",
-          "quilograma"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "1\\,\\mathrm{g} = [[0,001|0.001]]",
-    "fisica_unidades": [
-      "kg",
-      "quilograma"
-    ],
-    "fisica_nomes": [
-      "grama"
-    ]
-  },
-  {
-    "id": "phy-seed-0089",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Minuto para segundo****\n****Símbolo/grandeza em foco: 1 min****\n---\nComplete:\n1 min = [[1]]\n---\nUnidade de ****1 min****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "1 min",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "60"
-      ],
-      [
-        "s",
-        "segundo",
-        "segundos"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "60"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "s",
-          "segundo",
-          "segundos"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "1\\,\\mathrm{min} = [[60]]",
-    "fisica_unidades": [
-      "s",
-      "segundo",
-      "segundos"
-    ],
-    "fisica_nomes": [
-      "minuto"
-    ]
-  },
-  {
-    "id": "phy-seed-0090",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Hora para segundo****\n****Símbolo/grandeza em foco: 1 h****\n---\nComplete:\n1 h = [[1]]\n---\nUnidade de ****1 h****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "1 h",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "3600"
-      ],
-      [
-        "s",
-        "segundo",
-        "segundos"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "3600"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "s",
-          "segundo",
-          "segundos"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "1\\,\\mathrm{h} = [[3600]]",
-    "fisica_unidades": [
-      "s",
-      "segundo",
-      "segundos"
-    ],
-    "fisica_nomes": [
-      "hora"
-    ]
-  },
-  {
-    "id": "phy-seed-0091",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "���� ****Conversão — Caloria para joule****\n****Símbolo/grandeza em foco: 1 cal****\n---\nComplete:\n1 cal = [[1]]\n---\nUnidade de ****1 cal****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "1 cal",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "4,184",
-        "4.184"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "4,184",
-          "4.184"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "1\\,\\mathrm{cal} = [[4,184|4.184]]",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "caloria"
-    ]
-  },
-  {
-    "id": "phy-seed-0092",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🔁 ****Conversão — Quilocaloria para joule****\n****Símbolo/grandeza em foco: 1 kcal****\n---\nComplete:\n1 kcal = [[1]]\n---\nUnidade de ****1 kcal****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "conversão",
-    "fisica_foco": "1 kcal",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "4184"
-      ],
-      [
-        "J",
-        "joule",
-        "joules"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "4184"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J",
-          "joule",
-          "joules"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "1\\,\\mathrm{kcal} = [[4184]]",
-    "fisica_unidades": [
-      "J",
-      "joule",
-      "joules"
-    ],
-    "fisica_nomes": [
-      "quilocaloria"
-    ]
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0093",
@@ -12245,7 +10502,8 @@
     "fisica_nomes": [
       "watt",
       "unidade de potência"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0095",
@@ -12296,133 +10554,8 @@
     ],
     "fisica_nomes": [
       "constante de Wien"
-    ]
-  },
-  {
-    "id": "phy-seed-0096",
-    "categoria": "10. Conversões e valores",
-    "tipo": "fill",
-    "pergunta": "🟠 ****Referência — Calor latente de fusão do gelo (memorização)****\n****Símbolo/grandeza em foco: λ_gelo****\n---\nComplete:\nλ_gelo = [[1]]\n---\nUnidade de ****λ_gelo****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "referência",
-    "fisica_foco": "λ_gelo",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "3,34×10⁵",
-        "3.34e5",
-        "334000"
-      ],
-      [
-        "J/kg",
-        "joule por quilograma"
-      ]
     ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "3,34×10⁵",
-          "3.34e5",
-          "334000"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "J/kg",
-          "joule por quilograma"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "\\lambda_{\\mathrm{gelo}} = [[3,34×10⁵|3.34e5|334000]]",
-    "fisica_unidades": [
-      "J/kg",
-      "joule por quilograma"
-    ],
-    "fisica_nomes": [
-      "calor latente de fusão do gelo",
-      "calor latente específico do gelo"
-    ]
-  },
-  {
-    "id": "phy-seed-0100",
-    "categoria": "13. Caixa: madeira + poliuretano",
-    "tipo": "fill",
-    "pergunta": "🧱 ****Regime estacionário — Resistência térmica do poliuretano****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "R_p",
-    "fisica_formula_latex": "[[R_p]] = \\frac{\\Delta x_p}{k_p A_{\\mathrm{face}}}",
-    "fisica_unidades": [
-      "K/W",
-      "K por W",
-      "kelvin por watt"
-    ],
-    "fisica_nomes": [
-      "resistência térmica"
-    ],
-    "fisica_exige_nome": true,
-    "fisica_exige_unidade": true,
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "phy-seed-0101",
-    "categoria": "13. Caixa: madeira + poliuretano",
-    "tipo": "fill",
-    "pergunta": "🧱 ****Regime estacionário — Resistência equivalente das duas camadas****\n****Símbolo/grandeza em foco: R_eq****\n---\nComplete:\nR_eq = [[1]]\n---\nUnidade de ****R_eq****: [[2]]",
-    "grupo": "fisica",
-    "fisica_tipo": "regime estacionário",
-    "fisica_foco": "R_eq",
-    "explicacao": "",
-    "imagem": "",
-    "respostas": [
-      [
-        "R_m+R_p",
-        "Rm+Rp",
-        "R m + R p"
-      ],
-      [
-        "K/W",
-        "K por W",
-        "kelvin por watt"
-      ]
-    ],
-    "respostas_multiplas": [],
-    "campos_resposta": [
-      {
-        "modo": "single",
-        "respostas": [
-          "R_m+R_p",
-          "Rm+Rp",
-          "R m + R p"
-        ]
-      },
-      {
-        "modo": "single",
-        "respostas": [
-          "K/W",
-          "K por W",
-          "kelvin por watt"
-        ]
-      }
-    ],
-    "fisica_formula_latex": "[[R_eq]] = R_m+R_p",
-    "fisica_unidades": [
-      "K/W",
-      "K por W",
-      "kelvin por watt"
-    ],
-    "fisica_nomes": [
-      "resistência térmica equivalente",
-      "resistência equivalente"
-    ]
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-seed-0103",
@@ -12445,7 +10578,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-01",
@@ -12470,7 +10604,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-02",
@@ -12493,7 +10628,8 @@
     "fisica_nomes": [
       "temperatura da interface 1",
       "temperatura entre os materiais 1 e 2"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-03",
@@ -12516,7 +10652,8 @@
     "fisica_nomes": [
       "temperatura da interface 2",
       "temperatura entre os materiais 2 e 3"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-04",
@@ -12539,7 +10676,8 @@
     "fisica_nomes": [
       "temperatura da interface 2",
       "temperatura entre os materiais 2 e 3"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-05",
@@ -12562,7 +10700,8 @@
     "fisica_nomes": [
       "temperatura da interface 2",
       "temperatura entre os materiais 2 e 3"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-06",
@@ -12587,7 +10726,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-07",
@@ -12610,7 +10750,8 @@
     "fisica_nomes": [
       "temperatura da interface 1",
       "temperatura entre os materiais 1 e 2"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-08",
@@ -12634,7 +10775,8 @@
     "fisica_nomes": [
       "potência térmica total",
       "fluxo de calor total"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-interface-20261126-09",
@@ -12658,7 +10800,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-ice-20261127-01",
@@ -12684,7 +10827,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-ice-20261127-02",
@@ -12710,7 +10854,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-ice-20261127-03",
@@ -12736,7 +10881,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-area-norm-20261127-01",
@@ -12761,7 +10907,8 @@
       "resistência térmica normalizada pela área",
       "resistência térmica por unidade de área",
       "resistência térmica areica"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-area-norm-20261127-02",
@@ -12786,7 +10933,8 @@
       "resistência térmica normalizada pela área",
       "resistência térmica por unidade de área",
       "resist��ncia térmica areica"
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-area-norm-20261127-05",
@@ -12812,7 +10960,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-gradient-20261127-01",
@@ -12820,45 +10969,11 @@
     "tipo": "fill",
     "pergunta": "Considere uma camada plana de material homogéneo, em regime estacionário unidimensional, com condutividade constante e sem geração interna de calor. Complete a expressão e indique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
     "grupo": "fisica",
-    "fisica_tipo": "derivada",
-    "fisica_foco": "g",
     "explicacao": "O gradiente de temperatura indica a variação da temperatura por unidade de distância. Nesta expressão, g é o módulo do gradiente médio: g = |ΔT|/Δx, com Δx > 0. Para um perfil linear coincide com o módulo do gradiente local. A unidade SI é K/m.",
     "imagem": "",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[g]]=\\frac{\\left|\\Delta T\\right|}{[[Δx|Delta x|\\Delta x]]}",
-    "fisica_unidades": [
-      "K/m",
-      "K·m⁻¹",
-      "K m^-1",
-      "K/m^1",
-      "kelvin por metro",
-      "kelvins por metro"
-    ],
-    "fisica_nomes": [
-      "gradiente de temperatura",
-      "gradiente térmico",
-      "módulo do gradiente de temperatura",
-      "módulo do gradiente térmico",
-      "magnitude do gradiente de temperatura",
-      "módulo do gradiente médio de temperatura"
-    ]
-  },
-  {
-    "id": "phy-gradient-20261127-03",
-    "categoria": "Térmica — Condução térmica",
-    "tipo": "fill",
-    "pergunta": "Considere uma camada plana de material homogéneo, em regime estacionário unidimensional, com condutividade constante e sem geração interna de calor. Complete a expressão e indique uma designação aceite e a unidade SI da grandeza do primeiro membro.",
-    "grupo": "fisica",
     "fisica_tipo": "derivada",
     "fisica_foco": "g",
-    "explicacao": "Da lei de Fourier para condução unidimensional resulta |q| = k A g. Isolando g, obtém-se g = |q|/(kA), com k > 0 e A > 0. A unidade é W/[(W/(m·K))·m²] = K/m. q é a potência térmica, em W, e não a densidade de fluxo térmico.",
-    "imagem": "",
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": [],
-    "fisica_formula_latex": "[[g]]=\\frac{\\left|[[q]]\\right|}{[[k]][[A]]}",
+    "fisica_formula_latex": "Uma vez que o regime é permanente, a temperatura varia [[linearmente]] dentro de cada camada do objeto em estudo. Logo:\n[[g]]=\\frac{\\left|\\Delta T\\right|}{[[Δx|Delta x|\\Delta x]]}",
     "fisica_unidades": [
       "K/m",
       "K·m⁻¹",
@@ -12874,7 +10989,13 @@
       "módulo do gradiente térmico",
       "magnitude do gradiente de temperatura",
       "módulo do gradiente médio de temperatura"
-    ]
+    ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-01",
@@ -12891,7 +11012,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\mathrm{m}^{-1}=\\frac{1}{[[m]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-02",
@@ -12908,7 +11030,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\mathrm{K}^{-1}=\\frac{1}{[[K]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-03",
@@ -12925,7 +11048,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\mathrm{W}\\cdot\\mathrm{m}^{-1}\\cdot\\mathrm{K}^{-1}=\\frac{[[W]]}{[[m]]\\cdot[[K]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-04",
@@ -12942,7 +11066,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\frac{\\mathrm{W}}{\\mathrm{m}\\cdot\\mathrm{K}}=\\mathrm{W}\\cdot\\mathrm{m}^{[[-1]]}\\cdot\\mathrm{K}^{[[-1]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-05",
@@ -12959,7 +11084,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\mathrm{m}^{-2}=\\frac{1}{\\mathrm{m}^{[[2]]}}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-06",
@@ -12976,7 +11102,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\frac{1}{\\mathrm{K}^{4}}=\\mathrm{K}^{[[-4]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-07",
@@ -12993,7 +11120,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\mathrm{J}\\cdot\\mathrm{kg}^{-1}\\cdot\\mathrm{K}^{-1}=\\frac{[[J]]}{[[kg]]\\cdot[[K]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-08",
@@ -13010,7 +11138,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\frac{\\mathrm{W}}{\\mathrm{m}^{2}\\cdot\\mathrm{K}^{4}}=\\mathrm{W}\\cdot\\mathrm{m}^{[[-2]]}\\cdot\\mathrm{K}^{[[-4]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-09",
@@ -13027,7 +11156,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\mathrm{m}^{2}\\cdot\\mathrm{K}\\cdot\\mathrm{W}^{-1}=\\frac{\\mathrm{m}^{2}\\cdot\\mathrm{K}}{[[W]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-10",
@@ -13044,7 +11174,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "x^{3}\\cdot x^{2}=x^{[[5]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-11",
@@ -13061,7 +11192,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\frac{x^{2}}{x^{5}}=x^{[[-3]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-12",
@@ -13078,7 +11210,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\left(x^{2}\\right)^{3}=x^{[[6]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-13",
@@ -13095,7 +11228,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "x^{0}=[[1]]",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-20261127-14",
@@ -13112,7 +11246,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\frac{1}{10^{3}}=10^{[[-3]]}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1795804962141",
@@ -13124,7 +11259,7 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "",
-    "fisica_formula_latex": "podemos~saber~[[\\Delta~t]]~pelo~tamanho~da~aresta~(se~for~de~um~cubo)~ou~por~estar~descrito~no~enunciado",
+    "fisica_formula_latex": "podemos~saber~[[\\Delta_x]]~pelo~tamanho~da~aresta~(se~for~de~um~cubo)~ou~por~estar~descrito~no~enunciado",
     "fisica_unidades": [
       "m",
       "metro"
@@ -13132,9 +11267,12 @@
     "fisica_nomes": [
       "espessura"
     ],
+    "fisica_exige_nome": true,
+    "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-scientific-copper-20261127-01",
@@ -13151,7 +11289,8 @@
     "campos_resposta": [],
     "fisica_formula_latex": "\\begin{aligned}\nR_{\\mathrm{Cu}}&=\\frac{0{,}03}{3609\\times10^{-4}}\\\\[6pt]\n&=\\frac{0{,}03\\times10^{[[0]]}}{3609\\times10^{[[-4]]}}\\\\[6pt]\n&=\\frac{0{,}03}{3609}\\times10^{[[0]][[-]]([[-4]])}\\\\[6pt]\n&=\\frac{0{,}03}{3609}\\times10^{[[4]]}\\\\[6pt]\n&\\approx 8{,}312552\\times10^{[[-6]]}\\times10^{[[4]]}\\\\[6pt]\n&\\approx 8{,}312552\\times10^{[[-6]][[+]][[4]]}\\\\[6pt]\n&\\approx 8{,}312552\\times10^{[[-2]]}\n\\end{aligned}",
     "fisica_unidades": [],
-    "fisica_nomes": []
+    "fisica_nomes": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1795817278232",
@@ -13172,7 +11311,8 @@
     ],
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-exponents-add-sub-20261127-01",
@@ -13191,7 +11331,8 @@
     "fisica_unidades": [],
     "fisica_nomes": [],
     "fisica_exige_nome": false,
-    "fisica_exige_unidade": false
+    "fisica_exige_unidade": false,
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-wall-dimensions-20261128-01",
@@ -13302,7 +11443,8 @@
           "X3"
         ]
       }
-    ]
+    ],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "phy-metric-length-table-20261130-01",
@@ -13558,7 +11700,8 @@
     "fisica_exige_nome": false,
     "fisica_exige_unidade": false,
     "fisica_nomes": [],
-    "fisica_unidades": []
+    "fisica_unidades": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796047077344",
@@ -13577,7 +11720,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796052154834",
@@ -13596,7 +11740,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796056647064",
@@ -13615,7 +11760,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796058690886",
@@ -13634,7 +11780,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796066841704",
@@ -13660,7 +11807,8 @@
     "fisica_exige_unidade": true,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796075704032",
@@ -13679,7 +11827,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796077610874",
@@ -13698,7 +11847,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796079798467",
@@ -13717,7 +11867,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796081524341",
@@ -13736,7 +11887,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796130824931",
@@ -13755,7 +11907,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796131532749",
@@ -13774,7 +11927,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796144686713",
@@ -13793,7 +11947,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796154625072",
@@ -13805,14 +11960,15 @@
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "",
-    "fisica_formula_latex": "**Balanço de energia em regime estacionário**\n\nA temperatura que se pretende manter constante é a do espaço interior (por exemplo, 5 °C), embora os materiais nele contidos possam apresentar temperaturas diferentes (por exemplo, gelo a 0 ºC).\n\nComo $T_{ext}>T_{int}$, o espaço interior [[recebe]] calor através das paredes.\n\nq_{frigorifico} = q_{[[recebido]],frigorifico}\n\nContudo, também pode [[perder]] calor através de um mecanismo de extração de energia térmica, como um sistema de refrigeração.\n\n**1. Regime estacionário do espaço interior**\n\nDesprezando outras fontes e trocas de energia, não existe acumulação de energia térmica no espaço interior quando:\n\nq_{recebido,interior}=[[q_{perdido,interior}]]\n\nConsequentemente, para o mesmo intervalo de tempo:\n\n\\Delta Q_{recebido,interior}=\\Delta Q_{perdido,interior}\n\nTexto: Na primeira imagem anexada, o $\\Delta Q_{perdido,interior}$ = calor que precisa de perder/retirar para ficar a uma temperatura constante e isso inclui o calor perdido pela a água $\\Delta Q_{perdido,água}$, ou seja, o calor retirado à agua para arrefecer de 5 a 0 graus $|Q_{arrefecimento,água}|$ e solidificá-la $|Q_{solidificação,água}|$. Como não recebemos mais nenhuma informação do calor que o frigorifico tem de perder para além do da água, o calor perdido é apenas: \n\n\\boxed{\\Delta Q_{perdido,interior}\n= \\Delta Q_{perdido,água} = |Q_{arrefecimento,água}|+|Q_{solidificação,água}|}\n\n**2. Regime estacionário dos materiais**\n\nO regime estacionário do espaço interior não garante que os materiais nele contidos mantenham também as suas temperaturas constantes. No exemplo do frigorífico, a água não está em [[regime estacionário]].\n\nPara garantir essa condição através do equilíbrio energético, cada material deve encontrar-se, individualmente, em regime [[estacionário|permanente]].\n\nDesprezando outras fontes e trocas de energia, trabalho e mudanças de estado:\n\n[[q_{recebido,material}]]=[[q_{perdido,material}]]",
+    "fisica_formula_latex": "**Balanço de energia em regime estacionário**\n\nA temperatura que se pretende manter constante é a do espaço interior (por exemplo, 5 °C), embora os materiais nele contidos possam apresentar temperaturas diferentes (por exemplo, gelo a 0 ºC).\n\nComo $T_{ext}>T_{int}$, o espaço interior [[recebe]] calor através das paredes.\n\nq_{frigorifico} = q_{[[recebido]],frigorifico}\n\nContudo, também pode [[perder]] calor através de um mecanismo de extração de energia térmica, como um sistema de refrigeração.\n\n**1. Regime estacionário do espaço interior**\n\nDesprezando outras fontes e trocas de energia, não existe acumulação de energia térmica no espaço interior quando:\n\nq_{recebido,interior}=[[q_{perdido,interior}]]\n\nConsequentemente, para o mesmo intervalo de tempo:\n\n\\Delta Q_{recebido,interior}=\\Delta Q_{perdido,interior}\n\nTexto: Na primeira imagem anexada, o $\\Delta Q_{perdido,interior}$ = calor que precisa de perder/retirar para ficar a uma temperatura constante e isso inclui o calor perdido pela a água $\\Delta Q_{perdido,água}$, ou seja, o calor retirado à agua para arrefecer de 5 a 0 graus $|Q_{arrefecimento,água}|$ e solidificá-la $|Q_{solidificação,água}|$. Como não recebemos mais nenhuma informação do calor que o frigorifico tem de perder para além do da água, o calor perdido é apenas: \n\n\\boxed{\\Delta Q_{perdido,interior}\n= \\Delta Q_{perdido,água} = [[somatório do módulo das etapas de calor que é preciso perder]] para~manter~as~condições~que~se~pretendem = |Q_{arrefecimento,água}|+|Q_{solidificação,água}|}\n\n**2. Regime estacionário dos materiais**\n\nO regime estacionário do espaço interior não garante que os materiais nele contidos mantenham também as suas temperaturas constantes. No exemplo do frigorífico, a água não está em [[regime estacionário]].\n\nPara garantir essa condição através do equilíbrio energético, cada material deve encontrar-se, individualmente, em regime [[estacionário|permanente]].\n\nDesprezando outras fontes e trocas de energia, trabalho e mudanças de estado:\n\n[[q_{recebido,material}]]=[[q_{perdido,material}]]",
     "fisica_unidades": [],
     "fisica_nomes": [],
     "fisica_exige_nome": false,
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796163537431",
@@ -13831,7 +11987,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796218726207",
@@ -13850,7 +12007,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796226777896",
@@ -13869,7 +12027,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796235229658",
@@ -13888,45 +12047,28 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796238301674",
     "categoria": "Física — Térmica",
     "tipo": "fill",
-    "pergunta": "{{img:imagens/1796238082776-image.png}}",
+    "pergunta": "{{img:imagens/1796238082776-image.png}}{{img:imagens/1796389398668-image.png}}",
     "grupo": "fisica",
     "explicacao": "",
     "imagem": "",
     "fisica_tipo": "original",
     "fisica_foco": "",
-    "fisica_formula_latex": "**Mecanismos de transferência de calor**\n\nExistem três mecanismos de transferência de calor:\n\n**1. Condução**\n\nO calor é transferido através da interação entre partículas, sem movimento macroscópico do material.\n\nOcorre predominantemente entre dois sólidos em **contacto direto**.\n\nExemplo: um recipiente quente colocado sobre uma superfície de madeira.\n\n**2. Convecção**\n\nO calor é transferido através do **movimento de um fluido**, que pode ser um líquido ou um gás.\n\nExemplo: ar quente a circular no interior de um forno.\n\n**3. Radiação**\n\nA energia é transferida através de **ondas eletromagnéticas**, não necessitando de um meio material para se propagar.\n\nPode, portanto, ocorrer no vácuo/vazio.\n\nExemplos: o Sol a aquecer a Terra e as micro-ondas a aquecer alimentos.\n\n**Identifique os mecanismos de transferência nas seguintes situações:**\n\nDois sólidos em contacto direto: predominantemente [[condução]].\n\nDois sólidos separados pelo vazio: [[radiação]].\n\nDois sólidos separados por uma camada de ar: [[condução]], [[radiação]] e, eventualmente, [[convecção]].\n\nUm sólido em contacto com um fluido em movimento: [[convecção]], podendo também existir radiação.",
+    "fisica_formula_latex": "**Mecanismos de transferência de calor**\n\nExistem três mecanismos de transferência de calor:\n\n**1. Condução**\n\nO calor é transferido através da interação entre partículas, sem movimento macroscópico do material.\n\nOcorre predominantemente entre dois sólidos em **contacto direto**.\n\nExemplo: um recipiente quente colocado sobre uma superfície de madeira.\n\nOutro exemplo **(veja a imagem anexada)**: o ar exterior está a 308 graus Kelvin e o ar interior de uma caixa está a 273.15 graus Kelvin, sabemos ainda que a caixa está revestida por dois materiais, um externo (plástico) e outro interno (esferovite). Quando nos dão apenas a condutividade desses materiais e nos pedem o fluxo de calor através das faces da caixa, temos de assumir que estamos perante uma transferência de calor por [[condutividade]] térmica, não entre o ar externo e o ar interno da caixa, mas uma que parte da superfície externa da camada de plástico que está a [[308]] graus Kelvin até ao interior da caixa que está a [[273.15]] graus Kelvin. \n\n**2. Convecção**\n\nO calor é transferido através do **movimento de um fluido**, que pode ser um líquido ou um gás.\n\nExemplo: ar quente a circular no interior de um forno.\n\n**3. Radiação**\n\nA energia é transferida através de **ondas eletromagnéticas**, não necessitando de um meio material para se propagar.\n\nPode, portanto, ocorrer no vácuo/vazio.\n\nExemplos: o Sol a aquecer a Terra e as micro-ondas a aquecer alimentos.\n\n**Identifique os mecanismos de transferência nas seguintes situações:**\n\nDois sólidos em contacto direto: predominantemente [[condução]].\n\nDois sólidos separados pelo vazio: [[radiação]].\n\nDois sólidos separados por uma camada de ar: [[condução]], [[radiação]] e, eventualmente, [[convecção]].\n\nUm sólido em contacto com um fluido em movimento: [[convecção]], podendo também existir radiação.",
     "fisica_unidades": [],
     "fisica_nomes": [],
     "fisica_exige_nome": false,
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
-  },
-  {
-    "id": "q-1796244453846",
-    "categoria": "Física — Térmica",
-    "tipo": "fill",
-    "pergunta": "****Fórmula de Física****",
-    "grupo": "fisica",
-    "explicacao": "",
-    "imagem": "",
-    "fisica_tipo": "original",
-    "fisica_foco": "",
-    "fisica_formula_latex": "Devemos assumir normalmente que a camada de ar confinada entre dois materiais é atravessada por condução térmica, desprezando a [[convecção]], salvo indicação em contrário. Não basta dar-nos a indicação do coeficiente por [[convecção]] para assumirmos que existe [[convecção]] nessa camada de ar.",
-    "fisica_unidades": [],
-    "fisica_nomes": [],
-    "fisica_exige_nome": false,
-    "fisica_exige_unidade": false,
-    "respostas": [],
-    "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796247839269",
@@ -13945,7 +12087,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796253864039",
@@ -13964,7 +12107,8 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
   },
   {
     "id": "q-1796255029216",
@@ -13983,6 +12127,115 @@
     "fisica_exige_unidade": false,
     "respostas": [],
     "respostas_multiplas": [],
-    "campos_resposta": []
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
+  },
+  {
+    "id": "q-1796315388685",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "{{img:imagens/1796315220830-image.png}}",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "**Equilíbrio térmico**\nTexto:Veja a imagem anexada.\nDurante a transferência de calor:\n\n\\boxed{|\\Delta Q_{[[perdido,barra]]}|=|\\Delta Q_{[[recebido,água]]}|}\n\n\nQuando atingem o equilíbrio térmico:\n\\boxed{T_{[[final,barra]]}=T_{[[final,água]]}}",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
+  },
+  {
+    "id": "q-1796316983971",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "Se o enunciado disser que um dado valor $x_f$ é o coeficiente de transferência de calor, como saberemos se é por convecção, condutividade ou radiação/emissividade?\n\n[[convecção]]:[[h_f]] = x_f~Wm^{-2}K^{-1}  \n[[condutividade]]:[[k_f]] = x_f~Wm^{-1}K^{-1}\n[[emissividade]]:[[ε_f]] = x_f~(não~tem~unidade)",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
+  },
+  {
+    "id": "q-1796338255474",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "Expressão do enunciado\tOperação\nRedução em 30%\t\\(q_f=[[0,70]]q_i\\)\nRedução de 30%\t\\(q_f=[[0,70]]q_i\\)\nRedução para 30% do valor inicial\t\\(q_f=[[0,30]]q_i\\)\nDiminuição em 30%\t\\(q_f=[[0,70]]q_i\\)\n30% inferior ao valor inicial\t\\(q_f=[[0,70]]q_i\\)\n30% superior ao valor inicial\t\\(q_f=[[1,30]]q_i\\)\nAumento de 30%\t\\(q_f=[[1,30]]q_i\\)\nAumento para 130% do valor inicial\t\\(q_f=[[1,30]]q_i\\)\nCorresponde a 30% do valor inicial\t\\(q_f=[[0,30]]q_i\\)\nRepresenta 30% do valor inicial\t\\(q_f=[[0,30]]q_i\\)\n\n\nExpressão do enunciado\tOperação\n35% do calor é transferido por condução\t\\(Q_{cond}=[[0,35]]Q_{total}\\)\nApenas 50% da energia é transformada em calor\t\\(Q_{calor}=[[0,50]]E_{total}\\)\nOs restantes 65%\t\\(Q_{restante}=[[0,65]]Q_{total}\\)\nUm quarto da energia\t\\(Q_{parte}=[[0,25]]Q_{total}\\)\nMetade da energia\t\\(Q_{parte}=[[0,50]]Q_{total}\\)\nDois terços da energia\t\\(\\displaystyle Q_{parte}=\\frac{[[2]]}{[[3]]}Q_{total}\\)",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
+  },
+  {
+    "id": "q-1796410521180",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "Qual a espessura de um material isolante de condutividade térmica 0,036 W/(m °C) que é necessário aplicar à parede no exterior?\n\nAplicar à parede no exterior significa substituir a camada por uma nova ou acrescentar ? [[acrescentar]]",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
+  },
+  {
+    "id": "q-1796413682159",
+    "categoria": "Física — Térmica",
+    "tipo": "fill",
+    "pergunta": "****Fórmula de Física****",
+    "grupo": "fisica",
+    "explicacao": "",
+    "imagem": "",
+    "fisica_tipo": "original",
+    "fisica_foco": "",
+    "fisica_formula_latex": "Imagine que numa alínea de um exercício obteu-se $\\Delta''_x$ e assumiu-se que seria igual a $\\Delta_x$ por $1m^2$ de área.\n\nNuma alínea a seguir, se nos derem a área $= 27m^2$, \n1. continuamos a assumir o valor de $\\Delta''_x$ como valor de $\\Delta_x$ ou \n2. passamos a procurar o $\\Delta_x$ para a nova área? \n\nTexto:1 ou 2? [[1]]",
+    "fisica_unidades": [],
+    "fisica_nomes": [],
+    "fisica_exige_nome": false,
+    "fisica_exige_unidade": false,
+    "respostas": [],
+    "respostas_multiplas": [],
+    "campos_resposta": [],
+    "capitulo": "Folha 5- Transferência de calor"
+  },
+  {
+    "id": "__physics_chapters_catalogue_v1__",
+    "grupo": "__metadata__",
+    "tipo": "metadata",
+    "capitulos": [
+      "Folha 5- Transferência de calor"
+    ]
   }
 ]

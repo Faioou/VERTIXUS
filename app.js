@@ -634,6 +634,7 @@ function physicsCheckFormulaQuestion(i,skip=false){
 
 function togglePhysicsEditor(){
  syncQuestionCategorySuggestions();
+ syncPhysicsEditorChapter();
  const isPhysics=document.getElementById('questionArea')?.value==='fisica';
  const isFill=document.getElementById('type')?.value==='fill';
  document.getElementById('physicsFormulaEditorBlock')?.classList.toggle('hidden',!(isPhysics&&isFill));
@@ -786,6 +787,135 @@ function physicsUnitEditorValues(){
 
 function physicsQuestions(){
  return questions.filter(q=>(q.grupo||'')==='fisica');
+}
+
+// Chapter catalogue: an explicitly reserved metadata record in the existing
+// JSON array. It is never included in the live question bank or training.
+const PHYSICS_CHAPTER_META_ID='__physics_chapters_catalogue_v1__';
+const PHYSICS_DEFAULT_CHAPTER='Folha 5- Transferência de calor';
+let physicsChapterCatalogue=[PHYSICS_DEFAULT_CHAPTER];
+let physicsChapterSelection=new Set();
+let physicsChapterSaving=false;
+let physicsVisibleChapterIds=[];
+function physicsChapterOf(q){return String(q?.capitulo||'').trim();}
+function physicsChapterNames(bank=questions,catalogue=physicsChapterCatalogue){
+ const names=new Set(catalogue.map(x=>String(x).trim()).filter(Boolean));
+ bank.filter(q=>q.grupo==='fisica').forEach(q=>{const name=physicsChapterOf(q);if(name)names.add(name);});
+ return [...names].sort((a,b)=>a.localeCompare(b,'pt',{numeric:true,sensitivity:'base'}));
+}
+function unpackPhysicsChapterCatalogue(raw){
+ const meta=raw.filter(q=>q?.id===PHYSICS_CHAPTER_META_ID&&q.grupo==='__metadata__');
+ const bank=raw.filter(q=>!(q?.id===PHYSICS_CHAPTER_META_ID&&q.grupo==='__metadata__'));
+ physicsChapterCatalogue=physicsChapterNames(bank,[PHYSICS_DEFAULT_CHAPTER,...meta.flatMap(m=>Array.isArray(m.capitulos)?m.capitulos.filter(c=>typeof c==='string'):[])]);
+ return bank;
+}
+function packPhysicsChapterCatalogue(bank,catalogue){
+ return [...bank,{id:PHYSICS_CHAPTER_META_ID,grupo:'__metadata__',tipo:'metadata',capitulos:physicsChapterNames(bank,catalogue)}];
+}
+function physicsChapterFilterValue(q){return physicsChapterOf(q)?'chapter:'+physicsChapterOf(q):'none';}
+function physicsMatchesChapter(q,value){return !value||physicsChapterFilterValue(q)===value;}
+function syncPhysicsChapterSelect(id,first,filter=false){
+ const el=document.getElementById(id);if(!el)return;
+ const old=el.value;
+ const html=`<option value="">${esc(first)}</option>`+(filter?'<option value="none">Sem capítulo</option>':'')+physicsChapterNames().map(c=>`<option value="${esc(filter?'chapter:'+c:c)}">${esc(c)}</option>`).join('');
+ if(el._chapterOptions!==html){el.innerHTML=html;el._chapterOptions=html;el.value=old;}
+}
+function syncPhysicsChapterControls(){
+ syncPhysicsChapterSelect('physicsChapterFilter','Todos os capítulos',true);
+ syncPhysicsChapterSelect('physicsBulkChapter','Escolher capítulo');
+ syncPhysicsChapterSelect('physicsEditorChapter','Selecionar capítulo');
+}
+function syncPhysicsEditorChapter(){
+ const el=document.getElementById('physicsEditorChapter');if(!el)return;
+ const isPhysics=document.getElementById('questionArea')?.value==='fisica';
+ document.getElementById('physicsEditorChapterBlock')?.classList.toggle('hidden',!isPhysics);
+ syncPhysicsChapterControls();
+ const previous=questions.find(q=>String(q.id)===document.getElementById('editId')?.value);
+ const required=isPhysics&&(!previous||previous.grupo!=='fisica'||!!physicsChapterOf(previous));
+ el.required=required;
+ const label=document.getElementById('physicsEditorChapterLabel');if(label)label.textContent=required?'Capítulo (obrigatório)':'Capítulo';
+ const note=document.getElementById('physicsEditorChapterNote');if(note)note.textContent=required?'Escolha um capítulo antes de guardar.':'Pergunta antiga sem capítulo: pode guardá-la assim ou classificá-la agora.';
+}
+function physicsChapterStatus(message,error=false){
+ const el=document.getElementById('physicsChapterStatus');if(el){el.textContent=message;el.style.color=error?'#b91c1c':'';}
+}
+function physicsChapterBusy(){return physicsChapterSaving||questionSaveInFlight||!!document.querySelector('[data-category-saving="1"]');}
+async function createPhysicsChapter(fromEditor=false){
+ if(!IS_ADMIN||physicsChapterBusy())return;
+ const input=document.getElementById('physicsNewChapter');
+ const name=String(fromEditor?(prompt('Nome do novo capítulo:')||''):(input?.value||'')).trim().replace(/\s+/g,' ');
+ if(!name)return;
+ if(name.length>150){const msg='O nome do capítulo não pode exceder 150 caracteres.';if(fromEditor)saveMsg(msg,false);else physicsChapterStatus(msg,true);return;}
+ const existing=physicsChapterNames().find(c=>norm(c)===norm(name));
+ if(existing){syncPhysicsChapterControls();document.getElementById(fromEditor?'physicsEditorChapter':'physicsBulkChapter').value=existing;if(!fromEditor){input.value='';physicsChapterStatus('Capítulo já existente; selecionado.');}return;}
+ physicsChapterSaving=true;syncPhysicsChapterSelectionUI();
+ try{
+   const next=[...physicsChapterCatalogue,name];
+   await persistQuestions(questions,next);
+   physicsChapterCatalogue=next;syncPhysicsChapterControls();
+   document.getElementById(fromEditor?'physicsEditorChapter':'physicsBulkChapter').value=name;
+   if(!fromEditor){input.value='';physicsChapterStatus('Capítulo criado: '+name);}
+   else saveMsg('Capítulo criado: '+name,true);
+ }catch(e){if(fromEditor)saveMsg(e.message,false);else physicsChapterStatus(e.message,true);}
+ finally{physicsChapterSaving=false;syncPhysicsChapterSelectionUI();}
+}
+function physicsChapterCardHTML(q){
+ return `<div class="physics-chapter-card-row">${IS_ADMIN?`<label class="physics-chapter-check"><input type="checkbox" data-physics-chapter-check onchange="togglePhysicsChapterQuestion(this)" aria-label="Selecionar pergunta para associação a capítulo"> Selecionar</label>`:''}<span class="tag physics-chapter-tag" data-physics-chapter-tag>${esc(physicsChapterOf(q)||'Sem capítulo')}</span></div>`;
+}
+function syncPhysicsChapterSelectionUI(){
+ const valid=new Set(physicsQuestions().map(q=>String(q.id)));
+ for(const id of physicsChapterSelection)if(!valid.has(id))physicsChapterSelection.delete(id);
+ const visible=new Set(physicsVisibleChapterIds);
+ const selected=physicsChapterSelection.size;
+ const visibleSelected=[...physicsChapterSelection].filter(id=>visible.has(id)).length;
+ const count=document.getElementById('physicsChapterSelectedCount');if(count)count.textContent=`${selected} selecionada${selected===1?'':'s'}${selected>visibleSelected?` (${selected-visibleSelected} fora do filtro)`:''}`;
+ document.querySelectorAll('#physicsBankList [data-physics-chapter-check]').forEach(el=>{el.checked=physicsChapterSelection.has(el.closest('[data-question-id]').dataset.questionId);el.disabled=physicsChapterSaving;});
+ const all=document.getElementById('physicsSelectAllChapters');if(all){all.textContent=`Selecionar todas (${valid.size})`;all.disabled=physicsChapterSaving||!valid.size;}
+ const results=document.getElementById('physicsSelectVisibleChapters');if(results){results.textContent=`Selecionar resultados (${visible.size})`;results.disabled=physicsChapterSaving||!visible.size;}
+ const clear=document.getElementById('physicsClearChapterSelection');if(clear)clear.disabled=physicsChapterSaving||!selected;
+ const apply=document.getElementById('physicsApplyChapter');if(apply)apply.disabled=physicsChapterSaving||!selected||!document.getElementById('physicsBulkChapter')?.value;
+ ['physicsCreateChapter','physicsNewChapter','physicsBulkChapter','physicsEditorCreateChapter'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=physicsChapterSaving;});
+}
+function togglePhysicsChapterQuestion(el){
+ if(!IS_ADMIN||physicsChapterSaving)return;
+ const id=el.closest('[data-question-id]')?.dataset.questionId;if(!id)return;
+ if(el.checked)physicsChapterSelection.add(id);else physicsChapterSelection.delete(id);
+ syncPhysicsChapterSelectionUI();
+}
+function selectPhysicsChapterQuestions(mode){
+ if(!IS_ADMIN||physicsChapterSaving)return;
+ if(mode==='clear')physicsChapterSelection.clear();
+ else (mode==='all'?physicsQuestions().map(q=>String(q.id)):physicsVisibleChapterIds).forEach(id=>physicsChapterSelection.add(id));
+ syncPhysicsChapterSelectionUI();
+}
+async function applyPhysicsChapterSelection(){
+ if(!IS_ADMIN||physicsChapterBusy())return;
+ const chapter=document.getElementById('physicsBulkChapter')?.value||'';
+ if(!physicsChapterNames().includes(chapter))return;
+ const selected=physicsQuestions().filter(q=>physicsChapterSelection.has(String(q.id)));
+ if(!selected.length)return;
+ const changed=selected.filter(q=>physicsChapterOf(q)!==chapter);
+ if(!changed.length){physicsChapterStatus('As perguntas selecionadas já pertencem a este capítulo.');return;}
+ if(changed.length>1&&!confirm(`Associar ${changed.length} perguntas ao capítulo «${chapter}»? As associações anteriores dessas perguntas serão substituídas.`))return;
+ physicsChapterSaving=true;syncPhysicsChapterSelectionUI();
+ const ids=new Set(changed.map(q=>String(q.id)));
+ const next=questions.map(q=>q.grupo==='fisica'&&ids.has(String(q.id))?{...q,capitulo:chapter}:q);
+ try{
+   await persistQuestions(next);
+   // Only the chapter changed. Retain the already rendered cards and MathJax nodes.
+   const oldById=new Map(changed.map(q=>[String(q.id),q]));
+   const newById=new Map(next.filter(q=>ids.has(String(q.id))).map(q=>[String(q.id),q]));
+   document.querySelectorAll('#physicsBankList [data-question-id]').forEach(card=>{
+     const id=card.dataset.questionId,old=oldById.get(id),updated=newById.get(id);
+     if(old&&updated&&card._bankSignature===JSON.stringify(old)){
+       const badge=card.querySelector('[data-physics-chapter-tag]');
+       if(badge){badge.textContent=chapter;card._bankSignature=JSON.stringify(updated);}
+     }
+   });
+   questions=next;physicsChapterSelection.clear();renderPhysicsBank();
+   physicsChapterStatus(`${changed.length} pergunta${changed.length===1?' associada':'s associadas'} a «${chapter}».`);
+ }catch(e){physicsChapterStatus(e.message||'Não foi possível guardar a associação.',true);}
+ finally{physicsChapterSaving=false;syncPhysicsChapterSelectionUI();}
 }
 
 function physicsCategoryOf(q){return String(q.categoria||'').trim()||'Sem categoria';}
@@ -2347,7 +2477,9 @@ async function fetchQuestions(){
  const url = IS_ADMIN ? '/api/questions' : `data/perguntas.json?v=${Date.now()}`;
  const r=await fetch(url,{cache:'no-store'});
  if(!r.ok)throw new Error('Não foi possível carregar as perguntas.');
- const base=await r.json();
+ const raw=await r.json();
+ if(!Array.isArray(raw))throw new Error('Formato inválido da base de perguntas.');
+ const base=unpackPhysicsChapterCatalogue(raw);
 
  // Primeira instalação da área de croata: só importa a lista inicial se
  // ainda não existir nenhuma pergunta com grupo="croata".
@@ -2431,10 +2563,10 @@ async function fetchQuestions(){
  }else if(!IS_ADMIN && !hadPhysics){mergePhysicsMetricTable(base);}
  return base;
 }
-async function persistQuestions(nextQuestions=questions){
+async function persistQuestions(nextQuestions=questions,chapterCatalogue=physicsChapterCatalogue){
  invalidateAnswerWordVocabulary();
  if(!IS_ADMIN)throw new Error('A edição só está disponível em localhost.');
- const r=await fetch('/api/questions',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(nextQuestions)});
+ const r=await fetch('/api/questions',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(packPhysicsChapterCatalogue(nextQuestions,chapterCatalogue))});
  if(!r.ok)throw new Error('Não foi possível gravar data/perguntas.json.');
 }
 async function loadQuestions(){
@@ -3813,6 +3945,7 @@ function cancelInlineCategoryEdit(id){
 }
 
 async function saveInlineCategoryEdit(id){
+ if(physicsChapterSaving)return;
  if(!IS_ADMIN)return;
 
  const card=document.querySelector(`[data-question-id="${CSS.escape(String(id))}"]`);
@@ -3868,7 +4001,7 @@ function physicsKindLabel(q){
  const k=q.fisica_tipo||'';const map={'original':'✅ Original','derivada':'🔵 Derivada','referência':'🟠 Referência','conversão':'🔁 Conversão','regime estacionário':'🧱 Regime estacionário','geometria':'📐 Geometria','sinais':'± Sinais','matemática':'Matemática'};return map[k]||'⚛️ Física';
 }
 function physicsBankSearchText(q){
- return norm([q.categoria,q.pergunta,answerSummary(q),q.fisica_tipo,q.fisica_formula_latex,q.fisica_foco,...physicsNamesForQuestion(q),...(Array.isArray(q.fisica_unidades)?q.fisica_unidades:[]),q.explicacao].filter(Boolean).join(' '));
+ return norm([q.categoria,q.capitulo,q.pergunta,answerSummary(q),q.fisica_tipo,q.fisica_formula_latex,q.fisica_foco,...physicsNamesForQuestion(q),...(Array.isArray(q.fisica_unidades)?q.fisica_unidades:[]),q.explicacao].filter(Boolean).join(' '));
 }
 function syncQuestionCategorySuggestions(){
  const list=document.getElementById('editorCategorySuggestions');if(!list)return;
@@ -3937,16 +4070,19 @@ function renderVisibleQuestionBank(){
 }
 
 function renderPhysicsBank(){
- const host=document.getElementById('physicsBankList');if(!host)return;syncPhysicsCategoryFilter();
+ const host=document.getElementById('physicsBankList');if(!host)return;syncPhysicsCategoryFilter();syncPhysicsChapterControls();
  const datalist=document.getElementById('physicsBankCategorySuggestions');if(datalist)datalist.innerHTML=physicsCategoryNames().map(c=>`<option value="${esc(c)}"></option>`).join('');
  const s=norm(document.getElementById('physicsSearch')?.value||''),f=document.getElementById('physicsFilter')?.value||'',cat=document.getElementById('physicsCategoryFilter')?.value||'';
- const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||physicsCategoryOf(q)===cat)&&(!s||physicsBankSearchText(q).includes(s)));
+ const chapterFilter=document.getElementById('physicsChapterFilter')?.value||'';
+ const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||physicsCategoryOf(q)===cat)&&physicsMatchesChapter(q,chapterFilter)&&(!s||physicsBankSearchText(q).includes(s)));
+ physicsVisibleChapterIds=list.map(q=>String(q.id));
  const count=document.getElementById('physicsBankCount');if(count)count.textContent=list.length===physicsQuestions().length?String(list.length):`${list.length} de ${physicsQuestions().length}`;
- reconcileQuestionBank(host,list,q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}"><div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,(card,q)=>{if(!q.fisica_formula_latex)return;const el=card.querySelector('[data-physics-formula-id]');if(el)setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));});
+ reconcileQuestionBank(host,list,q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}">${physicsChapterCardHTML(q)}<div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,(card,q)=>{if(!q.fisica_formula_latex)return;const el=card.querySelector('[data-physics-formula-id]');if(el)setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));});
+ syncPhysicsChapterSelectionUI();
 }
 
 function createPhysicsQuestion(){
- questionEditContext=null;document.querySelector('[data-panel="editor"]')?.click();clearEditor(false);document.getElementById('questionArea').value='fisica';document.getElementById('type').value='fill';document.getElementById('category').value=document.getElementById('physicsCategoryFilter')?.value||'Física — Térmica';document.getElementById('editorTitle').textContent='Criar pergunta de Física';toggleFields();togglePhysicsEditor();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
+ questionEditContext=null;document.querySelector('[data-panel="editor"]')?.click();clearEditor(false);document.getElementById('questionArea').value='fisica';document.getElementById('type').value='fill';document.getElementById('category').value=document.getElementById('physicsCategoryFilter')?.value||'Física — Térmica';document.getElementById('editorTitle').textContent='Criar pergunta de Física';toggleFields();togglePhysicsEditor();const chapter=document.getElementById('physicsChapterFilter')?.value||'';if(chapter.startsWith('chapter:'))document.getElementById('physicsEditorChapter').value=chapter.slice(8);updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function renderCroatianBank(){
@@ -4044,6 +4180,7 @@ function renderBank(){
 
 
 async function moveQuestionArea(id,target){
+ if(physicsChapterSaving)return;
  if(!IS_ADMIN)return;
  const q=questions.find(x=>x.id===id);
  if(!q)return;
@@ -4084,7 +4221,7 @@ function editorSecondaryButton(){
  return buttons.find(b=>b.getAttribute('onclick')==='clearEditor()')||buttons.find(b=>/limpar|cancelar/i.test(b.textContent||''));
 }
 function updateEditorSecondaryButton(){const btn=editorSecondaryButton();if(btn)btn.textContent=questionEditContext?'Cancelar edição':'Limpar';}
-function captureQuestionEditContext(questionId){const q=questions.find(x=>String(x.id)===String(questionId));const g=q?.grupo||'teoria';const panel=g==='croata'?'croatianBase':g==='fisica'?'physicsBase':'bank';questionEditContext={id:questionId,panel,search:panel==='croatianBase'?(document.getElementById('croatianSearch')?.value||''):panel==='physicsBase'?(document.getElementById('physicsSearch')?.value||''):(document.getElementById('search')?.value||''),filter:panel==='croatianBase'?(document.getElementById('croatianFilter')?.value||''):panel==='physicsBase'?(document.getElementById('physicsFilter')?.value||''):(document.getElementById('filter')?.value||''),categoryFilter:panel==='physicsBase'?(document.getElementById('physicsCategoryFilter')?.value||''):'',areaFilter:panel==='bank'?(document.getElementById('areaFilter')?.value||''):'',scrollY:window.scrollY};updateEditorSecondaryButton();}
+function captureQuestionEditContext(questionId){const q=questions.find(x=>String(x.id)===String(questionId));const g=q?.grupo||'teoria';const panel=g==='croata'?'croatianBase':g==='fisica'?'physicsBase':'bank';questionEditContext={id:questionId,panel,search:panel==='croatianBase'?(document.getElementById('croatianSearch')?.value||''):panel==='physicsBase'?(document.getElementById('physicsSearch')?.value||''):(document.getElementById('search')?.value||''),filter:panel==='croatianBase'?(document.getElementById('croatianFilter')?.value||''):panel==='physicsBase'?(document.getElementById('physicsFilter')?.value||''):(document.getElementById('filter')?.value||''),categoryFilter:panel==='physicsBase'?(document.getElementById('physicsCategoryFilter')?.value||''):'',chapterFilter:panel==='physicsBase'?(document.getElementById('physicsChapterFilter')?.value||''):'',areaFilter:panel==='bank'?(document.getElementById('areaFilter')?.value||''):'',scrollY:window.scrollY};updateEditorSecondaryButton();}
 function returnToEditedQuestion(questionId,highlight=true){
  const q=questions.find(x=>String(x.id)===String(questionId));
  const ctx=questionEditContext||{id:questionId,panel:'bank'};
@@ -4092,9 +4229,9 @@ function returnToEditedQuestion(questionId,highlight=true){
  const panel=q?(group==='fisica'?'physicsBase':group==='croata'?'croatianBase':'bank'):ctx.panel;
  const samePanel=ctx.panel===panel;
  activateQuestionPanel(panel);
- const ids=panel==='physicsBase'?['physicsSearch','physicsFilter','physicsCategoryFilter']:panel==='croatianBase'?['croatianSearch','croatianFilter']:['search','filter','areaFilter'];
- const keys=panel==='physicsBase'?['search','filter','categoryFilter']:panel==='croatianBase'?['search','filter']:['search','filter','areaFilter'];
- if(panel==='physicsBase')syncPhysicsCategoryFilter();
+ const ids=panel==='physicsBase'?['physicsSearch','physicsFilter','physicsCategoryFilter','physicsChapterFilter']:panel==='croatianBase'?['croatianSearch','croatianFilter']:['search','filter','areaFilter'];
+ const keys=panel==='physicsBase'?['search','filter','categoryFilter','chapterFilter']:panel==='croatianBase'?['search','filter']:['search','filter','areaFilter'];
+ if(panel==='physicsBase'){syncPhysicsCategoryFilter();syncPhysicsChapterControls();}
  ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=samePanel?(ctx[keys[i]]||''):'';});
  // If the edited content no longer matches an old filter, clear only the
  // filters that exclude it, so the user always returns to the saved card.
@@ -4105,6 +4242,7 @@ function returnToEditedQuestion(questionId,highlight=true){
    const type=document.getElementById(ids[1]);if(type?.value&&type.value!==q.tipo)type.value='';
    const extra=ids[2]&&document.getElementById(ids[2]);
    if(extra?.value&&extra.value!==(panel==='physicsBase'?physicsCategoryOf(q):group))extra.value='';
+   const chapter=panel==='physicsBase'?document.getElementById('physicsChapterFilter'):null;if(chapter?.value&&!physicsMatchesChapter(q,chapter.value))chapter.value='';
  }
  if(panel==='physicsBase')renderPhysicsBank();else if(panel==='croatianBase')renderCroatianBank();else renderBank();
  requestAnimationFrame(()=>{
@@ -5786,7 +5924,7 @@ function refreshAfterQuestionSave(previous,next){
 }
 let questionSaveInFlight=false;
 async function saveQuestion(){
- if(!IS_ADMIN||questionSaveInFlight)return;
+ if(!IS_ADMIN||questionSaveInFlight||physicsChapterSaving)return;
  questionSaveInFlight=true;
  const saveButton=document.querySelector('#editor button[onclick="saveQuestion()"]');
  if(saveButton){saveButton.disabled=true;saveButton.textContent='A guardar…';}
@@ -5799,9 +5937,15 @@ async function saveQuestion(){
   if(!pergunta&&physicsFormula)pergunta='****Fórmula de Física****';
   if(!pergunta){saveMsg('Escreva o enunciado.',false);return}
   const id=document.getElementById('editId').value||('q-'+Date.now());
-  const q={id,categoria:document.getElementById('category').value.trim()||'Sem categoria',tipo,pergunta,grupo:area,explicacao:document.getElementById('explanation').value.trim(),imagem:await uploadImageIfNeeded()};
   const previousQuestion=questions.find(x=>x.id===id);
+  const chapter=area==='fisica'?(document.getElementById('physicsEditorChapter')?.value||''):'';
+  if(area==='fisica'){
+    const required=!previousQuestion||previousQuestion.grupo!=='fisica'||!!physicsChapterOf(previousQuestion);
+    if((required&&!chapter)||(chapter&&!physicsChapterNames().includes(chapter))){saveMsg('Selecione um capítulo para a pergunta de Física.',false);document.getElementById('physicsEditorChapter')?.focus();return;}
+  }
+  const q={id,categoria:document.getElementById('category').value.trim()||'Sem categoria',tipo,pergunta,grupo:area,explicacao:document.getElementById('explanation').value.trim(),imagem:await uploadImageIfNeeded()};
   if(q.grupo==='fisica'){
+    if(chapter)q.capitulo=chapter;
     q.fisica_tipo=document.getElementById('physicsKind')?.value||previousQuestion?.fisica_tipo||'derivada';
     q.fisica_foco=document.getElementById('physicsFocus')?.value?.trim()||previousQuestion?.fisica_foco||'';
     if(physicsFormula){
@@ -5869,7 +6013,7 @@ async function saveQuestion(){
 function clearEditor(returnAfterCancel=true){
  const cancelTarget=returnAfterCancel&&questionEditContext?questionEditContext.id:null;
  document.getElementById('editorTitle').textContent='Criar nova pergunta';
- ['editId','category','prompt','explanation','wrongWord','correctWord','physicsFocus','physicsFormulaLatex','physicsUnit','physicsUnitAlternatives'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+ ['editId','category','physicsEditorChapter','prompt','explanation','wrongWord','correctWord','physicsFocus','physicsFormulaLatex','physicsUnit','physicsUnitAlternatives'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
  physicsEditorSetNames([]);physicsEditorUnitTargetId='physicsUnit';
  const pk=document.getElementById('physicsKind');if(pk)pk.value='original';
  physicsSetEditorRequirements(true,true);
@@ -5914,9 +6058,10 @@ function editQuestion(id){
    physicsEditorSetNames(physicsNamesForQuestion(q));physicsEditorUnitTargetId='physicsUnit';
    physicsSetEditorRequirements(physicsRequiresName(q),physicsRequiresUnit(q));
  }
- currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
+ currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();syncPhysicsEditorChapter();document.getElementById('physicsEditorChapter').value=q.grupo==='fisica'?physicsChapterOf(q):'';updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 async function deleteQuestion(id){
+ if(physicsChapterSaving)return;
  if(!confirm('Apagar esta pergunta?'))return;
  questions=questions.filter(q=>q.id!==id);
  masteredQuestionIds.delete(String(id));

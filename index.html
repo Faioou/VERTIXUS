@@ -62,6 +62,19 @@ body.physics-live-lock{overflow:hidden;}
  #physicsLiveWorkspace.physics-live-expanded #physicsFormulaLatex,#physicsLiveWorkspace.physics-live-expanded #physicsFormulaEditorPreview{height:var(--physics-live-height);flex:none;}
 }
 
+/* Capítulos de Física: filtros e operações em grupo, sem alterar a grelha do editor. */
+.physics-chapter-tools{border-top:1px solid #d5dce7;margin-top:16px;padding-top:14px;display:grid;gap:12px;}
+.physics-chapter-tools.hidden,.physics-editor-chapter.hidden{display:none!important;}
+.physics-chapter-tools h3{margin:0;font-size:1rem;}
+.physics-chapter-create,.physics-chapter-assign{display:flex;align-items:end;gap:8px;flex-wrap:wrap;}
+.physics-chapter-create>div,.physics-chapter-assign>div,.physics-editor-chapter .physics-chapter-assign>div{flex:1;min-width:min(230px,100%);}
+.physics-chapter-tools button,.physics-editor-chapter button{width:auto;min-width:0;}
+.physics-chapter-selection{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.physics-chapter-card-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;}
+.physics-chapter-check{display:inline-flex!important;align-items:center;gap:7px;margin:0!important;cursor:pointer;font-size:.86rem;}
+.physics-chapter-check input{width:auto!important;min-width:0!important;margin:0!important;accent-color:#155eef;}
+.physics-chapter-tag{background:#e8f0fc;color:#184a94;overflow-wrap:anywhere;white-space:normal;}
+.physics-editor-chapter{margin:12px 0 16px;}
 </style>
 </head>
 <body>
@@ -369,6 +382,26 @@ body.physics-live-lock{overflow:hidden;}
       <div><label>Pesquisar</label><input id="physicsSearch" oninput="renderPhysicsBank()" placeholder="Ex.: gradiente, Stefan, R_eq, dilatação..."></div>
       <div><label>Tipo de pergunta</label><select id="physicsFilter" onchange="renderPhysicsBank()"><option value="">Todos</option><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Certa/errada + corrigir palavra</option></select></div>
       <div><label>Categoria</label><select id="physicsCategoryFilter" onchange="renderPhysicsBank()"><option value="">Todas</option></select></div>
+      <div><label for="physicsChapterFilter">Capítulo</label><select id="physicsChapterFilter" onchange="renderPhysicsBank()"><option value="">Todos os capítulos</option><option value="none">Sem capítulo</option></select></div>
+    </div>
+    <div class="physics-chapter-tools admin-only">
+      <h3>Gestão de capítulos</h3>
+      <div class="physics-chapter-create">
+        <div><label for="physicsNewChapter">Criar capítulo</label><input id="physicsNewChapter" maxlength="150" placeholder="Ex.: Folha 6- Termodinâmica" onkeydown="if(event.key==='Enter'){event.preventDefault();createPhysicsChapter();}"></div>
+        <button type="button" class="secondary" id="physicsCreateChapter" onclick="createPhysicsChapter()">+ Criar capítulo</button>
+      </div>
+      <div class="physics-chapter-selection">
+        <button type="button" class="secondary" id="physicsSelectVisibleChapters" onclick="selectPhysicsChapterQuestions('visible')">Selecionar resultados</button>
+        <button type="button" class="secondary" id="physicsSelectAllChapters" onclick="selectPhysicsChapterQuestions('all')">Selecionar todas</button>
+        <button type="button" class="secondary" id="physicsClearChapterSelection" onclick="selectPhysicsChapterQuestions('clear')">Limpar seleção</button>
+        <span class="pill" id="physicsChapterSelectedCount">0 selecionadas</span>
+      </div>
+      <div class="physics-chapter-assign">
+        <div><label for="physicsBulkChapter">Associar perguntas selecionadas ao capítulo</label><select id="physicsBulkChapter" onchange="syncPhysicsChapterSelectionUI()"><option value="">Escolher capítulo</option></select></div>
+        <button type="button" class="primary" id="physicsApplyChapter" onclick="applyPhysicsChapterSelection()" disabled>Associar ao capítulo</button>
+      </div>
+      <div class="small">A seleção mantém-se ao alterar os filtros. «Selecionar todas» inclui também perguntas fora dos filtros.</div>
+      <div id="physicsChapterStatus" class="small" role="status" aria-live="polite"></div>
     </div>
   </div>
   <datalist id="physicsBankCategorySuggestions"></datalist>
@@ -383,6 +416,14 @@ body.physics-live-lock{overflow:hidden;}
 <div><label>Categoria</label><input id="category" list="editorCategorySuggestions" placeholder="Escolha uma categoria existente ou escreva uma nova"><datalist id="editorCategorySuggestions"></datalist></div>
 <div><label>Tipo</label><select id="type" onchange="toggleFields()"><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Frase certa/errada + corrigir palavra</option></select></div>
 <div><label>Área de treino</label><select id="questionArea" onchange="togglePhysicsEditor()"><option value="teoria">Teoria / Código da Estrada</option><option value="pratica">Prática de condução</option><option value="croata">🇭🇷 Croata</option><option value="fisica">⚛️ Física</option></select></div>
+</div>
+
+<div id="physicsEditorChapterBlock" class="physics-editor-chapter hidden">
+  <div class="physics-chapter-assign">
+    <div><label id="physicsEditorChapterLabel" for="physicsEditorChapter">Capítulo (obrigatório)</label><select id="physicsEditorChapter"><option value="">Selecionar capítulo</option></select></div>
+    <button type="button" class="secondary" id="physicsEditorCreateChapter" onclick="createPhysicsChapter(true)">+ Criar capítulo</button>
+  </div>
+  <div class="small" id="physicsEditorChapterNote">Escolha um capítulo antes de guardar.</div>
 </div>
 
 <div id="physicsFormulaEditorBlock" class="physics-formula-editor hidden">
@@ -585,6 +626,6 @@ window.MathJax={
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js"></script>
-<script src="app.js?v=20261202-gravacao-rapida-v1"></script>
+<script src="app.js?v=20261204-capitulos-fisica-v1"></script>
 </body>
 </html>
