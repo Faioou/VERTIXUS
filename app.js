@@ -300,7 +300,7 @@ function physicsBoldSpanAt(text,pos){
  while(end>=0){
    if(src[end-1]!=='*'&&src[end+mark.length]!=='*'&&src[end-1]!=='\\'){
      const content=src.slice(pos+mark.length,end);
-     if(content.trim())return {content,end:end+mark.length};
+     if(content.trim())return {content,end:end+mark.length,weight:mark.length===4?800:600};
    }
    end=src.indexOf(mark,end+mark.length);
  }
@@ -342,6 +342,7 @@ function physicsAppendTextLine(row,text){
      if(bold){
        flush();
        const strong=document.createElement('strong');
+       strong.className=bold.weight===800?'question-bold-heavy':'question-bold-soft';
        physicsAppendTextLine(strong,bold.content);
        row.appendChild(strong);pos=bold.end;continue;
      }
@@ -387,6 +388,9 @@ function setPhysicsMath(host,tex){
  host.replaceChildren();
  host.classList.add('physics-mixed-display');
  for(const line of physicsDisplayLines(tex)){
+   if(line.trim()==='---'){const hr=document.createElement('hr');hr.className='physics-question-separator';host.appendChild(hr);continue;}
+   const image=line.trim().match(/^\{\{img:([^}]+)\}\}$/);
+   if(image){const wrap=document.createElement('div');wrap.className='physics-inline-illustration';const img=document.createElement('img');img.src=image[1].trim();img.alt='Imagem do enunciado';img.setAttribute('data-image-zoom','1');img.tabIndex=0;img.setAttribute('role','button');img.title='Ampliar imagem';img.setAttribute('aria-label','Ampliar imagem do enunciado');img.loading='lazy';wrap.appendChild(img);host.appendChild(wrap);continue;}
    if(!line.trim()){
      const space=document.createElement('div');space.className='physics-display-gap';host.appendChild(space);continue;
    }
@@ -709,14 +713,15 @@ function physicsEditorInsert(text){
  const pos=a+text.length;el.focus();el.setSelectionRange(pos,pos);updatePhysicsFormulaEditorPreview();
 }
 
-function physicsEditorWrapBold(){
+function physicsEditorWrapBold(heavy=false){
  const el=document.getElementById('physicsFormulaLatex');if(!el)return;
  const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
  const selected=el.value.slice(a,b)||'texto';
  // Wrap each non-empty line separately, so normal line breaks still work.
- const wrapped=selected.split('\n').map(line=>line.trim()?`**${line}**`:line).join('\n');
+ const mark=heavy?'****':'**';
+ const wrapped=selected.split('\n').map(line=>line.trim()?`${mark}${line}${mark}`:line).join('\n');
  el.setRangeText(wrapped,a,b,'end');el.focus();
- if(!el.value.slice(a,a+wrapped.length).includes('\n'))el.setSelectionRange(a+2,a+wrapped.length-2);
+ if(!el.value.slice(a,a+wrapped.length).includes('\n'))el.setSelectionRange(a+mark.length,a+wrapped.length-mark.length);
  updatePhysicsFormulaEditorPreview();
 }
 
@@ -2770,32 +2775,7 @@ function trainingFieldMarkup(pos,question){
  </span>`;
 }
 
-function formatTableCellContent(raw,fillInputs,question){
- let text=String(raw??'');
- const slots=[];
-
- if(fillInputs){
-   text=text.replace(/\[\[(\d+)\]\]/g,(m,n)=>{
-     const pos=Number(n)-1;
-     const token=`@@TABLE_FILL_${slots.length}@@`;
-     slots.push(trainingFieldMarkup(pos,question));
-     return token;
-   });
- }else{
-   text=text.replace(/\[\[(\d+)\]\]/g,'____');
- }
-
- let h=esc(text);
- h=h.replace(/\*\*\*\*(.+?)\*\*\*\*/g,'<strong>$1</strong>');
- h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
- h=h.replace(/\r?\n/g,'<br>');
-
- slots.forEach((slot,i)=>{
-   h=h.replace(`@@TABLE_FILL_${i}@@`,slot);
- });
-
- return h;
-}
+function formatTableCellContent(raw,fillInputs,question){return formatQuestionText(raw,fillInputs,question);}
 
 function renderQuestionTable(data,fillInputs,question){
  if(!data||!Array.isArray(data.headers)||!Array.isArray(data.rows))return '';
@@ -2851,7 +2831,7 @@ function cloneSelectedEditorTableData(){
    }
 
    if(el.hasAttribute?.('data-editor-bold')){
-     return `****${el.textContent||''}****`;
+     return visualBoldMarkup(el);
    }
 
    if(el.tagName==='BR')return '\n';
@@ -2876,7 +2856,7 @@ function copySelectedEditorTableToClipboard(){
    }
 
    if(el.hasAttribute?.('data-editor-bold')){
-     return `****${el.textContent||''}****`;
+     return visualBoldMarkup(el);
    }
 
    if(el.tagName==='BR')return '\n';
@@ -2887,7 +2867,7 @@ function copySelectedEditorTableToClipboard(){
      else if(child.nodeType===Node.ELEMENT_NODE){
        const childEl=child;
        if(childEl.classList?.contains('fill-slot'))out+='[[]]';
-       else if(childEl.hasAttribute?.('data-editor-bold'))out+=`****${childEl.textContent||''}****`;
+       else if(childEl.hasAttribute?.('data-editor-bold'))out+=visualBoldMarkup(childEl);
        else out+=childEl.textContent||'';
      }
    });
@@ -3079,7 +3059,7 @@ function formatQuestionText(raw, fillInputs=false, question=null){
 
  text=text.replace(/\{\{img:([^}]+)\}\}/gi,(m,src)=>{
    const token=`@@INLINE_IMAGE_${images.length}@@`;
-   images.push(`<span class="question-inline-image"><img src="${esc(String(src||'').trim())}" alt="Imagem do enunciado"></span>`);
+   images.push(`<span class="question-inline-image"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(String(src||'').trim())}" alt="Imagem do enunciado"></span>`);
    return token;
  });
 
@@ -3103,14 +3083,13 @@ function formatQuestionText(raw, fillInputs=false, question=null){
  }
 
  let h=esc(text);
- h=h.replace(/\*\*\*\*(.+?)\*\*\*\*/g,'<strong>$1</strong>');
- h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+ h=h.replace(/(?<!\*)\*\*\*\*(?!\*)([^\r\n]+?)(?<!\*)\*\*\*\*(?!\*)|(?<!\*)\*\*(?!\*)([^*\r\n]+?)\*\*(?!\*)/g,(_,heavy,soft)=>`<strong class="question-bold-${heavy!==undefined?'heavy':'soft'}">${heavy??soft}</strong>`);
  h=h.split(/\r?\n/).map(line=>line.trim()==='---'?'<hr class="question-separator">':line).join('<br>');
 
- slots.forEach((slot,i)=>{h=h.replace(`@@FILL_SLOT_${i}@@`,slot);});
- multiSlots.forEach((slot,i)=>{h=h.replace(`@@MULTI_SLOT_${i}@@`,slot);});
- images.forEach((img,i)=>{h=h.replace(`@@INLINE_IMAGE_${i}@@`,img);});
- tables.forEach((tbl,i)=>{h=h.replace(`@@INLINE_TABLE_${i}@@`,tbl);});
+ slots.forEach((slot,i)=>{h=h.replace(`@@FILL_SLOT_${i}@@`,()=>slot);});
+ multiSlots.forEach((slot,i)=>{h=h.replace(`@@MULTI_SLOT_${i}@@`,()=>slot);});
+ images.forEach((img,i)=>{h=h.replace(`@@INLINE_IMAGE_${i}@@`,()=>img);});
+ tables.forEach((tbl,i)=>{h=h.replace(`@@INLINE_TABLE_${i}@@`,()=>tbl);});
  return h;
 }
 function promptHTML(q){return formatQuestionText(q.pergunta,q.tipo==='fill',q);}
@@ -3207,7 +3186,7 @@ function renderQuiz(){
        <span class="tag">${esc(q.categoria)}</span>
        <span class="pill">Faltam dominar: ${remaining}</span>
      </div>
-     ${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}
+     ${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}
      <div class="q">${promptHTML(q)}</div>
      ${controls}
      <div id="fb${i}" class="feedback"></div>
@@ -4162,7 +4141,7 @@ function renderPhysicsBank(){
  const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||physicsCategoryOf(q)===cat)&&physicsMatchesChapter(q,chapterFilter)&&(!s||cachedBankSearch(q,true).includes(s)));
  physicsVisibleChapterIds=list.map(q=>String(q.id));
  const count=document.getElementById('physicsBankCount');if(count)count.textContent=list.length===physicsQuestions().length?String(list.length):`${list.length} de ${physicsQuestions().length}`;
- reconcileQuestionBank(host,paginateBank(host,list,JSON.stringify([s,f,cat,chapterFilter])),q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}">${physicsChapterCardHTML(q)}<div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,initializeBankMath);
+ reconcileQuestionBank(host,paginateBank(host,list,JSON.stringify([s,f,cat,chapterFilter])),q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}">${physicsChapterCardHTML(q)}<div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`${q.pergunta?`<div class="q physics-prompt">${formatQuestionText(q.pergunta,false)}</div>`:''}<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,initializeBankMath);
  syncPhysicsChapterSelectionUI();
 }
 
@@ -4184,7 +4163,7 @@ function renderCroatianBank(){
      <div><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="tag question-area-tag">Croata</span></div>
      ${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}
    </div>
-   ${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}
+   ${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}
    <div class="q">${formatQuestionText(q.pergunta,false)}</div>
    <div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>
    ${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Explicação:</strong> ${esc(q.explicacao)}</div>`:''}
@@ -4258,7 +4237,7 @@ function renderBank(){
        <button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button>
      </div>`:''}
    </div>
-   ${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}
+   ${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}
    <div class="q">${formatQuestionText(q.pergunta,false)}</div>
    <div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>
    ${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Explicação:</strong> ${esc(q.explicacao)}</div>`:''}
@@ -4333,8 +4312,8 @@ function toggleFields(){
  const help=document.getElementById('fillEditorHelp');
  if(help){
    help.innerHTML=isFill
-     ? 'Escreva normalmente. <strong>[[]]</strong> cria um campo de resposta. Use <strong>****texto****</strong> para negrito e <strong>---</strong> para uma linha horizontal.'
-     : 'Escreva normalmente. Pode misturar texto e imagens livremente. Use <strong>****texto****</strong> para negrito e <strong>---</strong> para uma linha horizontal.';
+     ? 'Escreva normalmente. <strong>[[]]</strong> cria um campo de resposta. Use <code>**texto**</code> para negrito suave, <code>****texto****</code> para negrito pesado e <strong>---</strong> para uma linha horizontal.'
+     : 'Escreva normalmente. Pode misturar texto e imagens livremente. Use <code>**texto**</code> para negrito suave, <code>****texto****</code> para negrito pesado e <strong>---</strong> para uma linha horizontal.';
  }
 
  document.getElementById('choiceFields').classList.toggle('hidden',t!=='choice');
@@ -4814,7 +4793,7 @@ function createEditorImageNode(src=''){
 
  const img=document.createElement('img');
  img.src=src;
- img.alt='Imagem do enunciado';
+ img.alt='Imagem do enunciado';img.setAttribute('data-image-zoom','1');img.tabIndex=0;img.setAttribute('role','button');img.title='Ampliar imagem';img.setAttribute('aria-label','Ampliar imagem do enunciado');
 
  const remove=document.createElement('button');
  remove.type='button';
@@ -4850,6 +4829,7 @@ async function uploadInlineImageFile(file){
  });
  if(!r.ok)throw new Error('Não foi possível guardar a imagem.');
  const data=await r.json();
+ if(typeof data.path!=='string'||!data.path.startsWith('imagens/'))throw new Error('O servidor não confirmou a referência da imagem.');
  return data.path;
 }
 
@@ -4898,7 +4878,8 @@ function insertEditorNodeAtCaret(node){
  }
 
  const range=sel.getRangeAt(0);
- range.deleteContents();
+ // Inserir uma imagem não deve apagar uma seleção de texto.
+ range.collapse(false);
  range.insertNode(node);
 
  // Espaço editável a seguir à imagem para facilitar continuar a escrever.
@@ -4937,12 +4918,18 @@ function removeEditorImage(button){
  updatePromptPreview?.();
 }
 
-function createBoldNode(text=''){
+function createBoldNode(text='',heavy=true){
  const strong=document.createElement('strong');
- strong.className='editor-bold';
- strong.setAttribute('data-editor-bold','1');
+ strong.className='editor-bold '+(heavy?'question-bold-heavy':'question-bold-soft');
+ strong.setAttribute('data-editor-bold',heavy?'4':'2');
  strong.textContent=text;
  return strong;
+}
+
+function visualBoldMarkup(el,content=el.textContent||''){
+ content=content.replace(/\uFEFF/g,'');
+ const mark=el.getAttribute('data-editor-bold')==='2'?'**':'****';
+ return content?mark+content+mark:'';
 }
 
 function createSeparatorNode(){
@@ -4959,7 +4946,7 @@ function createSeparatorNode(){
 function appendVisualInline(container,text,respostas){
  if(!text)return;
 
- const tokenRe=/(\{\{tbl64:([A-Za-z0-9+/=]+)\}\}|\{\{img:([^}]+)\}\}|\[\[\[(\d+)\]\]\]|\[\[(\d+)\]\]|\*\*\*\*(.+?)\*\*\*\*)/g;
+ const tokenRe=/(\{\{tbl64:([A-Za-z0-9+/=]+)\}\}|\{\{img:([^}]+)\}\}|\[\[\[(\d+)\]\]\]|\[\[(\d+)\]\]|(?<!\*)\*\*\*\*(?!\*)([^\r\n]+?)(?<!\*)\*\*\*\*(?!\*)|(?<!\*)\*\*(?!\*)([^*\r\n]+?)\*\*(?!\*))/g;
 
  let last=0,m;
  while((m=tokenRe.exec(text))){
@@ -4994,7 +4981,7 @@ function appendVisualInline(container,text,respostas){
        container.appendChild(createFillSlot(accepted, 'single', []));
      }
    }else{
-     container.appendChild(createBoldNode(m[6]||''));
+     container.appendChild(createBoldNode(m[6]||m[7]||'',m[6]!==undefined));
    }
 
    last=tokenRe.lastIndex;
@@ -5012,6 +4999,7 @@ function loadFillVisualEditor(pergunta='',respostas=[],respostasMultiplas=[],cam
  setTimeout(installFillEditorDeletionUX,0);
 
  const editor=document.getElementById('fillVisualEditor');
+ lastFillEditorRange=null;
  editor.innerHTML='';
 
  const lines=String(pergunta||'').split(/\r?\n/);
@@ -5047,6 +5035,25 @@ function setCaretAfter(node){
  sel.addRange(range);
 }
 
+// Explicit normal-weight caret after a heading: browsers otherwise inherit <strong>.
+function placeNormalAfterBold(bold,newline=false){
+ if(!bold?.isConnected)return false;
+ const editor=fillVisualEditorEl();if(!editor?.contains(bold))return false;
+ const normal=document.createElement('span');normal.setAttribute('data-editor-normal','1');normal.style.fontWeight='400';
+ const text=document.createTextNode('\uFEFF');normal.appendChild(text);
+ if(newline)bold.after(document.createElement('br'),normal);else bold.after(normal);
+ const range=document.createRange();range.setStart(text,1);range.collapse(true);
+ const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);rememberFillEditorRange();return true;
+}
+function visualBoldAtCaret(){
+ const editor=fillVisualEditorEl(),sel=window.getSelection();if(!editor||!sel?.rangeCount||!sel.isCollapsed)return null;
+ const r=sel.getRangeAt(0),n=r.startContainer;if(!editor.contains(n))return null;
+ const el=n.nodeType===Node.ELEMENT_NODE?n:n.parentElement;
+ const bold=el?.closest('[data-editor-bold]');
+ if(bold){const tail=document.createRange();tail.selectNodeContents(bold);tail.setStart(n,r.startOffset);if(!tail.toString())return bold;return null;}
+ if(n.nodeType===Node.ELEMENT_NODE&&r.startOffset>0){const prev=n.childNodes[r.startOffset-1];if(prev?.hasAttribute?.('data-editor-bold'))return prev;}
+ return null;
+}
 function processFillEditorTokens(){
  const editor=document.getElementById('fillVisualEditor');
  if(!editor)return;
@@ -5057,51 +5064,73 @@ function processFillEditorTokens(){
        return NodeFilter.FILTER_REJECT;
      }
      const v=node.nodeValue||'';
-     return ((document.getElementById('type')?.value==='fill'&&v.includes('[[]]'))||/\*\*\*\*.+?\*\*\*\*/.test(v)||v.trim()==='---')
+     return ((document.getElementById('type')?.value==='fill'&&v.includes('[[]]'))||/(?:(?<!\*)\*\*\*\*(?!\*)[^\r\n]+?(?<!\*)\*\*\*\*(?!\*)|(?<!\*)\*\*(?!\*)[^*\r\n]+?\*\*(?!\*))/.test(v)||v.trim()==='---')
        ? NodeFilter.FILTER_ACCEPT
        : NodeFilter.FILTER_REJECT;
    }
  });
  const nodes=[];
  while(walker.nextNode())nodes.push(walker.currentNode);
- let focusInput=null,lastInserted=null;
-
+ const sel=window.getSelection();
+ const active=sel?.rangeCount&&editor.contains(sel.getRangeAt(0).commonAncestorContainer)?sel.getRangeAt(0):null;
+ let startPoint=active?{node:active.startContainer,offset:active.startOffset}:null;
+ let endPoint=active?{node:active.endContainer,offset:active.endOffset}:null;
+ const collapsed=!!active?.collapsed;
+ let changedSelection=false,focusInput=null;
  nodes.forEach(node=>{
-   const value=node.nodeValue||'';
-   if(value.trim()==='---'){
-     const sep=createSeparatorNode();
-     node.replaceWith(sep);
-     lastInserted=sep;
-     return;
-   }
-
-   const tokenRe=/(\[\[\]\]|\*\*\*\*(.+?)\*\*\*\*)/g;
-   let last=0,m,found=false;
-   const frag=document.createDocumentFragment();
-
-   while((m=tokenRe.exec(value))){
-     found=true;
-     if(m.index>last)frag.appendChild(document.createTextNode(value.slice(last,m.index)));
-     if(m[1]==='[[]]' && document.getElementById('type')?.value==='fill'){
-       const slot=createFillSlot('');
-       frag.appendChild(slot);
-       if(!focusInput)focusInput=slot.querySelector('input');
-       lastInserted=slot;
-     }else{
-       const strong=createBoldNode(m[2]||'');
-       frag.appendChild(strong);
-       lastInserted=strong;
+   const value=node.nodeValue||'',parent=node.parentNode;
+   if(!parent)return;
+   const frag=document.createDocumentFragment(),segments=[];
+   const addText=(a,b)=>{if(b<=a)return;const n=document.createTextNode(value.slice(a,b));frag.appendChild(n);segments.push({a,b,n,plain:true});};
+   const addToken=(a,b,n)=>{frag.appendChild(n);segments.push({a,b,n});};
+   const fillAllowed=document.getElementById('type')?.value==='fill';
+   if(value.trim()==='---')addToken(0,value.length,createSeparatorNode());
+   else{
+     const tokenRe=/(\[\[\]\]|(?<!\*)\*\*\*\*(?!\*)([^\r\n]+?)(?<!\*)\*\*\*\*(?!\*)|(?<!\*)\*\*(?!\*)([^*\r\n]+?)\*\*(?!\*))/g;
+     let last=0,m;
+     while((m=tokenRe.exec(value))){
+       if(m[1]==='[[]]'&&!fillAllowed)continue;
+       addText(last,m.index);
+       const n=m[1]==='[[]]'?createFillSlot(''):createBoldNode(m[2]||m[3]||'',m[2]!==undefined);
+       addToken(m.index,tokenRe.lastIndex,n);
+       last=tokenRe.lastIndex;
      }
-     last=tokenRe.lastIndex;
+     if(!segments.length)return;
+     addText(last,value.length);
    }
-
-   if(!found)return;
-   if(last<value.length)frag.appendChild(document.createTextNode(value.slice(last)));
+   function mapPoint(point){
+     if(!point||point.node!==node)return null;
+     changedSelection=true;
+     const offset=point.offset;
+     const seg=segments.find(x=>offset<=x.b)||segments[segments.length-1];
+     if(seg.plain)return {node:seg.n,offset:Math.max(0,offset-seg.a)};
+     if(offset<=seg.a)return {before:seg.n};
+     if(seg.n.hasAttribute('data-editor-bold')&&offset<seg.b){
+       const mark=seg.n.getAttribute('data-editor-bold')==='2'?2:4;
+       return {node:seg.n.firstChild,offset:Math.max(0,Math.min(seg.n.textContent.length,offset-seg.a-mark))};
+     }
+     if(collapsed&&offset===seg.b&&seg.n.classList.contains('fill-slot'))focusInput=seg.n.querySelector('input');
+     // A normal text anchor immediately after a newly completed token avoids
+     // inheriting bold or jumping to another token elsewhere in the editor.
+     if(seg.n.hasAttribute('data-editor-bold')&&collapsed){
+       const normal=document.createElement('span');normal.setAttribute('data-editor-normal','1');normal.style.fontWeight='400';
+       const t=document.createTextNode('\uFEFF');normal.appendChild(t);seg.n.after(normal);return {node:t,offset:1};
+     }
+     return {after:seg.n};
+   }
+   const a=mapPoint(startPoint),b=collapsed&&a?a:mapPoint(endPoint);
+   if(a)startPoint=a;if(b)endPoint=b;
    node.replaceWith(frag);
  });
-
- if(focusInput)setTimeout(()=>focusInput.focus(),0);
- else if(lastInserted)setTimeout(()=>setCaretAfter(lastInserted),0);
+ if(changedSelection&&startPoint&&endPoint){
+   try{
+     const range=document.createRange();
+     function setPoint(which,p){if(p.before)range[which+'Before'](p.before);else if(p.after)range[which+'After'](p.after);else range[which](p.node,p.offset);}
+     setPoint('setStart',startPoint);setPoint('setEnd',endPoint);
+     sel.removeAllRanges();sel.addRange(range);rememberFillEditorRange();
+     if(focusInput&&focusInput.isConnected)focusInput.focus({preventScroll:true});
+   }catch{}
+ }
  updatePromptPreview();
 }
 
@@ -5119,21 +5148,9 @@ function normalizeFillEditorAfterDelete(){
  const editor=fillVisualEditorEl();
  if(!editor)return;
 
- // Remove contentores vazios deixados pelo browser.
- [...editor.querySelectorAll('div,p')].forEach(el=>{
-   if(el.closest('[data-editor-table]'))return;
-   const hasMeaningfulChild=[...el.childNodes].some(n=>{
-     if(n.nodeType===3)return n.textContent.replace(/\u200B/g,'').trim()!=='';
-     if(n.nodeType===1)return !n.matches('br');
-     return false;
-   });
-   if(!hasMeaningfulChild && el!==editor) el.remove();
- });
-
- // Mantém o editor editável quando fica totalmente vazio.
- if(!editor.textContent.replace(/\u200B/g,'').trim() && !editor.querySelector('input,hr,[data-fill-slot],.fill-slot,.fill-answer-slot')){
-   editor.innerHTML='';
- }
+ // Linhas vazias e os nós que contêm o cursor são conteúdo de edição.
+ // Não reconstruir o DOM nem remover parágrafos durante uma eliminação.
+ rememberFillEditorRange();
 }
 
 function selectWholeFillEditor(){
@@ -5161,7 +5178,7 @@ function removeSelectedFillAtomicNodes(){
 
  for(const el of nodes){
    try{
-     if(range.intersectsNode(el)){
+     if(!el.contains(range.startContainer)&&!el.contains(range.endContainer)&&range.intersectsNode(el)){
        el.remove();
        removed=true;
      }
@@ -5266,10 +5283,12 @@ function captureFillEditorState(){
  const editor=fillVisualEditorEl();
  if(!editor)return '';
  const clone=editor.cloneNode(true);
- const liveInputs=[...editor.querySelectorAll('input,textarea')];
- const cloneInputs=[...clone.querySelectorAll('input,textarea')];
- cloneInputs.forEach((el,i)=>{
-   el.setAttribute('value',liveInputs[i]?.value||'');
+ const liveInputs=[...editor.querySelectorAll('input,textarea,select')];
+ const cloneInputs=[...clone.querySelectorAll('input,textarea,select')];
+ cloneInputs.forEach((el,i)=>{const live=liveInputs[i];if(!live)return;
+   if(el.tagName==='TEXTAREA')el.textContent=live.value;
+   else if(el.tagName==='SELECT')[...el.options].forEach((opt,j)=>opt.toggleAttribute('selected',j===live.selectedIndex));
+   else {el.setAttribute('value',live.value||'');if(['checkbox','radio'].includes(el.type))el.toggleAttribute('checked',live.checked);}
  });
  return clone.innerHTML;
 }
@@ -5279,40 +5298,39 @@ function resetFillUndoHistory(){
  fillUndoState.redo=[];
 }
 
+function captureFillUndoSnapshot(){
+ const editor=fillVisualEditorEl(),sel=window.getSelection();
+ const path=node=>{const indexes=[];while(node&&node!==editor){const p=node.parentNode;if(!p)return null;indexes.unshift([...p.childNodes].indexOf(node));node=p;}return node===editor?indexes:null;};
+ const r=sel?.rangeCount?sel.getRangeAt(0):null;
+ const point=(node,offset)=>({path:path(node),offset});
+ return {html:captureFillEditorState(),selection:r&&editor.contains(r.commonAncestorContainer)?[point(r.startContainer,r.startOffset),point(r.endContainer,r.endOffset)]:null};
+}
 function pushFillUndoState(){
  if(fillUndoState.restoring)return;
- const snap=captureFillEditorState();
+ const snap=captureFillUndoSnapshot();
  const last=fillUndoState.undo[fillUndoState.undo.length-1];
- if(last===snap)return;
+ if(last?.html===snap.html){last.selection=snap.selection;return;}
  fillUndoState.undo.push(snap);
  if(fillUndoState.undo.length>fillUndoState.max)fillUndoState.undo.shift();
  fillUndoState.redo=[];
 }
 
-function restoreFillEditorState(html){
- const editor=fillVisualEditorEl();
- if(!editor)return;
+function restoreFillEditorState(snapshot){
+ const editor=fillVisualEditorEl();if(!editor)return;
  fillUndoState.restoring=true;
- editor.innerHTML=html;
+ editor.innerHTML=typeof snapshot==='string'?snapshot:snapshot.html;
  fillUndoState.restoring=false;
- normalizeFillEditorAfterDelete();
- updatePromptPreview?.();
- requestAnimationFrame(()=>{
-   try{
-     editor.focus();
-     const sel=window.getSelection();
-     const r=document.createRange();
-     r.selectNodeContents(editor);
-     r.collapse(false);
-     sel.removeAllRanges();
-     sel.addRange(r);
-   }catch{}
- });
+ editor.focus({preventScroll:true});
+ const sel=window.getSelection(),r=document.createRange();
+ function resolve(p){let n=editor;for(const i of p.path||[]){n=n.childNodes[i];if(!n)throw Error('Posição inválida');}return [n,Math.min(p.offset,n.nodeType===3?n.length:n.childNodes.length)];}
+ try{if(!snapshot.selection)throw Error('Sem posição');r.setStart(...resolve(snapshot.selection[0]));r.setEnd(...resolve(snapshot.selection[1]));}
+ catch{r.selectNodeContents(editor);r.collapse(true);}
+ sel.removeAllRanges();sel.addRange(r);rememberFillEditorRange();updatePromptPreview();
 }
 
 function undoFillEditor(){
  if(!fillUndoState.undo.length)return;
- const current=captureFillEditorState();
+ const current=captureFillUndoSnapshot();
  const prev=fillUndoState.undo.pop();
  fillUndoState.redo.push(current);
  restoreFillEditorState(prev);
@@ -5320,7 +5338,7 @@ function undoFillEditor(){
 
 function redoFillEditor(){
  if(!fillUndoState.redo.length)return;
- const current=captureFillEditorState();
+ const current=captureFillUndoSnapshot();
  const next=fillUndoState.redo.pop();
  fillUndoState.undo.push(current);
  restoreFillEditorState(next);
@@ -5386,7 +5404,7 @@ function installFillEditorDeletionUX(){
 
      const protectedTables=[...editor.querySelectorAll('[data-editor-table]')]
        .filter(tbl=>{
-         try{return range.intersectsNode(tbl)}catch{return false}
+         try{const cell=n=>(n.nodeType===1?n:n.parentElement)?.closest('td,th');const a=cell(range.startContainer),b=cell(range.endContainer);return range.intersectsNode(tbl)&&!(a&&a===b&&tbl.contains(a));}catch{return false}
        });
 
      if(protectedTables.length){
@@ -5407,11 +5425,10 @@ function installFillEditorDeletionUX(){
        range.deleteContents();
      }catch{}
 
+     range.collapse(true);
      sel.removeAllRanges();
-     const end=document.createRange();
-     end.selectNodeContents(editor);
-     end.collapse(false);
-     sel.addRange(end);
+     sel.addRange(range);
+     rememberFillEditorRange();
 
      normalizeFillEditorAfterDelete();
      updatePromptPreview?.();
@@ -5483,7 +5500,7 @@ function installFillEditorDeletionUX(){
    if(e.target && e.target.matches('hr')){
      e.preventDefault();
      pushFillUndoState();
-     e.target.remove();
+     (e.target.closest('[data-editor-separator]')||e.target).remove();
      normalizeFillEditorAfterDelete();
      updatePromptPreview?.();
    }
@@ -5499,9 +5516,11 @@ function serializeFillEditor(){
 
  let counter=0;
  let legacyMultiCounter=0;
-
+ const SEP='\uE000CE_SEPARATOR\uE001';
+ function joinNodes(nodes){let out='';for(const child of nodes){const piece=walk(child);if(child.nodeType===Node.ELEMENT_NODE&&['DIV','P'].includes(child.tagName)&&out&&!out.endsWith('\n'))out+='\n';out+=piece;}return out;}
+ function resolveSeparators(text){const chunks=text.split(SEP);let out=chunks[0];for(let i=1;i<chunks.length;i++){if(out&&!out.endsWith('\n'))out+='\n';out+='---';if(chunks[i]&&!chunks[i].startsWith('\n'))out+='\n';out+=chunks[i];}return out;}
  function walk(node){
-   if(node.nodeType===Node.TEXT_NODE)return node.nodeValue;
+   if(node.nodeType===Node.TEXT_NODE)return node.parentElement?.closest('[data-editor-normal]') ? String(node.nodeValue||'').replace(/\uFEFF/g,'') : node.nodeValue;
    if(node.nodeType!==Node.ELEMENT_NODE)return '';
 
    const el=node;
@@ -5546,8 +5565,10 @@ function serializeFillEditor(){
 
    if(el.hasAttribute?.('data-editor-table')){
      const data=collectEditorTableData(el,walk);
+     for(const row of data.rows)row.cells=row.cells.map(resolveSeparators);
      const encoded=encodeTableData(data);
-     return encoded?`{{tbl64:${encoded}}}`:'';
+     if(!encoded)throw new Error('Não foi possível serializar uma tabela. A gravação foi bloqueada para proteger o conteúdo.');
+     return `{{tbl64:${encoded}}}`;
    }
 
    if(el.hasAttribute?.('data-editor-image')){
@@ -5556,23 +5577,22 @@ function serializeFillEditor(){
        el.querySelector('img')?.getAttribute('src')||
        '';
 
-     return src?`{{img:${src}}}`:'';
+     if(!src)throw new Error('Imagem sem referência. A gravação foi bloqueada.');
+     return `{{img:${src}}}`;
    }
+   if(el.tagName==='IMG'){const src=el.getAttribute('src');if(!src)throw new Error('Imagem sem referência.');return `{{img:${src}}}`;}
 
    if(el.hasAttribute?.('data-editor-bold')){
-     return `****${el.textContent||''}****`;
+     return visualBoldMarkup(el);
    }
 
-   if(el.hasAttribute?.('data-editor-separator')){
-     return '\n---\n';
+   if(el.hasAttribute?.('data-editor-separator')||el.tagName==='HR'){
+     return SEP;
    }
 
    if(el.tagName==='BR')return '\n';
 
-   let out='';
-   el.childNodes.forEach(child=>{
-     out+=walk(child);
-   });
+   let out=joinNodes(el.childNodes);
 
    if((el.tagName==='DIV'||el.tagName==='P')&&!out.endsWith('\n')){
      out+='\n';
@@ -5581,16 +5601,9 @@ function serializeFillEditor(){
    return out;
  }
 
- let pergunta='';
- editor.childNodes.forEach(node=>{
-   pergunta+=walk(node);
- });
-
+ const pergunta=resolveSeparators(joinNodes(editor.childNodes));
  return {
-   pergunta:pergunta
-     .replace(/\n{3,}/g,'\n\n')
-     .replace(/^\n+|\n+$/g,'')
-     .trim(),
+   pergunta:pergunta.replace(/^\n+|\n+$/g,''),
    respostas,
    campos_resposta,
    respostas_multiplas
@@ -5614,7 +5627,7 @@ function updatePromptPreview(){
 
 function visualFragmentToClipboardText(root){
  function walk(node){
-   if(node.nodeType===Node.TEXT_NODE) return node.nodeValue;
+   if(node.nodeType===Node.TEXT_NODE) return node.parentElement?.closest('[data-editor-normal]') ? String(node.nodeValue||'').replace(/\uFEFF/g,'') : node.nodeValue;
    if(node.nodeType!==Node.ELEMENT_NODE && node.nodeType!==Node.DOCUMENT_FRAGMENT_NODE) return '';
 
    if(node.nodeType===Node.ELEMENT_NODE){
@@ -5639,7 +5652,7 @@ function visualFragmentToClipboardText(root){
        return src?`{{img:${src}}}`:'';
      }
      if(el.hasAttribute?.('data-editor-bold')){
-       return `****${el.textContent||''}****`;
+       return visualBoldMarkup(el);
      }
      if(el.hasAttribute?.('data-editor-separator')){
        return '\n---\n';
@@ -5660,7 +5673,7 @@ function clipboardTextToVisualFragment(text){
  const lines=String(text||'').split(/\r?\n/);
 
  function appendInline(line){
-   const tokenRe=/(\{\{tbl64:([A-Za-z0-9+/=]+)\}\}|\{\{img:([^}]+)\}\}|\[\[([\s\S]*?)\]\]|\*\*\*\*([\s\S]+?)\*\*\*\*)/g;
+   const tokenRe=/(\{\{tbl64:([A-Za-z0-9+/=]+)\}\}|\{\{img:([^}]+)\}\}|\[\[([\s\S]*?)\]\]|(?<!\*)\*\*\*\*(?!\*)([^\r\n]+?)(?<!\*)\*\*\*\*(?!\*)|(?<!\*)\*\*(?!\*)([^*\r\n]+?)\*\*(?!\*))/g;
    let last=0,m;
    while((m=tokenRe.exec(line))){
      if(m.index>last) frag.appendChild(document.createTextNode(line.slice(last,m.index)));
@@ -5674,7 +5687,7 @@ function clipboardTextToVisualFragment(text){
        if(document.getElementById('type')?.value==='fill') frag.appendChild(createFillSlot(m[4]));
        else frag.appendChild(document.createTextNode(`[[${m[4]}]]`));
      }else{
-       frag.appendChild(createBoldNode(m[5]||''));
+       frag.appendChild(createBoldNode(m[5]||m[6]||'',m[5]!==undefined));
      }
      last=tokenRe.lastIndex;
    }
@@ -5857,14 +5870,41 @@ if(fillEditor){
      addFillAlternative(e.target.closest('.fill-slot'),'');
      return;
    }
-   if(e.key==='Enter')setTimeout(processFillEditorTokens,0);
- });
- fillEditor.addEventListener('keyup',e=>{
-   if(!e.ctrlKey&&!e.metaKey&&!e.altKey)processFillEditorTokens();
+   if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+     const bold=visualBoldAtCaret();if(bold){e.preventDefault();pushFillUndoState();placeNormalAfterBold(bold,true);updatePromptPreview();return;}
+   }
  });
 }
 
 
+const normalTextBtn=document.getElementById('visualNormalTextBtn');
+// A barra pertence exclusivamente ao enunciado multimédia, não ao textarea LaTeX.
+normalTextBtn?.addEventListener('pointerdown',()=>rememberFillEditorRange());
+normalTextBtn?.addEventListener('mousedown',e=>{rememberFillEditorRange();e.preventDefault();});
+normalTextBtn?.addEventListener('click',()=>{
+ const editor=fillVisualEditorEl();if(!editor)return;
+ const sel=window.getSelection();if(!sel)return;
+ const active=sel.rangeCount?sel.getRangeAt(0):null;
+ const saved=lastFillEditorRange;
+ const usable=r=>r&&editor.contains(r.startContainer)&&editor.contains(r.endContainer);
+ let r=usable(active)?active.cloneRange():usable(saved)?saved.cloneRange():null;
+ // Não inserir nada dentro dos controlos de resposta ou imagens/tabelas atómicas.
+ if(r){const n=r.endContainer,el=n.nodeType===Node.ELEMENT_NODE?n:n.parentElement;if(el?.closest('.fill-slot,[data-multi-slot],[data-editor-image],[data-editor-separator],.editor-table-controls'))r=null;}
+ editor.focus({preventScroll:true});
+ if(!r){r=document.createRange();r.selectNodeContents(editor);}
+ r.collapse(false);sel.removeAllRanges();sel.addRange(r);
+ const n=r.startContainer,el=n.nodeType===Node.ELEMENT_NODE?n:n.parentElement;
+ const bold=el?.closest('[data-editor-bold]')||visualBoldAtCaret();
+ if(bold){
+   pushFillUndoState();
+   if(bold.contains(r.startContainer)){
+     const tail=document.createRange();tail.selectNodeContents(bold);tail.setStart(r.startContainer,r.startOffset);
+     if(tail.toString()){const suffix=createBoldNode('',bold.getAttribute('data-editor-bold')!=='2');suffix.appendChild(tail.extractContents());bold.after(suffix);}
+   }
+   placeNormalAfterBold(bold,false);updatePromptPreview();
+ }
+ else rememberFillEditorRange();
+});
 const openTableBuilderBtn=document.getElementById('openTableBuilderBtn');
 const tableBuilder=document.getElementById('tableBuilder');
 const confirmInsertTableBtn=document.getElementById('confirmInsertTableBtn');
@@ -5936,7 +5976,7 @@ document.getElementById('imageFile').addEventListener('change',e=>{
  r.onload=()=>{
    if(document.getElementById('imageFile').files[0]!==f)return;
    currentImage=r.result;
-   document.getElementById('preview').innerHTML=`<img src="${currentImage}">`;
+   document.getElementById('preview').innerHTML=`<img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${currentImage}">`;
    updateGeneralImageRemoveButton();
  };
  r.onerror=()=>saveMsg('Não foi possível ler a imagem selecionada.',false);
@@ -5963,7 +6003,7 @@ document.getElementById('removeGeneralImageBtn')?.addEventListener('click',remov
 
 
 function saveMsg(msg,ok){const e=document.getElementById('saveMessage');e.className='feedback '+(ok?'ok':'bad');e.textContent=msg}
-async function uploadImageIfNeeded(){if(!currentImage||!currentImage.startsWith('data:'))return currentImage;const file=document.getElementById('imageFile').files[0],filename=file?.name||'imagem.png';const r=await fetch('/api/upload-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename,dataUrl:currentImage})});if(!r.ok)throw new Error('Não foi possível guardar a imagem.');return (await r.json()).path}
+async function uploadImageIfNeeded(){if(!currentImage||!currentImage.startsWith('data:'))return currentImage;const file=document.getElementById('imageFile').files[0],filename=file?.name||'imagem.png';const r=await fetch('/api/upload-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename,dataUrl:currentImage})});if(!r.ok)throw new Error('Não foi possível guardar a imagem.');const data=await r.json();if(typeof data.path!=='string'||!data.path.startsWith('imagens/'))throw new Error('O servidor não confirmou a referência da imagem.');return data.path}
 // Save uses the already loaded question collection. Refresh affected queues from
 // their persisted ID-based progress, without a second HTTP GET or bank rebuild.
 function refreshAfterQuestionSave(previous,next){
@@ -6007,13 +6047,20 @@ async function saveQuestion(){
  try{
   if(!IS_ADMIN)return;const tipo=document.getElementById('type').value;let pergunta='',fillData=null;
   const area=document.getElementById('questionArea')?.value||'teoria';
-  const physicsFormula=(area==='fisica'&&tipo==='fill')?(document.getElementById('physicsFormulaLatex')?.value||'').trim():'';
-  fillData=serializeFillEditor();
-  pergunta=fillData.pergunta.trim();
-  if(!pergunta&&physicsFormula)pergunta='****Fórmula de Física****';
-  if(!pergunta){saveMsg('Escreva o enunciado.',false);return}
+  const rawPhysicsFormula=(document.getElementById('physicsFormulaLatex')?.value||'');
+  const physicsFormula=(area==='fisica'&&tipo==='fill'&&rawPhysicsFormula.trim())?rawPhysicsFormula:'';
+  // Capture the complete editor BEFORE validation, upload or normalization.
   const id=document.getElementById('editId').value||(newQuestionId??=freshRecordId('q'));
   const previousQuestion=questions.find(x=>x.id===id);
+  await saveQuestionEditorDraft('tentativa',true);
+  fillData=serializeFillEditor();
+  pergunta=fillData.pergunta;
+  if(rawPhysicsFormula.trim()&&!physicsFormula){saveMsg('Existe conteúdo no editor LaTeX. Volte à área Física / Preencher espaços para o conservar, ou remova-o explicitamente antes de alterar o tipo de pergunta. O rascunho foi conservado.',false);return;}
+  if(tipo!=='fill'&&((fillData.campos_resposta||[]).length||(fillData.respostas_multiplas||[]).length)){saveMsg('O enunciado contém campos de preenchimento. Escolha Preencher espaços ou remova esses campos explicitamente. O rascunho foi conservado.',false);return;}
+  const legacyFormulaFields=!!(previousQuestion?.fisica_formula_latex&&JSON.stringify(previousQuestion.campos_resposta||[])===JSON.stringify(fillData.campos_resposta||[])&&JSON.stringify(previousQuestion.respostas_multiplas||[])===JSON.stringify(fillData.respostas_multiplas||[]));
+  if(physicsFormula&&!legacyFormulaFields&&((fillData.campos_resposta||[]).length||(fillData.respostas_multiplas||[]).length)){saveMsg('Há campos de resposta no enunciado visual e no LaTeX. Para não perder respostas, coloque todos os campos num único dos dois editores. O rascunho foi conservado.',false);return;}
+  if(!pergunta.trim()&&physicsFormula)pergunta='****Fórmula de Física****';
+  if(!pergunta.trim()){saveMsg('Escreva o enunciado.',false);return}
   const chapter=area==='fisica'?(document.getElementById('physicsEditorChapter')?.value||''):'';
   if(area==='fisica'){
     const required=!previousQuestion||previousQuestion.grupo!=='fisica'||!!physicsChapterOf(previousQuestion);
@@ -6049,7 +6096,8 @@ async function saveQuestion(){
 
     if(q.grupo==='fisica'&&q.fisica_formula_latex){
       // A fórmula visual e a unidade são os campos de resposta desta pergunta.
-      q.respostas=[];q.respostas_multiplas=[];q.campos_resposta=[];
+      // Preserve already existing legacy fields; never silently erase them.
+      if(!legacyFormulaFields){q.respostas=[];q.respostas_multiplas=[];q.campos_resposta=[];}
     }else if(!q.campos_resposta.length){
       saveMsg('Crie pelo menos um campo [[]] no enunciado.',false);
       return;
@@ -6080,6 +6128,8 @@ async function saveQuestion(){
   await persistQuestions(next);
   clearPendingQuestion(q.id);
   questions=next;
+  // Retain a recoverable editor snapshot even after confirmed saves.
+  try{await saveQuestionEditorDraft('guardada',true);}catch(e){console.warn('Cópia local pós-gravação:',e);}
   // The server has acknowledged the write; preserve the saved data even if a UI refresh fails.
   try{
     refreshAfterQuestionSave(previousQuestion,q);
@@ -6091,6 +6141,7 @@ async function saveQuestion(){
 }
 function clearEditor(returnAfterCancel=true){
  if(returnAfterCancel&&(questionSaveInFlight||inlineImageUploads||generalImageReads))return;
+ if(!questionSaveInFlight)preserveEditorBeforeSwitch();
  newQuestionId=null;
  const cancelTarget=returnAfterCancel&&questionEditContext?questionEditContext.id:null;
  document.getElementById('editorTitle').textContent='Criar nova pergunta';
@@ -6101,6 +6152,7 @@ function clearEditor(returnAfterCancel=true){
  document.getElementById('type').value='fill';
  document.getElementById('questionArea').value='teoria';document.getElementById('choiceCount').value='4';document.getElementById('statementCorrect').value='false';document.getElementById('imageFile').value='';document.getElementById('preview').innerHTML='';document.getElementById('fillVisualEditor').innerHTML='';resetFillUndoHistory();lastFillEditorRange=null;clearSelectedEditorTable();copiedEditorTableData=null;currentImage='';updateGeneralImageRemoveButton();renderChoiceEditor([],0);toggleFields();const msg=document.getElementById('saveMessage');if(msg)msg.className='feedback';updatePromptPreview();
  if(cancelTarget)returnToEditedQuestion(cancelTarget,false);else if(returnAfterCancel){questionEditContext=null;updateEditorSecondaryButton()}
+ resetQuestionDraftBaseline();
 }
 
 function repairAnswerFieldMetadata(q){
@@ -6128,12 +6180,13 @@ function editQuestion(id){
  const q=repairAnswerFieldMetadata(questions.find(x=>x.id===id));if(!q)return;loadQuestionIntoEditor(q,true);
 }
 function loadQuestionIntoEditor(q,existing){
+ preserveEditorBeforeSwitch();
  if(existing)captureQuestionEditContext(q.id);else questionEditContext=null;
  document.querySelector('[data-panel="editor"]').click();document.getElementById('editorTitle').textContent='Editar pergunta';document.getElementById('editId').value=q.id;document.getElementById('category').value=q.categoria||'';document.getElementById('type').value=q.tipo;
  document.getElementById('questionArea').value=q.grupo||'teoria';document.getElementById('explanation').value=q.explicacao||'';
  document.getElementById('prompt').value='';
- if(q.grupo==='fisica'&&q.fisica_formula_latex)loadFillVisualEditor(physicsCleanLegacyPromptText(q),[],[],[]);
- else loadFillVisualEditor(q.pergunta||'',q.respostas||[],q.respostas_multiplas||[],q.campos_resposta||[]);
+ if(q.grupo!=='fisica'){for(const id of ['physicsFormulaLatex','physicsFocus','physicsUnit','physicsUnitAlternatives']){const el=document.getElementById(id);if(el)el.value='';}physicsEditorSetNames([]);}
+ loadFillVisualEditor(q.pergunta||'',q.respostas||[],q.respostas_multiplas||[],q.campos_resposta||[]);
  if(q.tipo==='choice'){const count=Math.max(2,Math.min(8,(q.opcoes||[]).length||4));document.getElementById('choiceCount').value=String(count);renderChoiceEditor(q.opcoes||[],q.resposta_correta||0)}
  if(q.tipo==='correct'){document.getElementById('statementCorrect').value=String(!!q.frase_correta);document.getElementById('wrongWord').value=q.palavra_errada||'';document.getElementById('correctWord').value=q.palavra_correta||''}
  if(q.grupo==='fisica'){
@@ -6144,7 +6197,7 @@ function loadQuestionIntoEditor(q,existing){
    physicsEditorSetNames(physicsNamesForQuestion(q));physicsEditorUnitTargetId='physicsUnit';
    physicsSetEditorRequirements(physicsRequiresName(q),physicsRequiresUnit(q));
  }
- currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();syncPhysicsEditorChapter();document.getElementById('physicsEditorChapter').value=q.grupo==='fisica'?physicsChapterOf(q):'';updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
+ currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();syncPhysicsEditorChapter();document.getElementById('physicsEditorChapter').value=q.grupo==='fisica'?physicsChapterOf(q):'';updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});resetQuestionDraftBaseline();
 }
 async function deleteQuestion(id){
  if(!IS_ADMIN||questionWriteBusy())return;
@@ -6199,7 +6252,7 @@ function renderCategoryGameQuiz(){
         <span class="tag">${esc(q.categoria)}</span>
         <span class="pill">Faltam dominar: ${remaining}</span>
       </div>
-      ${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}
+      ${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}
       <div class="q">${promptHTML(q)}</div>
       ${controls}
       <div id="cfb${i}" class="feedback"></div>
@@ -6547,7 +6600,7 @@ function renderPhysicsQuiz(){
  if(q.tipo==='correct')controls=`<div id="phyn${i}" class="actions"><button class="secondary" onclick="physicsCorrectStep(${i},true,this)">Sim, está certa</button><button class="secondary" onclick="physicsCorrectStep(${i},false,this)">Não, está errada</button></div><div id="phfix${i}" class="ans hidden">Altere <strong>${esc(q.palavra_errada||'')}</strong> para <input id="phfixInput${i}" class="blank" value="${esc(q.palavra_errada||'')}"><button class="primary" onclick="physicsFinishCorrection(${i})">Validar</button></div>`;
  const remaining=physicsTrainingPool().length-physicsCorrect;
  const prompt=hasFormula?physicsCleanLegacyPrompt(q):promptHTML(q);
- document.getElementById('physicsQuiz').innerHTML=`<div class="card physics-question-card" id="phq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><div><span class="tag">⚛️ ${esc(q.categoria||'Física')}</span><span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}${prompt?`<div class="q physics-prompt">${prompt}</div>`:''}${controls}<div id="phfb${i}" class="feedback"></div><div id="phnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextPhysicsQuestion()">Próxima pergunta →</button></div></div>`;
+ document.getElementById('physicsQuiz').innerHTML=`<div class="card physics-question-card" id="phq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><div><span class="tag">⚛️ ${esc(q.categoria||'Física')}</span><span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}${prompt?`<div class="q physics-prompt">${prompt}</div>`:''}${controls}<div id="phfb${i}" class="feedback"></div><div id="phnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextPhysicsQuestion()">Próxima pergunta →</button></div></div>`;
  if(hasFormula){physicsRenderCurrentFormula();setTimeout(()=>{const input=document.querySelector('#phq'+i+' [data-physics-name-input]');if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();physicsSubmitName(i);}});}},0);return;}
  setTimeout(()=>{const card=document.getElementById('phq'+i);physicsBindNormalFill(card,i);physicsBindSetFields(card,i);bindAdditionalLegacyFields(card,i,registerPhysicsAttempt,physicsFeedback,physicsMaybeFinishFill);},0);
 }
@@ -6560,7 +6613,7 @@ function physicsCleanLegacyPromptText(q){
    const instruction=physicsRequiresName(q)?'Indique uma designação aceite da grandeza do primeiro membro.':physicsRequiresUnit(q)?'Indique a unidade SI da grandeza do primeiro membro.':'';
    text=text.replace(/Indique uma designação aceite e a unidade SI da grandeza do primeiro membro\./g,instruction);
  }
- text=text.split('---')[0].trim();
+ // Separators are content, never a truncation delimiter.
  return text.split(/\r?\n/).filter(line=>!/^\s*\**\s*(?:Símbolo\s*\/\s*grandeza|Grandeza\s*\/\s*elemento) em foco\s*:/i.test(line)).join('\n').trim();
 }
 function physicsCleanLegacyPrompt(q){
@@ -6589,7 +6642,7 @@ function physicsCleanLegacyPrompt(q){
    };
    return context[id]?esc(context[id]):'';
  }
- const text=physicsCleanLegacyPromptText(q);
+ const text=String(q.pergunta||'');
  return text?formatQuestionText(text,false):'';
 }
 
@@ -6694,7 +6747,7 @@ function renderCroatianQuiz(){
  }else currentCroatianChoiceOrder=[];
  if(q.tipo==='correct')controls=`<div id="hryn${i}" class="actions"><button class="secondary" onclick="croatianCorrectStep(${i},true,this)">Sim, está certa</button><button class="secondary" onclick="croatianCorrectStep(${i},false,this)">Não, está errada</button></div><div id="hrfix${i}" class="ans hidden">Altere <strong>${esc(q.palavra_errada||'')}</strong> para <input id="hrfixInput${i}" class="blank" value="${esc(q.palavra_errada||'')}"><button class="primary" onclick="croatianFinishCorrection(${i})">Validar</button></div>`;
  const remaining=croatianQuestions().length-croatianCorrect;
- document.getElementById('croatianQuiz').innerHTML=`<div class="card" id="hrq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}<div class="q">${promptHTML(q)}</div>${controls}<div id="hrfb${i}" class="feedback"></div><div id="hrnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextCroatianQuestion()">Próxima pergunta →</button></div></div>`;
+ document.getElementById('croatianQuiz').innerHTML=`<div class="card" id="hrq${i}" data-done="0"><div class="toolbar" style="margin-bottom:10px"><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="pill">Faltam dominar: ${remaining}</span></div>${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}<div class="q">${promptHTML(q)}</div>${controls}<div id="hrfb${i}" class="feedback"></div><div id="hrnext${i}" class="actions hidden" style="margin-top:12px"><button class="primary" onclick="nextCroatianQuestion()">Próxima pergunta →</button></div></div>`;
  setTimeout(()=>{
    const card=document.getElementById('hrq'+i);
    croatianBindNormalFill(card,i);
@@ -6881,7 +6934,7 @@ function renderPracticeQuiz(){
        <span class="tag">${esc(q.categoria)}</span>
        <span class="pill">Faltam dominar: ${remaining}</span>
      </div>
-     ${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}
+     ${q.imagem?`<div class="img"><img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${esc(q.imagem)}" alt="Imagem da questão"></div>`:''}
      <div class="q">${promptHTML(q)}</div>
      ${controls}
      <div id="pfb${i}" class="feedback"></div>
@@ -7404,3 +7457,166 @@ document.addEventListener('keydown',e=>{
 installPhysicsLiveEditor();
 
 window.addEventListener('beforeunload',event=>{if(questionSaveInFlight||expressionSaveInFlight||durableStores.questions.busy||durableStores.expressions.busy||inlineImageUploads||generalImageReads){event.preventDefault();event.returnValue='';}});
+
+
+// Rascunhos do editor: independentes da base de perguntas, persistentes no navegador.
+// Guardar o DOM editável e os valores dos controlos, não a pré-visualização.
+const QUESTION_DRAFT_DB='codigoEstrada.editorDrafts.v1';
+const QUESTION_DRAFT_FALLBACK='codigoEstrada.editorDraftFallback.v1';
+const QUESTION_DRAFT_FIELDS=['editId','category','type','questionArea','physicsEditorChapter','explanation','physicsKind','physicsFocus','physicsFormulaLatex','physicsUnit','physicsUnitAlternatives','physicsRequireName','physicsRequireUnit','physicsEditorNameInput','choiceCount','choiceAnswer','statementCorrect','wrongWord','correctWord'];
+let questionDraftDbPromise=null,questionDraftBaseline=null,questionDraftId=null,questionDraftLastSignature=null,questionDraftBusy=false,questionDraftRestoring=false;
+function questionDraftStatus(message){const el=document.getElementById('questionDraftStatus');if(el)el.textContent=message;}
+function snapshotQuestionEditor(){
+ const fields={};for(const id of QUESTION_DRAFT_FIELDS){const el=document.getElementById(id);if(el)fields[id]=el.type==='checkbox'?el.checked:el.value;}
+ return {fields,visual:captureFillEditorState(),names:[...physicsEditorNames],choices:[...document.querySelectorAll('.choice-option-input')].map(el=>el.value),image:currentImage||'',newId:newQuestionId};
+}
+function questionDraftSignature(snap){return JSON.stringify(snap);}
+function resetQuestionDraftBaseline(){questionDraftId=null;questionDraftLastSignature=null;questionDraftBaseline=questionDraftSignature(snapshotQuestionEditor());}
+function openQuestionDraftDB(){
+ if(!questionDraftDbPromise)questionDraftDbPromise=new Promise((resolve,reject)=>{
+   if(!window.indexedDB){reject(new Error('IndexedDB indisponível'));return;}
+   const req=indexedDB.open(QUESTION_DRAFT_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('drafts'))req.result.createObjectStore('drafts',{keyPath:'key'});};
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Armazenamento de rascunhos bloqueado.'));
+ });return questionDraftDbPromise;
+}
+async function writeQuestionDraft(record){
+ // Fallback síncrono também permite recuperar após uma atualização imediata.
+ let fallback=false;const serialized=JSON.stringify(record);if(serialized.length<=512000)try{localStorage.setItem(QUESTION_DRAFT_FALLBACK,serialized);fallback=true;}catch{}
+ try{const db=await openQuestionDraftDB();await new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Rascunho não gravado'));});}
+ catch(e){if(!fallback)try{localStorage.setItem(QUESTION_DRAFT_FALLBACK,serialized);fallback=true;}catch{}if(!fallback)throw new Error('Não foi possível criar uma cópia local do rascunho. Exporte o rascunho antes de continuar.');}
+}
+async function saveQuestionEditorDraft(kind='rascunho',force=false){
+ if(!IS_ADMIN||questionDraftRestoring)return;
+ const snap=snapshotQuestionEditor(),signature=questionDraftSignature(snap);
+ if(!force&&(signature===questionDraftBaseline||signature===questionDraftLastSignature))return;
+ if(!force&&questionDraftBusy)return;
+ const id=questionDraftId||(questionDraftId=snap.fields.editId||snap.newId||freshRecordId('draft'));
+ const key=(kind==='guardada'?'guardada:':kind==='tentativa'?'tentativa:':'rascunho:')+id;
+ const record={key,id,kind,updated:Date.now(),snapshot:snap};
+ questionDraftBusy=true;
+ try{await writeQuestionDraft(record);if(questionDraftId===id){questionDraftLastSignature=signature;questionDraftStatus('Cópia local do editor guardada às '+new Date(record.updated).toLocaleTimeString('pt-PT')+'.');}}
+ catch(e){questionDraftStatus('Atenção: cópia local não confirmada. Exporte o rascunho.');if(force)throw e;}
+ finally{questionDraftBusy=false;}
+}
+function preserveEditorBeforeSwitch(){if(!IS_ADMIN||questionDraftRestoring||questionSaveInFlight||questionDraftBaseline===null)return;const snap=snapshotQuestionEditor();if(questionDraftSignature(snap)!==questionDraftBaseline){saveQuestionEditorDraft('rascunho',true).catch(e=>{console.warn(e);});}}
+async function listQuestionDrafts(){
+ let rows=[];try{const db=await openQuestionDraftDB();rows=await new Promise((resolve,reject)=>{const req=db.transaction('drafts','readonly').objectStore('drafts').getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}catch{}
+ try{const fallback=JSON.parse(localStorage.getItem(QUESTION_DRAFT_FALLBACK)||'null');if(fallback&&(!rows.some(r=>r.key===fallback.key&&r.updated>=fallback.updated))){rows=rows.filter(r=>r.key!==fallback.key);rows.push(fallback);}}catch{}
+ return rows.sort((a,b)=>b.updated-a.updated);
+}
+function restoreQuestionDraft(record){
+ const snap=record.snapshot;if(!snap||!snap.fields)throw new Error('Rascunho inválido.');
+ questionDraftRestoring=true;
+ try{
+   document.querySelector('[data-panel="editor"]')?.click();
+   const f={...snap.fields};if(!f.editId&&snap.newId&&questions.some(q=>String(q.id)===String(snap.newId)))f.editId=snap.newId;const existing=questions.some(q=>String(q.id)===String(f.editId));
+   if(existing)captureQuestionEditContext(f.editId);else questionEditContext=null;
+   for(const id of ['type','questionArea','category','editId']){const el=document.getElementById(id);if(el&&f[id]!==undefined)el.value=f[id];}
+   document.getElementById('editorTitle').textContent=existing?'Editar pergunta — rascunho recuperado':'Criar pergunta — rascunho recuperado';
+   toggleFields();
+   for(const id of QUESTION_DRAFT_FIELDS){const el=document.getElementById(id);if(!el||f[id]===undefined)continue;if(el.type==='checkbox')el.checked=!!f[id];else el.value=f[id];}
+   renderChoiceEditor(snap.choices||[],Number(f.choiceAnswer||0));
+   const template=document.createElement('template');template.innerHTML=snap.visual||'';template.content.querySelectorAll('script,iframe,object,embed,link,meta,style,svg,math').forEach(el=>el.remove());template.content.querySelectorAll('*').forEach(el=>{for(const attr of [...el.attributes])if(/^on/i.test(attr.name)||attr.name==='srcdoc'||(/^(src|href|data-src)$/i.test(attr.name)&&/^\s*javascript:/i.test(attr.value)))el.removeAttribute(attr.name);});
+   document.getElementById('fillVisualEditor').replaceChildren(template.content);
+   clearSelectedEditorTable();lastFillEditorRange=null;resetFillUndoHistory();
+   physicsEditorSetNames(snap.names||[]);physicsSyncEditorRequirements();
+   currentImage=snap.image||'';document.getElementById('imageFile').value='';const preview=document.getElementById('preview');preview.replaceChildren();if(currentImage){const img=document.createElement('img');img.src=currentImage;preview.appendChild(img);}
+   updateGeneralImageRemoveButton();updatePromptPreview();updatePhysicsFormulaEditorPreview();updateEditorSecondaryButton();
+   newQuestionId=snap.newId||null;questionDraftId=record.id;questionDraftBaseline=questionDraftSignature(snapshotQuestionEditor());questionDraftLastSignature=questionDraftBaseline;
+   saveMsg('Rascunho recuperado. Reveja o conteúdo e guarde quando estiver pronto.',true);questionDraftStatus('Rascunho recuperado de '+new Date(record.updated).toLocaleString('pt-PT')+'.');
+ }finally{questionDraftRestoring=false;}
+}
+async function recoverQuestionEditorDraft(){
+ if(!IS_ADMIN||questionWriteBusy()||inlineImageUploads||generalImageReads)return;
+ await saveQuestionEditorDraft().catch(()=>{});
+ const rows=await listQuestionDrafts();if(!rows.length){alert('Não existem rascunhos locais desta atualização. As cópias anteriores da base podem estar em .local-backups/perguntas.');return;}
+ const options=rows.slice(0,20);const message=options.map((r,i)=>`${i+1}. ${new Date(r.updated).toLocaleString('pt-PT')} — ${r.kind} — ${r.snapshot.fields.questionArea||''} — ${r.snapshot.fields.category||'Sem categoria'}`).join('\n');
+ const answer=prompt('Escolha o número da cópia a recuperar:\n'+message,'1');if(answer===null)return;const row=options[Number(answer)-1];if(!row){alert('Número inválido.');return;}
+ if(!confirm('Reabrir esta cópia no editor? Não altera a base até clicar em Guardar.'))return;
+ restoreQuestionDraft(row);
+}
+function exportQuestionEditorDraft(){
+ const snap=snapshotQuestionEditor();const blob=new Blob([JSON.stringify({kind:'exportada',key:'exportada',id:questionDraftId||freshRecordId('draft'),updated:Date.now(),snapshot:snap},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rascunho-pergunta-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+async function importQuestionEditorDraft(input){try{const file=input.files[0];if(!file)return;const record=JSON.parse(await file.text());if(!record?.snapshot?.fields||typeof record.snapshot.visual!=='string')throw new Error('Ficheiro de rascunho inválido.');if(!confirm('Abrir o rascunho exportado?'))return;await saveQuestionEditorDraft();restoreQuestionDraft(record);}catch(e){alert(e.message);}finally{input.value='';}}
+function installQuestionDraftAutosave(){
+ if(!IS_ADMIN)return;resetQuestionDraftBaseline();
+ const autosave=()=>{if(questionSaveInFlight||questionDraftRestoring||!document.getElementById('editor')?.classList.contains('active'))return;saveQuestionEditorDraft().catch(()=>{});};
+ setInterval(autosave,1200);
+ document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{if(tab.dataset.panel!=='editor'&&document.getElementById('editor')?.classList.contains('active'))autosave();},true));
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autosave();});
+ window.addEventListener('pagehide',()=>{if(document.getElementById('editor')?.classList.contains('active'))autosave();});
+ window.addEventListener('beforeunload',event=>{if(!questionDraftRestoring&&document.getElementById('editor')?.classList.contains('active')&&questionDraftBaseline!==null){const sig=questionDraftSignature(snapshotQuestionEditor());if(sig!==questionDraftBaseline&&sig!==questionDraftLastSignature){autosave();event.preventDefault();event.returnValue='';}}});
+}
+installQuestionDraftAutosave();
+
+
+// Visualizador de imagens: delegação única, inclusive para cartões paginados
+// e imagens de rascunhos antigos. Não altera o conteúdo nem o progresso.
+(function installQuestionImageViewer(){
+ const dialog=document.getElementById('questionImageViewer');if(!dialog)return;
+ const viewport=document.getElementById('questionImageViewport'),picture=document.getElementById('questionImageFull'),status=document.getElementById('questionImageZoomStatus');
+ const minus=document.getElementById('questionImageMinus'),plus=document.getElementById('questionImagePlus'),fit=document.getElementById('questionImageFit');
+ const selector='img[data-image-zoom],.question-inline-image img,.editor-inline-image img,.physics-inline-illustration img,.img img';
+ let zoom=1,base=1,origin=null,editorRange=null,priorFocus=null,previousOverflow='',generation=0;
+ function layout(center=true){
+   if(!picture.naturalWidth||!picture.naturalHeight)return;
+   const oldWidth=picture.offsetWidth,oldHeight=picture.offsetHeight;
+   const cx=oldWidth?((viewport.scrollLeft+viewport.clientWidth/2-picture.offsetLeft)/oldWidth):.5;
+   const cy=oldHeight?((viewport.scrollTop+viewport.clientHeight/2-picture.offsetTop)/oldHeight):.5;
+   base=Math.min(viewport.clientWidth/picture.naturalWidth,viewport.clientHeight/picture.naturalHeight);
+   if(!Number.isFinite(base)||base<=0)return;
+   const scale=base*zoom;
+   picture.style.width=Math.max(1,Math.floor(picture.naturalWidth*scale))+'px';
+   picture.style.height=Math.max(1,Math.floor(picture.naturalHeight*scale))+'px';
+   if(center){viewport.scrollLeft=picture.offsetLeft+picture.offsetWidth*cx-viewport.clientWidth/2;viewport.scrollTop=picture.offsetTop+picture.offsetHeight*cy-viewport.clientHeight/2;}
+   status.textContent=zoom===1?'Ajustado ao ecrã':Math.round(zoom*100)+'% do ajuste';
+   minus.disabled=zoom<=1;plus.disabled=zoom>=8;fit.disabled=zoom===1;
+ }
+ function changeZoom(factor){if(!picture.naturalWidth)return;zoom=Math.min(8,Math.max(1,zoom*factor));layout();}
+ function open(img){
+   if(dialog.open)return;
+   const src=img.currentSrc||img.src;if(!src)return;
+   const ed=document.getElementById('fillVisualEditor');const sel=window.getSelection();
+   editorRange=null;
+   if(ed&&sel?.rangeCount&&ed.contains(sel.getRangeAt(0).commonAncestorContainer))editorRange=sel.getRangeAt(0).cloneRange();
+   origin=img;priorFocus=document.activeElement;previousOverflow=document.body.style.overflow;
+   zoom=1;picture.style.width='';picture.style.height='';picture.hidden=true;status.textContent='A carregar imagem…';minus.disabled=plus.disabled=fit.disabled=true;
+   const ticket=++generation;
+   picture.onload=()=>{if(ticket!==generation||!dialog.open)return;picture.hidden=false;layout(false);viewport.scrollLeft=0;viewport.scrollTop=0;};
+   picture.onerror=()=>{if(ticket===generation&&dialog.open){picture.hidden=true;status.textContent='Não foi possível carregar a imagem.';}};
+   picture.alt=img.alt||'Imagem do enunciado';
+   dialog.showModal();document.body.style.overflow='hidden';
+   picture.src=src;
+   if(picture.complete&&picture.naturalWidth)picture.onload();
+ }
+ document.addEventListener('click',e=>{
+   const img=e.target.closest?.(selector);if(!img||dialog.contains(img)||e.button!==0)return;
+   e.preventDefault();e.stopPropagation();open(img);
+ },true);
+ // Do not move the insertion point in the multimedia editor on pointer clicks.
+ document.addEventListener('mousedown',e=>{if(e.button===0&&e.target.closest?.('.editor-inline-image img'))e.preventDefault();},true);
+ document.addEventListener('keydown',e=>{
+   if(dialog.open){
+     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dialog.close();}
+     else if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();e.stopImmediatePropagation();changeZoom(e.key==='-'?1/1.5:1.5);}
+     return;
+   }
+   if((e.key==='Enter'||e.key===' ')&&e.target.matches?.(selector)){e.preventDefault();e.stopImmediatePropagation();open(e.target);}
+ },true);
+ minus.addEventListener('click',()=>changeZoom(1/1.5));plus.addEventListener('click',()=>changeZoom(1.5));
+ fit.addEventListener('click',()=>{zoom=1;layout(false);viewport.scrollLeft=0;viewport.scrollTop=0;});
+ document.getElementById('questionImageClose').addEventListener('click',()=>dialog.close());
+ viewport.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();changeZoom(e.deltaY<0?1.2:1/1.2);},{passive:false});
+ viewport.addEventListener('dblclick',e=>{if(e.target===picture){zoom=zoom===1?2:1;layout();}});
+ window.addEventListener('resize',()=>{if(dialog.open)layout();});
+ dialog.addEventListener('close',()=>{
+   ++generation;picture.onload=picture.onerror=null;picture.removeAttribute('src');picture.hidden=true;document.body.style.overflow=previousOverflow;
+   const ed=document.getElementById('fillVisualEditor');
+   if(editorRange&&ed?.contains(editorRange.commonAncestorContainer)&&origin?.closest('.editor-inline-image')){
+     ed.focus({preventScroll:true});const sel=window.getSelection();sel.removeAllRanges();sel.addRange(editorRange);
+   }else if(priorFocus?.isConnected&&priorFocus!==document.body){priorFocus.focus({preventScroll:true});}
+   else if(origin?.isConnected){origin.focus({preventScroll:true});}
+   editorRange=null;origin=null;priorFocus=null;
+ });
+})();

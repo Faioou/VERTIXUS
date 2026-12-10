@@ -6,6 +6,17 @@
 <title>Código da Estrada PT</title>
 <link rel="stylesheet" href="style.css">
 <style>
+/* Níveis de negrito do enunciado e do LaTeX. */
+strong.question-bold-soft,.physics-mixed-display .physics-prose-line strong.question-bold-soft,#fillVisualEditor [data-editor-bold="2"]{font-weight:600!important;}
+strong.question-bold-heavy,.physics-mixed-display .physics-prose-line strong.question-bold-heavy,#fillVisualEditor [data-editor-bold="4"],#fillVisualEditor [data-editor-bold="1"]{font-weight:800!important;}
+
+#fillFields .visual-text-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0 6px;max-width:100%;overflow:visible;}
+#fillFields .visual-text-toolbar #visualNormalTextBtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:auto;max-width:100%;min-height:36px;white-space:nowrap;border:1px solid #9aacc4;background:#fff;color:#17283f;font-weight:700;padding:8px 13px;border-radius:8px;cursor:pointer;}
+#fillFields .visual-text-toolbar #visualNormalTextBtn:hover{background:#edf4ff;}
+#fillFields .visual-text-toolbar #visualNormalTextBtn:focus-visible{outline:2px solid #155eef;outline-offset:2px;}
+
+.physics-question-separator{border:0;border-top:1px solid #718096;margin:18px 0;width:100%;}.physics-inline-illustration img{display:block;max-width:100%;height:auto;margin:8px auto;}
+
 /* Física — apresentação de fórmulas e texto em linhas independentes */
 .physics-mixed-display{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px;min-width:0!important;max-width:100%;box-sizing:border-box;overflow-x:hidden!important;padding-block:18px;}
 .physics-mixed-display .physics-math-line{display:block;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0;box-sizing:border-box;}
@@ -81,6 +92,21 @@ body.physics-live-lock{overflow:hidden;}
 .bank-pagination button,.bank-pagination select{width:auto;min-width:0;margin:0;font-size:14px;padding:8px 11px}
 .bank-pagination .small{font-variant-numeric:tabular-nums;min-width:125px;text-align:center}
 </style>
+<style>
+/* Ampliação de imagens sem recarregar ou alterar a pergunta. */
+img[data-image-zoom],.question-inline-image img,.editor-inline-image img,.physics-inline-illustration img,.img img{cursor:zoom-in;}
+img[data-image-zoom]:focus-visible{outline:3px solid #2563eb;outline-offset:3px;}
+#questionImageViewer{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101827;color:#fff;overflow:hidden;}
+#questionImageViewer[open]{display:flex;flex-direction:column;}
+#questionImageViewer::backdrop{background:#101827;}
+#questionImageViewer .image-viewer-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none;padding:10px 12px;background:#1f2937;}
+#questionImageViewer .image-viewer-bar button{width:auto!important;min-width:42px;padding:8px 12px;margin:0;border:1px solid #8493a8;border-radius:8px;background:#fff;color:#111827;font:600 14px/1.3 system-ui;cursor:pointer;}
+#questionImageViewer .image-viewer-bar button:disabled{opacity:.45;cursor:default;}
+#questionImageZoomStatus{font-size:13px;flex:1;min-width:95px;}
+#questionImageViewport{position:relative;display:flex;flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;}
+#questionImageFull{display:block;flex:none;margin:auto;max-width:none!important;max-height:none!important;object-fit:contain;cursor:default;}
+#questionImageFull[hidden]{display:none!important;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -90,6 +116,7 @@ body.physics-live-lock{overflow:hidden;}
 </header>
 
 <div id="modeStatus" class="status">A iniciar…</div>
+<button type="button" class="secondary admin-only" onclick="recoverQuestionEditorDraft()">Recuperar rascunhos do editor</button>
 <button type="button" class="secondary admin-only" id="recoverPendingQuestion" hidden onclick="recoverPendingQuestion()">Recuperar última gravação não confirmada</button>
 
 <nav class="tabs">
@@ -489,7 +516,8 @@ body.physics-live-lock{overflow:hidden;}
     <button type="button" class="secondary" onclick="physicsEditorInsert('\\left(\\right)')">( )</button>
     <button type="button" class="secondary" onclick="physicsEditorWrapBlank()">▢ Criar espaço</button>
     <button type="button" class="secondary" onclick="physicsEditorInsertTextLine()">Aa Texto</button>
-    <button type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorWrapBold()"><strong>B</strong> Negrito</button>
+    <button type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorWrapBold()"><strong style="font-weight:600">B</strong> Negrito suave</button>
+    <button type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorWrapBold(true)"><strong style="font-weight:800">B</strong> Negrito pesado</button>
     <button type="button" class="secondary" onclick="physicsEditorInsert('\n')">↵ Nova linha</button>
     <button type="button" class="secondary" onclick="physicsEditorInsert('\\quad ')">↔ Espaço matemático</button>
     <button id="physicsConvertSpacesBtn" type="button" class="secondary" onpointerdown="event.preventDefault()" onclick="physicsEditorConvertSpacesToTilde()" title="Substituir espaços do texto selecionado por ~, mantendo as quebras de linha">Espaços → ~</button>
@@ -522,7 +550,7 @@ body.physics-live-lock{overflow:hidden;}
       </div>
     </div>
     <details class="physics-live-help"><summary class="small">Ajuda de formatação</summary>
-      <div class="small">Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito, escreva <code>**texto**</code> ou <code>****texto****</code>, ou selecione o texto e use o botão Negrito. Para converter os espaços de um excerto em <code>~</code>, selecione-o e clique em <strong>Espaços → ~</strong>.</div>
+      <div class="small">Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito suave, escreva <code>**texto**</code>; para negrito pesado, <code>****texto****</code>, ou utilize os respetivos botões. Para converter os espaços de um excerto em <code>~</code>, selecione-o e clique em <strong>Espaços → ~</strong>.</div>
     </details>
   </div>
 
@@ -550,7 +578,7 @@ body.physics-live-lock{overflow:hidden;}
   </div>
 </div>
 
-<div class="format-help"><strong>Editor visual:</strong><span><code>[[]]</code> → campo de resposta</span><span><code>****texto****</code> → <strong>negrito</strong></span><span><code>---</code> → linha separadora</span></div>
+<div class="format-help"><strong>Editor visual:</strong><span><code>[[]]</code> → campo de resposta</span><span><code>**texto**</code> → <strong class="question-bold-soft">negrito suave</strong>; <code>****texto****</code> → <strong class="question-bold-heavy">negrito pesado</strong></span><span><code>---</code> → linha separadora</span></div>
 <div id="normalPromptBlock" class="hidden"><label>Enunciado</label><textarea id="prompt" oninput="updatePromptPreview()"></textarea></div>
 <div id="fillFields">
 <label>Enunciado multimédia</label>
@@ -582,7 +610,11 @@ body.physics-live-lock{overflow:hidden;}
     <button type="button" class="secondary" id="cancelInsertTableBtn">Cancelar</button>
   </div>
 </div>
-<div class="small" id="fillEditorHelp">Escreva normalmente. Em perguntas Fill the Blank, <strong>[[]]</strong> cria um campo de resposta. Use <strong>****texto****</strong> para negrito e <strong>---</strong> para uma linha horizontal.</div>
+<div class="small" id="fillEditorHelp">Escreva normalmente. Em perguntas Fill the Blank, <strong>[[]]</strong> cria um campo de resposta. Use <code>**texto**</code> para negrito suave e <code>****texto****</code> para negrito pesado e <strong>---</strong> para uma linha horizontal.</div>
+<div class="visual-text-toolbar" role="group" aria-label="Formatação do enunciado multimédia">
+  <button type="button" class="secondary" id="visualNormalTextBtn" title="Sair do negrito e continuar a escrever em texto normal" aria-controls="fillVisualEditor">Aa Texto normal</button>
+  <span class="small"><code>**texto**</code> = negrito suave; <code>****texto****</code> = negrito pesado. Para continuar em texto normal, clique no botão.</span>
+</div>
 <div id="fillVisualEditor" class="visual-fill-editor" contenteditable="true" spellcheck="true" data-placeholder="Escreva o enunciado e distribua texto, respostas e imagens como quiser."></div>
 <div class="small fill-tip">Pode inserir várias imagens em qualquer ponto do enunciado e removê-las pelo botão ×.</div>
 </div>
@@ -609,7 +641,7 @@ body.physics-live-lock{overflow:hidden;}
 </div>
 <div id="preview" class="img"></div>
 <div class="actions" style="margin-top:14px"><button class="primary" onclick="saveQuestion()">Guardar pergunta</button><button class="secondary" onclick="clearEditor()">Limpar</button></div>
-<div id="saveMessage" class="feedback"></div>
+<div class="actions admin-only" style="margin-top:10px"><button type="button" class="secondary" onclick="recoverQuestionEditorDraft()">Recuperar rascunho</button><button type="button" class="secondary" onclick="exportQuestionEditorDraft()">Exportar rascunho</button><button type="button" class="secondary" onclick="document.getElementById('importQuestionDraftFile').click()">Importar rascunho</button><input id="importQuestionDraftFile" type="file" accept=".json,application/json" hidden onchange="importQuestionEditorDraft(this)"></div><div id="questionDraftStatus" class="small" role="status">Cópias automáticas locais durante a edição.</div><div id="saveMessage" class="feedback"></div>
 </div></section>
 
 <section id="help" class="panel admin-only">
@@ -624,6 +656,16 @@ git push</pre>
 </div>
 </section>
 </div>
+<dialog id="questionImageViewer" aria-label="Imagem ampliada">
+  <div class="image-viewer-bar">
+    <button type="button" id="questionImageMinus" aria-label="Diminuir ampliação">−</button>
+    <button type="button" id="questionImagePlus" aria-label="Aumentar ampliação">+</button>
+    <button type="button" id="questionImageFit">Ajustar ao ecrã</button>
+    <span id="questionImageZoomStatus" role="status" aria-live="polite"></span>
+    <button type="button" id="questionImageClose" autofocus>✕ Fechar</button>
+  </div>
+  <div id="questionImageViewport"><img id="questionImageFull" alt="Imagem ampliada" hidden></div>
+</dialog>
 <script>
 window.MathJax={
   tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},
@@ -632,6 +674,6 @@ window.MathJax={
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js"></script>
-<script src="app.js?v=20261210-integridade-paginacao-v1"></script>
+<script src="app.js?v=20261210-ampliar-imagens-v1"></script>
 </body>
 </html>
