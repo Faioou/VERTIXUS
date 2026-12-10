@@ -1,5 +1,56 @@
 const IS_ADMIN = ['localhost','127.0.0.1'].includes(location.hostname);
 let questions = [];
+// A revisão corresponde aos bytes que o servidor leu, antes de qualquer migração local.
+const durableStores={questions:{revision:null,rows:null,busy:false},expressions:{revision:null,rows:null,busy:false}};
+let newQuestionId=null, expressionSaveInFlight=false, newExpressionId=null, questionsLoading=true;
+let inlineImageUploads=0,generalImageReads=0;
+function freshRecordId(prefix){return prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));}
+async function readDurableStore(name,response){
+ if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.error||'Não foi possível carregar a base.');}
+ const rows=await response.json();if(!Array.isArray(rows))throw new Error('Formato inválido da base.');
+ const ids=new Set();for(const q of rows){const id=String(q?.id??'');if(!id||ids.has(id))throw new Error('Base com identificadores inválidos ou duplicados.');ids.add(id);}
+ if(IS_ADMIN){const revision=response.headers.get('X-Data-Revision');if(!revision)throw new Error('Servidor desatualizado. Instale o novo server.js e reinicie o servidor.');durableStores[name].revision=revision;durableStores[name].rows=JSON.parse(JSON.stringify(rows));}
+ return rows;
+}
+async function writeDurableStore(name,next,explicitDeletes=[]){
+ const store=durableStores[name];
+ if(!IS_ADMIN||!store.revision||!store.rows)throw new Error('Base não carregada com segurança. A gravação foi bloqueada.');
+ if(store.busy)throw new Error('Outra gravação está em curso. Tente novamente.');
+ store.busy=true;
+ try{
+   const snapshot=JSON.parse(JSON.stringify(next));
+   const old=new Map(store.rows.map(q=>[String(q.id),q]));
+   const ids=new Set(snapshot.map(q=>String(q.id)));
+   if(ids.size!==snapshot.length)throw new Error('Foram detetados identificadores duplicados. Nada foi gravado.');
+   const removes=[...old.keys()].filter(id=>!ids.has(id));
+   if(removes.length!==explicitDeletes.length||removes.some(id=>!explicitDeletes.includes(id)))throw new Error('A operação iria eliminar registos sem autorização. Nada foi gravado.');
+   const upserts=snapshot.filter(q=>!old.has(String(q.id))||JSON.stringify(old.get(String(q.id)))!==JSON.stringify(q));
+   if(!upserts.length&&!removes.length)return;
+   const response=await fetch('/api/'+name,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:store.revision,upserts,removes})});
+   const ack=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(ack.error||'A gravação não foi confirmada.');
+   if(ack.ok!==true||ack.verified!==true||typeof ack.revision!=='string'||ack.count!==snapshot.length)throw new Error('A confirmação do servidor é inválida. A edição foi conservada.');
+   store.revision=ack.revision;store.rows=snapshot;
+ }finally{store.busy=false;}
+}
+function questionWriteBusy(){return questionsLoading||durableStores.questions.busy||questionSaveInFlight||physicsChapterSaving;}
+function bankWriteError(e){alert(e.message||'Não foi possível confirmar a gravação.');}
+const PENDING_QUESTION_KEY='codigoEstrada.pendingQuestionWrite.v1';
+function pendingQuestion(){try{return JSON.parse(sessionStorage.getItem(PENDING_QUESTION_KEY)||'null');}catch{return null;}}
+function recordPendingQuestion(q){try{sessionStorage.setItem(PENDING_QUESTION_KEY,JSON.stringify(q));}catch(e){console.warn('Não foi possível conservar o rascunho na sessão.',e);}updatePendingDraftButton();}
+function clearPendingQuestion(id){try{if(String(pendingQuestion()?.id)===String(id))sessionStorage.removeItem(PENDING_QUESTION_KEY);}catch{}updatePendingDraftButton();}
+function updatePendingDraftButton(){const b=document.getElementById('recoverPendingQuestion');if(b)b.hidden=!IS_ADMIN||!pendingQuestion();}
+function recoverPendingQuestion(){
+ if(!IS_ADMIN||questionWriteBusy()||!durableStores.questions.revision)return;
+ const q=pendingQuestion();if(!q)return;
+ const saved=questions.find(x=>String(x.id)===String(q.id));
+ if(saved&&JSON.stringify(saved)===JSON.stringify(q)){clearPendingQuestion(q.id);alert('Este rascunho já corresponde à pergunta guardada.');return;}
+ if(!confirm('Reabrir a última gravação não confirmada? Se a pergunta já existir, compare o conteúdo antes de guardar. O rascunho atual do editor será substituído.'))return;
+ loadQuestionIntoEditor(q,!!saved);
+ saveMsg('Rascunho recuperado. Reveja-o antes de guardar.',true);
+}
+
+
 let currentImage = '';
 let correct = 0;
 let answered = 0;
@@ -64,7 +115,7 @@ function ensurePhysicsFormulaMetadata(q){
  if(!q || q.grupo!=='fisica')return false;
  const meta=PHYSICS_SEED_FORMULAS[String(q.id)];
  let changed=false;
- if(!q.fisica_formula_latex && meta?.formula){q.fisica_formula_latex=meta.formula;changed=true;}
+ if(q.fisica_formula_latex==null && meta?.formula){q.fisica_formula_latex=meta.formula;changed=true;}
  if(q.fisica_exige_unidade!==false && (!Array.isArray(q.fisica_unidades)||!q.fisica_unidades.length) && meta?.units?.length){q.fisica_unidades=[...meta.units];changed=true;}
  if(!q.fisica_tipo && meta?.kind){q.fisica_tipo=meta.kind;changed=true;}
  if(!q.fisica_foco && meta?.focus){q.fisica_foco=meta.focus;changed=true;}
@@ -839,7 +890,7 @@ function syncPhysicsEditorChapter(){
 function physicsChapterStatus(message,error=false){
  const el=document.getElementById('physicsChapterStatus');if(el){el.textContent=message;el.style.color=error?'#b91c1c':'';}
 }
-function physicsChapterBusy(){return physicsChapterSaving||questionSaveInFlight||!!document.querySelector('[data-category-saving="1"]');}
+function physicsChapterBusy(){return questionWriteBusy()||!!document.querySelector('[data-category-saving="1"]');}
 async function createPhysicsChapter(fromEditor=false){
  if(!IS_ADMIN||physicsChapterBusy())return;
  const input=document.getElementById('physicsNewChapter');
@@ -2476,10 +2527,12 @@ function markPhysicsMetricTableImported(){try{localStorage.setItem(PHYSICS_METRI
 async function fetchQuestions(){
  const url = IS_ADMIN ? '/api/questions' : `data/perguntas.json?v=${Date.now()}`;
  const r=await fetch(url,{cache:'no-store'});
- if(!r.ok)throw new Error('Não foi possível carregar as perguntas.');
- const raw=await r.json();
- if(!Array.isArray(raw))throw new Error('Formato inválido da base de perguntas.');
+ const raw=await readDurableStore('questions',r);
  const base=unpackPhysicsChapterCatalogue(raw);
+ // O ficheiro existente é a fonte de verdade. Não reintroduzir perguntas de
+ // versões antigas que o utilizador possa ter eliminado ou personalizado.
+ if(raw.some(q=>q.id===PHYSICS_CHAPTER_META_ID&&q.grupo==='__metadata__'))return base;
+ const existingPhysics=base.some(q=>q.grupo==='fisica');
 
  // Primeira instalação da área de croata: só importa a lista inicial se
  // ainda não existir nenhuma pergunta com grupo="croata".
@@ -2496,7 +2549,7 @@ async function fetchQuestions(){
  }
 
  // Primeira instalação da área de Física.
- const hadPhysics=base.some(q=>(q.grupo||'')==='fisica');
+ const hadPhysics=existingPhysics;
  if(!hadPhysics){
    try{
      const seedResponse=await fetch(`data/fisica.json?v=${Date.now()}`,{cache:'no-store'});
@@ -2509,6 +2562,8 @@ async function fetchQuestions(){
    }catch{}
  }
 
+ // Importação de conteúdo de exemplo apenas numa primeira instalação de Física.
+ if(hadPhysics)return base;
  // Atualização incremental para instalações de Física já existentes.
  // No site público, o banco publicado é a fonte de verdade; numa instalação
  // inicial sem perguntas de Física, também disponibilizamos estas perguntas.
@@ -2563,13 +2618,13 @@ async function fetchQuestions(){
  }else if(!IS_ADMIN && !hadPhysics){mergePhysicsMetricTable(base);}
  return base;
 }
-async function persistQuestions(nextQuestions=questions,chapterCatalogue=physicsChapterCatalogue){
+async function persistQuestions(nextQuestions=questions,chapterCatalogue=physicsChapterCatalogue,explicitDeletes=[]){
+ await writeDurableStore('questions',packPhysicsChapterCatalogue(nextQuestions,chapterCatalogue),explicitDeletes);
  invalidateAnswerWordVocabulary();
- if(!IS_ADMIN)throw new Error('A edição só está disponível em localhost.');
- const r=await fetch('/api/questions',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(packPhysicsChapterCatalogue(nextQuestions,chapterCatalogue))});
- if(!r.ok)throw new Error('Não foi possível gravar data/perguntas.json.');
 }
 async function loadQuestions(){
+ questionsLoading=true;
+ if(IS_ADMIN){durableStores.questions.revision=null;durableStores.questions.rows=null;}
  try{
    questions=await fetchQuestions();
    invalidateAnswerWordVocabulary();
@@ -2658,7 +2713,8 @@ async function loadQuestions(){
    document.getElementById('quiz').innerHTML=`<div class="card feedback bad" style="display:block">${esc(e.message)}</div>`;
    document.getElementById('practiceQuiz').innerHTML=`<div class="card feedback bad" style="display:block">${esc(e.message)}</div>`;
    const ph=document.getElementById('physicsQuiz');if(ph)ph.innerHTML=`<div class="card feedback bad" style="display:block">${esc(e.message)}</div>`;
- }
+   if(IS_ADMIN){durableStores.questions.revision=null;durableStores.questions.rows=null;const status=document.getElementById('modeStatus');if(status)status.textContent=e.message;}
+ }finally{questionsLoading=false;updatePendingDraftButton();}
 }
 function theoryQuestions(){
  return questions.filter(q=>(q.grupo||'teoria')==='teoria');
@@ -3945,8 +4001,7 @@ function cancelInlineCategoryEdit(id){
 }
 
 async function saveInlineCategoryEdit(id){
- if(physicsChapterSaving)return;
- if(!IS_ADMIN)return;
+ if(!IS_ADMIN||questionWriteBusy())return;
 
  const card=document.querySelector(`[data-question-id="${CSS.escape(String(id))}"]`);
  const input=card?.querySelector('[data-inline-category-input]');
@@ -3965,11 +4020,11 @@ async function saveInlineCategoryEdit(id){
  }
 
  const viewportOffset=card.getBoundingClientRect().top;
- q.categoria=newCategory;
-
+ const next=questions.map(x=>x===q?{...q,categoria:newCategory}:x);
+ card.dataset.categorySaving='1';input.disabled=true;
  try{
-   await persistQuestions();
-   renderBank();
+   await persistQuestions(next);questions=next;
+   bankPageTarget.bankList=String(id);renderBank();
 
    requestAnimationFrame(()=>{
      const updated=document.querySelector(`[data-question-id="${CSS.escape(String(id))}"]`);
@@ -3981,10 +4036,8 @@ async function saveInlineCategoryEdit(id){
      }
    });
  }catch(e){
-   q.categoria=oldCategory;
-   input.value=oldCategory;
-   saveMsg?.(e.message||'Não foi possível guardar a categoria.',false);
- }
+   input.value=newCategory;bankWriteError(e);
+ }finally{card.dataset.categorySaving='0';input.disabled=false;}
 }
 
 
@@ -4018,22 +4071,54 @@ async function savePhysicsInlineCategory(q,card,input){
  if(newCategory===physicsCategoryOf(q)){cancelInlineCategoryEdit(q.id);return;}
  if(card.dataset.categorySaving==='1')return;
  card.dataset.categorySaving='1';input.disabled=true;const buttons=[...card.querySelectorAll('[data-inline-category-actions] button')];buttons.forEach(b=>b.disabled=true);
- q.categoria=newCategory;
+ const next=questions.map(x=>x===q?{...q,categoria:newCategory}:x);
  try{
-   await persistQuestions();
+   await persistQuestions(next);questions=next;
    // General progress and each category session remain stored under their own key.
    loadPhysicsProgress();savePhysicsCategorySelection();renderPhysicsTrainingCategories();updatePhysicsStats();syncQuestionCategorySuggestions();
    const filter=document.getElementById('physicsCategoryFilter');if(filter?.value&&filter.value!==newCategory)filter.value='';
-   const offset=card.getBoundingClientRect().top;renderPhysicsBank();
+   const offset=card.getBoundingClientRect().top;bankPageTarget.physicsBankList=String(q.id);renderPhysicsBank();
    requestAnimationFrame(()=>{const updated=document.querySelector(`#physicsBankList [data-question-id="${CSS.escape(String(q.id))}"]`);if(updated){window.scrollTo({top:window.scrollY+updated.getBoundingClientRect().top-offset,behavior:'auto'});updated.classList.add('question-edit-highlight');setTimeout(()=>updated.classList.remove('question-edit-highlight'),1800);}});
- }catch(e){q.categoria=previous;const status=card.querySelector('[data-physics-category-error]');if(status)status.textContent=e.message||'Não foi possível guardar a categoria.';}
+ }catch(e){const status=card.querySelector('[data-physics-category-error]');if(status)status.textContent=e.message||'Não foi possível guardar a categoria.';}
  finally{card.dataset.categorySaving='0';input.disabled=false;buttons.forEach(b=>b.disabled=false);}
 }
 // Bank cards are retained by ID and content. Changing a single question only
 // builds that card again; filters still operate on the complete bank.
+const bankPageState=new Map(),bankPageTarget={},bankSearchTimers={};
+const bankRenderers={bankList:()=>renderBank(),physicsBankList:()=>renderPhysicsBank(),croatianBankList:()=>renderCroatianBank(),expressionBank:()=>renderExpressionBank()};
+function scheduleBankSearch(id){clearTimeout(bankSearchTimers[id]);bankSearchTimers[id]=setTimeout(()=>bankRenderers[id](),180);}
+function paginateBank(host,list,filterKey){
+ let state=bankPageState.get(host.id);
+ if(!state){state={page:0,size:20,key:filterKey};bankPageState.set(host.id,state);}
+ if(state.key!==filterKey){state.key=filterKey;state.page=0;}
+ const pages=Math.max(1,Math.ceil(list.length/state.size));
+ const target=bankPageTarget[host.id];delete bankPageTarget[host.id];
+ if(target!==undefined){const i=list.findIndex(q=>String(q.id)===String(target));if(i>=0)state.page=Math.floor(i/state.size);}
+ state.page=Math.max(0,Math.min(pages-1,state.page));
+ const start=state.page*state.size;
+ const label=list.length?`${start+1}–${Math.min(start+state.size,list.length)} de ${list.length} · Página ${state.page+1}/${pages}`:'0 resultados';
+ for(const where of ['top','bottom']){
+   const id=host.id+'-pagination-'+where;let nav=document.getElementById(id);
+   if(!nav){nav=document.createElement('div');nav.id=id;nav.className='bank-pagination';host.insertAdjacentElement(where==='top'?'beforebegin':'afterend',nav);}
+   nav.replaceChildren();
+   const makeButton=(text,page,disabled)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.disabled=disabled;b.onclick=()=>{state.page=page;bankRenderers[host.id]();document.getElementById(host.id+'-pagination-top')?.scrollIntoView({block:'start',behavior:'instant'});};return b;};
+   nav.append(makeButton('«',0,state.page===0),makeButton('Anterior',state.page-1,state.page===0));
+   const info=document.createElement('span');info.className='small';info.textContent=label;nav.append(info,makeButton('Seguinte',state.page+1,state.page>=pages-1),makeButton('»',pages-1,state.page>=pages-1));
+   const size=document.createElement('select');size.setAttribute('aria-label','Perguntas por página');for(const n of [10,20,50]){const opt=document.createElement('option');opt.value=String(n);opt.textContent=n+' por página';size.append(opt);}size.value=String(state.size);size.onchange=()=>{state.size=Number(size.value);state.page=Math.floor(start/state.size);bankRenderers[host.id]();};nav.append(size);
+ }
+ return list.slice(start,start+state.size);
+}
+const bankSearchCache=new WeakMap();
+function cachedBankSearch(q,physics=false){let entry=bankSearchCache.get(q);if(!entry){entry=physics?physicsBankSearchText(q):norm((q.categoria||'')+' '+(q.pergunta||'')+' '+answerSummary(q));bankSearchCache.set(q,entry);}return entry;}
+// Só materializa fórmulas quando o cartão se aproxima do ecrã.
+const bankMathObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){const el=entry.target;bankMathObserver.unobserve(el);if(el.isConnected&&el._bankMathQuestion){const q=el._bankMathQuestion;delete el._bankMathQuestion;setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));}}
+},{rootMargin:'500px 0px'}):null;
+function initializeBankMath(card,q){if(!q.fisica_formula_latex)return;const el=card.querySelector('[data-physics-formula-id]');if(!el)return;if(bankMathObserver){el._bankMathQuestion=q;el.textContent='A carregar fórmula…';el.style.minHeight='72px';bankMathObserver.observe(el);}else setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));}
 function disposeQuestionBankCard(card){
  const math=card.querySelector('[data-physics-formula-id]');
  if(math){
+   bankMathObserver?.unobserve(math);delete math._bankMathQuestion;
    clearTimeout(math._physicsMathTimer);
    if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([math]);}catch{}
  }
@@ -4074,14 +4159,15 @@ function renderPhysicsBank(){
  const datalist=document.getElementById('physicsBankCategorySuggestions');if(datalist)datalist.innerHTML=physicsCategoryNames().map(c=>`<option value="${esc(c)}"></option>`).join('');
  const s=norm(document.getElementById('physicsSearch')?.value||''),f=document.getElementById('physicsFilter')?.value||'',cat=document.getElementById('physicsCategoryFilter')?.value||'';
  const chapterFilter=document.getElementById('physicsChapterFilter')?.value||'';
- const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||physicsCategoryOf(q)===cat)&&physicsMatchesChapter(q,chapterFilter)&&(!s||physicsBankSearchText(q).includes(s)));
+ const list=physicsQuestions().filter(q=>(!f||q.tipo===f)&&(!cat||physicsCategoryOf(q)===cat)&&physicsMatchesChapter(q,chapterFilter)&&(!s||cachedBankSearch(q,true).includes(s)));
  physicsVisibleChapterIds=list.map(q=>String(q.id));
  const count=document.getElementById('physicsBankCount');if(count)count.textContent=list.length===physicsQuestions().length?String(list.length):`${list.length} de ${physicsQuestions().length}`;
- reconcileQuestionBank(host,list,q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}">${physicsChapterCardHTML(q)}<div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,(card,q)=>{if(!q.fisica_formula_latex)return;const el=card.querySelector('[data-physics-formula-id]');if(el)setPhysicsMath(el,physicsTemplateToTex(q.fisica_formula_latex,null,true));});
+ reconcileQuestionBank(host,paginateBank(host,list,JSON.stringify([s,f,cat,chapterFilter])),q=>`<div class="card physics-bank-card" data-question-id="${esc(q.id)}">${physicsChapterCardHTML(q)}<div class="toolbar"><div>${physicsInlineCategoryHTML(q)}<span class="tag physics-kind-tag">${esc(physicsKindLabel(q))}</span></div>${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}</div>${q.imagem?`<div class="img"><img src="${esc(q.imagem)}" alt="Imagem da pergunta"></div>`:''}${q.fisica_formula_latex?`<div class="physics-bank-formula" data-physics-formula-id="${esc(q.id)}"></div><div class="small physics-bank-unit"><strong>Nomes:</strong> ${esc(physicsRequiresName(q)?physicsNamesForQuestion(q).join(' · ')||'—':'Não solicitados')}</div><div class="small physics-bank-unit"><strong>Unidade:</strong> ${esc(physicsRequiresUnit(q)?physicsUnitAnswers(q)[0]||'—':'Não solicitada')}</div>`:`<div class="q">${formatQuestionText(q.pergunta,false)}</div><div class="ans"><strong>Resposta:</strong> ${esc(answerSummary(q))}</div>`}${q.explicacao?`<div class="small" style="margin-top:8px"><strong>Nota:</strong> ${esc(q.explicacao)}</div>`:''}</div>`,initializeBankMath);
  syncPhysicsChapterSelectionUI();
 }
 
 function createPhysicsQuestion(){
+ if(questionSaveInFlight||inlineImageUploads||generalImageReads)return;
  questionEditContext=null;document.querySelector('[data-panel="editor"]')?.click();clearEditor(false);document.getElementById('questionArea').value='fisica';document.getElementById('type').value='fill';document.getElementById('category').value=document.getElementById('physicsCategoryFilter')?.value||'Física — Térmica';document.getElementById('editorTitle').textContent='Criar pergunta de Física';toggleFields();togglePhysicsEditor();const chapter=document.getElementById('physicsChapterFilter')?.value||'';if(chapter.startsWith('chapter:'))document.getElementById('physicsEditorChapter').value=chapter.slice(8);updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -4090,10 +4176,10 @@ function renderCroatianBank(){
  if(!host)return;
  const s=norm(document.getElementById('croatianSearch')?.value||'');
  const f=document.getElementById('croatianFilter')?.value||'';
- const list=croatianQuestions().filter(q=>(!f||q.tipo===f)&&(!s||norm((q.categoria||'')+' '+(q.pergunta||'')+' '+answerSummary(q)).includes(s)));
+ const list=croatianQuestions().filter(q=>(!f||q.tipo===f)&&(!s||cachedBankSearch(q).includes(s)));
  const count=document.getElementById('croatianBankCount');
- if(count)count.textContent=croatianQuestions().length;
- reconcileQuestionBank(host,list,q=>`<div class="card" data-question-id="${esc(q.id)}">
+ if(count)count.textContent=list.length===croatianQuestions().length?String(list.length):`${list.length} de ${croatianQuestions().length}`;
+ reconcileQuestionBank(host,paginateBank(host,list,JSON.stringify([s,f])),q=>`<div class="card" data-question-id="${esc(q.id)}">
    <div class="toolbar">
      <div><span class="tag">🇭🇷 ${esc(q.categoria||'Croata')}</span><span class="tag question-area-tag">Croata</span></div>
      ${IS_ADMIN?`<div class="actions"><button class="secondary" onclick="editQuestion('${q.id}')">Editar</button><button class="danger" onclick="deleteQuestion('${q.id}')">Apagar</button></div>`:''}
@@ -4106,6 +4192,7 @@ function renderCroatianBank(){
 }
 
 function createCroatianQuestion(){
+ if(questionSaveInFlight||inlineImageUploads||generalImageReads)return;
  questionEditContext=null;
  document.querySelector('[data-panel="editor"]')?.click();
  clearEditor(false);
@@ -4125,9 +4212,9 @@ function renderBank(){
    const group=q.grupo||'teoria';
    return (!f||q.tipo===f) &&
           (!area||group===area) &&
-          (!s||norm(q.categoria+' '+q.pergunta+' '+answerSummary(q)).includes(s));
+          (!s||cachedBankSearch(q).includes(s));
  });
- document.getElementById('bankCount').textContent=roadQuestions.length;
+ document.getElementById('bankCount').textContent=A.length===roadQuestions.length?String(A.length):`${A.length} de ${roadQuestions.length}`;
 
  let bankDatalist=document.getElementById('bankCategorySuggestions');
  if(!bankDatalist){
@@ -4136,7 +4223,8 @@ function renderBank(){
    document.body.appendChild(bankDatalist);
  }
  bankDatalist.innerHTML=bankCategoryDatalistHTML();
- reconcileQuestionBank(document.getElementById('bankList'),A,q=>`
+ const host=document.getElementById('bankList');
+ reconcileQuestionBank(host,paginateBank(host,A,JSON.stringify([s,f,area])),q=>`
  <div class="item bank-question-item" id="bank-question-${esc(q.id)}" data-question-id="${esc(q.id)}">
    <div class="head">
      <div class="bank-category-block">
@@ -4180,31 +4268,12 @@ function renderBank(){
 
 
 async function moveQuestionArea(id,target){
- if(physicsChapterSaving)return;
- if(!IS_ADMIN)return;
- const q=questions.find(x=>x.id===id);
- if(!q)return;
-
- q.grupo=target==='pratica'?'pratica':'teoria';
- await persistQuestions();
- await loadQuestions();
-
- // Regressa à Base e destaca a pergunta movida.
- activateQuestionPanel('bank');
- const areaFilter=document.getElementById('areaFilter');
- if(areaFilter)areaFilter.value='';
- renderBank();
-
- requestAnimationFrame(()=>{
-   const card=document.querySelector(`[data-question-id="${String(id).replace(/"/g,'\\"')}"]`);
-   if(card){
-     card.scrollIntoView({behavior:'smooth',block:'center'});
-     card.classList.add('question-edit-highlight');
-     setTimeout(()=>card.classList.remove('question-edit-highlight'),2600);
-   }
- });
+ if(!IS_ADMIN||questionWriteBusy())return;
+ const q=questions.find(x=>x.id===id);if(!q)return;
+ const updated={...q,grupo:target==='pratica'?'pratica':'teoria'};
+ const next=questions.map(x=>x===q?updated:x);
+ try{await persistQuestions(next);questions=next;refreshAfterQuestionSave(q,updated);activateQuestionPanel('bank');document.getElementById('areaFilter').value='';bankPageTarget.bankList=String(id);renderBank();requestAnimationFrame(()=>document.querySelector(`#bankList [data-question-id="${CSS.escape(String(id))}"]`)?.scrollIntoView({block:'center',behavior:'instant'}));}catch(e){bankWriteError(e);}
 }
-
 function activateQuestionPanel(panelName){
  const tab=document.querySelector(`[data-panel="${panelName}"]`);
  const panel=document.getElementById(panelName);
@@ -4244,6 +4313,7 @@ function returnToEditedQuestion(questionId,highlight=true){
    if(extra?.value&&extra.value!==(panel==='physicsBase'?physicsCategoryOf(q):group))extra.value='';
    const chapter=panel==='physicsBase'?document.getElementById('physicsChapterFilter'):null;if(chapter?.value&&!physicsMatchesChapter(q,chapter.value))chapter.value='';
  }
+ bankPageTarget[panel==='physicsBase'?'physicsBankList':panel==='croatianBase'?'croatianBankList':'bankList']=String(questionId);
  if(panel==='physicsBase')renderPhysicsBank();else if(panel==='croatianBase')renderCroatianBank();else renderBank();
  requestAnimationFrame(()=>{
    const card=document.getElementById(panel)?.querySelector(`[data-question-id="${CSS.escape(String(questionId))}"]`);
@@ -4845,17 +4915,17 @@ function insertEditorNodeAtCaret(node){
 
 async function insertInlineImageFiles(files){
  const list=[...(files||[])].filter(f=>String(f.type||'').startsWith('image/'));
- if(!list.length)return;
-
- for(const file of list){
-   try{
-     pushFillUndoState?.();
-     const path=await uploadInlineImageFile(file);
-     insertEditorNodeAtCaret(createEditorImageNode(path));
-   }catch(e){
-     saveMsg(e.message,false);
+ if(!list.length||questionSaveInFlight)return;
+ inlineImageUploads++;
+ try{
+   for(const file of list){
+     try{
+       pushFillUndoState?.();
+       const path=await uploadInlineImageFile(file);
+       insertEditorNodeAtCaret(createEditorImageNode(path));
+     }catch(e){saveMsg(e.message,false);}
    }
- }
+ }finally{inlineImageUploads--;}
 }
 
 function removeEditorImage(button){
@@ -5862,12 +5932,15 @@ if(inlineImageBtn&&inlineImageFile){
 document.getElementById('imageFile').addEventListener('change',e=>{
  const f=e.target.files[0];
  if(!f)return;
- const r=new FileReader();
+ const r=new FileReader();generalImageReads++;
  r.onload=()=>{
+   if(document.getElementById('imageFile').files[0]!==f)return;
    currentImage=r.result;
    document.getElementById('preview').innerHTML=`<img src="${currentImage}">`;
    updateGeneralImageRemoveButton();
  };
+ r.onerror=()=>saveMsg('Não foi possível ler a imagem selecionada.',false);
+ r.onloadend=()=>{generalImageReads--;};
  r.readAsDataURL(f);
 });
 
@@ -5924,8 +5997,11 @@ function refreshAfterQuestionSave(previous,next){
 }
 let questionSaveInFlight=false;
 async function saveQuestion(){
- if(!IS_ADMIN||questionSaveInFlight||physicsChapterSaving)return;
+ if(!IS_ADMIN||questionWriteBusy())return;
+ if(inlineImageUploads||generalImageReads){saveMsg('Ainda há imagens a carregar. Aguarde a conclusão antes de guardar.',false);return;}
+ if(!durableStores.questions.revision){saveMsg('Base não carregada com segurança. Verifique o servidor antes de gravar.',false);return;}
  questionSaveInFlight=true;
+ const editorDuringSave=document.getElementById('editor');if(editorDuringSave)editorDuringSave.inert=true;
  const saveButton=document.querySelector('#editor button[onclick="saveQuestion()"]');
  if(saveButton){saveButton.disabled=true;saveButton.textContent='A guardar…';}
  try{
@@ -5936,7 +6012,7 @@ async function saveQuestion(){
   pergunta=fillData.pergunta.trim();
   if(!pergunta&&physicsFormula)pergunta='****Fórmula de Física****';
   if(!pergunta){saveMsg('Escreva o enunciado.',false);return}
-  const id=document.getElementById('editId').value||('q-'+Date.now());
+  const id=document.getElementById('editId').value||(newQuestionId??=freshRecordId('q'));
   const previousQuestion=questions.find(x=>x.id===id);
   const chapter=area==='fisica'?(document.getElementById('physicsEditorChapter')?.value||''):'';
   if(area==='fisica'){
@@ -5948,6 +6024,7 @@ async function saveQuestion(){
     if(chapter)q.capitulo=chapter;
     q.fisica_tipo=document.getElementById('physicsKind')?.value||previousQuestion?.fisica_tipo||'derivada';
     q.fisica_foco=document.getElementById('physicsFocus')?.value?.trim()||previousQuestion?.fisica_foco||'';
+    q.fisica_formula_latex=physicsFormula;
     if(physicsFormula){
       const markers=physicsFormulaMarkers(physicsFormula);
       if(!markers.length){saveMsg('Na fórmula de Física, marque pelo menos um espaço com [[...]].',false);return;}
@@ -5998,19 +6075,23 @@ async function saveQuestion(){
   else{q.frase_correta=document.getElementById('statementCorrect').value==='true';q.palavra_errada=document.getElementById('wrongWord').value.trim();q.palavra_correta=document.getElementById('correctWord').value.trim();if(!q.frase_correta&&(!q.palavra_errada||!q.palavra_correta)){saveMsg('Indique a palavra errada e a correta.',false);return}}
   const idx=questions.findIndex(x=>x.id===id),wasEditing=idx>=0&&!!questionEditContext;
   const next=questions.slice();if(idx>=0)next[idx]=q;else next.push(q);
-  ensurePhysicsFormulaMetadata(q);
+  // Não substituir as escolhas explícitas do editor pelos exemplos originais.
+  recordPendingQuestion(q);
   await persistQuestions(next);
+  clearPendingQuestion(q.id);
   questions=next;
   // The server has acknowledged the write; preserve the saved data even if a UI refresh fails.
   try{
     refreshAfterQuestionSave(previousQuestion,q);
     clearEditor(false);
-    if(wasEditing)returnToEditedQuestion(id,true);else saveMsg('Pergunta gravada em data/perguntas.json.',true);
+    if(wasEditing){returnToEditedQuestion(id,true);const status=document.getElementById('modeStatus');if(status)status.textContent='Modo administrador local — última gravação confirmada no disco.';}else saveMsg('Pergunta gravada e verificada em data/perguntas.json.',true);
   }catch(uiError){console.error(uiError);saveMsg('Pergunta gravada. Atualize a página se a lista não estiver atualizada.',true);}
  }catch(e){saveMsg(e.message,false)}
- finally{questionSaveInFlight=false;if(saveButton){saveButton.disabled=false;saveButton.textContent='Guardar pergunta';}}
+ finally{questionSaveInFlight=false;if(editorDuringSave)editorDuringSave.inert=false;if(saveButton){saveButton.disabled=false;saveButton.textContent='Guardar pergunta';}}
 }
 function clearEditor(returnAfterCancel=true){
+ if(returnAfterCancel&&(questionSaveInFlight||inlineImageUploads||generalImageReads))return;
+ newQuestionId=null;
  const cancelTarget=returnAfterCancel&&questionEditContext?questionEditContext.id:null;
  document.getElementById('editorTitle').textContent='Criar nova pergunta';
  ['editId','category','physicsEditorChapter','prompt','explanation','wrongWord','correctWord','physicsFocus','physicsFormulaLatex','physicsUnit','physicsUnitAlternatives'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
@@ -6043,7 +6124,12 @@ function repairAnswerFieldMetadata(q){
 }
 
 function editQuestion(id){
- const q=repairAnswerFieldMetadata(questions.find(x=>x.id===id));if(!q)return;captureQuestionEditContext(id);document.querySelector('[data-panel="editor"]').click();document.getElementById('editorTitle').textContent='Editar pergunta';document.getElementById('editId').value=q.id;document.getElementById('category').value=q.categoria||'';document.getElementById('type').value=q.tipo;
+ if(questionSaveInFlight||inlineImageUploads||generalImageReads)return;
+ const q=repairAnswerFieldMetadata(questions.find(x=>x.id===id));if(!q)return;loadQuestionIntoEditor(q,true);
+}
+function loadQuestionIntoEditor(q,existing){
+ if(existing)captureQuestionEditContext(q.id);else questionEditContext=null;
+ document.querySelector('[data-panel="editor"]').click();document.getElementById('editorTitle').textContent='Editar pergunta';document.getElementById('editId').value=q.id;document.getElementById('category').value=q.categoria||'';document.getElementById('type').value=q.tipo;
  document.getElementById('questionArea').value=q.grupo||'teoria';document.getElementById('explanation').value=q.explicacao||'';
  document.getElementById('prompt').value='';
  if(q.grupo==='fisica'&&q.fisica_formula_latex)loadFillVisualEditor(physicsCleanLegacyPromptText(q),[],[],[]);
@@ -6061,17 +6147,17 @@ function editQuestion(id){
  currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();syncPhysicsEditorChapter();document.getElementById('physicsEditorChapter').value=q.grupo==='fisica'?physicsChapterOf(q):'';updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 async function deleteQuestion(id){
- if(physicsChapterSaving)return;
- if(!confirm('Apagar esta pergunta?'))return;
- questions=questions.filter(q=>q.id!==id);
- masteredQuestionIds.delete(String(id));
- saveTrainingProgress();
- await persistQuestions();
- await loadQuestions();
+ if(!IS_ADMIN||questionWriteBusy())return;
+ if(!confirm('Apagar esta pergunta? Será criada uma cópia de segurança antes da eliminação.'))return;
+ const q=questions.find(x=>String(x.id)===String(id));if(!q)return;
+ const next=questions.filter(x=>String(x.id)!==String(id));
+ try{await persistQuestions(next,physicsChapterCatalogue,[String(id)]);questions=next;masteredQuestionIds.delete(String(id));saveTrainingProgress();pruneTrainingProgress();
+ rebuildTrainingForCategoryFilter('theory');rebuildTrainingForCategoryFilter('practice');
+ loadCroatianProgress();currentCroatianId=null;previousCroatianId=null;document.getElementById('croatianQuiz')?.replaceChildren();updateCroatianStats();
+ loadPhysicsProgress();renderPhysicsTrainingCategories();updatePhysicsStats();
+ renderCategoryGameSelection();if(categoryGame.active){loadCategoryGameSession(categoryGame.mode,categoryGame.selected);updateCategoryGameStats();nextCategoryGameQuestion(true);}
+ renderVisibleQuestionBank();}catch(e){bankWriteError(e);}
 }
-
-
-
 
 function renderCategoryGameQuiz(){
   const q=currentCategoryGameQuestion();
@@ -7016,20 +7102,10 @@ function practiceFinishCorrection(i){
 async function fetchExpressions(){
  const url = IS_ADMIN ? '/api/expressions' : `data/expressoes.json?v=${Date.now()}`;
  const r = await fetch(url,{cache:'no-store'});
- if(!r.ok) throw new Error('Não foi possível carregar as expressões.');
- return await r.json();
+ return readDurableStore('expressions',r);
 }
 
-async function persistExpressions(){
- if(!IS_ADMIN) throw new Error('A edição das expressões só está disponível em localhost.');
- const r = await fetch('/api/expressions',{
-   method:'PUT',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify(expressions)
- });
- if(!r.ok) throw new Error('Não foi possível gravar data/expressoes.json.');
-}
-
+async function persistExpressions(next=expressions,deletes=[]){return writeDurableStore('expressions',next,deletes);}
 async function loadExpressions(){
  try{
    expressions = await fetchExpressions();
@@ -7041,7 +7117,7 @@ async function loadExpressions(){
    document.getElementById('exprTotal').textContent = expressions.length;
    document.getElementById('exprCorrect').textContent = '0';
    document.getElementById('exprAnswered').textContent = '0';
-   renderExpressionBank();
+   if(document.getElementById('expressionBase')?.classList.contains('active'))renderExpressionBank();
    nextExpressionQuestion(true);
  }catch(e){
    document.getElementById('expressionQuiz').innerHTML =
@@ -7193,8 +7269,8 @@ function renderExpressionBank(){
  const list = expressions.filter(e =>
    !s || norm((e.definicao||'')+' '+(e.expressao||'')+' '+(e.nota||'')).includes(s)
  );
- document.getElementById('exprBankCount').textContent = expressions.length;
- host.innerHTML = list.map(e=>`
+ document.getElementById('exprBankCount').textContent = list.length===expressions.length?String(list.length):`${list.length} de ${expressions.length}`;
+ host.innerHTML = paginateBank(host,list,s).map(e=>`
    <div class="item">
      <div class="head">
        <div>
@@ -7219,8 +7295,9 @@ function expressionSaveMessage(msg,ok){
 }
 
 async function saveExpression(){
+ if(!IS_ADMIN||expressionSaveInFlight||durableStores.expressions.busy)return;
+ expressionSaveInFlight=true;
  try{
-   if(!IS_ADMIN) return;
    const definicao = document.getElementById('exprDefinition').value.trim();
    const expressao = document.getElementById('exprText').value.trim();
    if(!definicao || !expressao){
@@ -7233,7 +7310,7 @@ async function saveExpression(){
      ? alternativasRaw.split('|').map(x=>x.trim()).filter(Boolean)
      : [];
 
-   const id = document.getElementById('exprEditId').value || ('expr-'+Date.now());
+   const id = document.getElementById('exprEditId').value || (newExpressionId??=freshRecordId('expr'));
    const obj = {
      id,
      definicao,
@@ -7242,20 +7319,19 @@ async function saveExpression(){
      nota: document.getElementById('exprNote').value.trim()
    };
 
-   const idx = expressions.findIndex(x=>x.id===id);
-   if(idx>=0) expressions[idx]=obj;
-   else expressions.push(obj);
-
-   await persistExpressions();
-   expressionSaveMessage('Expressão gravada em data/expressoes.json.',true);
-   clearExpressionEditor();
-   await loadExpressions();
- }catch(e){
-   expressionSaveMessage(e.message,false);
- }
+   const idx = expressions.findIndex(x=>x.id===id), next=expressions.slice();
+   if(idx>=0)next[idx]=obj;else next.push(obj);
+   await persistExpressions(next);expressions=next;
+   restartExpressionTraining();
+   clearExpressionEditor();expressionSaveMessage('Expressão gravada e verificada.',true);
+   document.getElementById('exprTotal').textContent=expressions.length;
+   if(document.getElementById('expressionBase')?.classList.contains('active'))renderExpressionBank();
+ }catch(e){expressionSaveMessage(e.message,false);}
+ finally{expressionSaveInFlight=false;}
 }
 
 function clearExpressionEditor(){
+ newExpressionId=null;
  document.getElementById('exprEditorTitle').textContent = 'Adicionar expressão';
  ['exprEditId','exprDefinition','exprText','exprAlternatives','exprNote'].forEach(id=>{
    document.getElementById(id).value='';
@@ -7265,7 +7341,7 @@ function clearExpressionEditor(){
 }
 
 function editExpression(id){
- if(!IS_ADMIN) return;
+ if(!IS_ADMIN||expressionSaveInFlight) return;
  const e = expressions.find(x=>x.id===id);
  if(!e) return;
  document.querySelector('[data-panel="expressions"]').click();
@@ -7279,11 +7355,10 @@ function editExpression(id){
 }
 
 async function deleteExpression(id){
- if(!IS_ADMIN) return;
- if(!confirm('Apagar esta expressão?')) return;
- expressions = expressions.filter(e=>e.id!==id);
- await persistExpressions();
- await loadExpressions();
+ if(!IS_ADMIN||expressionSaveInFlight||durableStores.expressions.busy)return;
+ if(!confirm('Apagar esta expressão? Será criada uma cópia de segurança.'))return;
+ const next=expressions.filter(e=>String(e.id)!==String(id));
+ try{await persistExpressions(next,[String(id)]);expressions=next;restartExpressionTraining();renderExpressionBank();}catch(e){bankWriteError(e);}
 }
 
 initMode();renderChoiceEditor([],0);toggleFields();updatePromptPreview();loadQuestions();loadExpressions();
@@ -7327,3 +7402,5 @@ document.addEventListener('keydown',e=>{
  if(e.target?.id==='physicsEditorNameInput'&&e.key==='Enter'){e.preventDefault();physicsEditorAddName();}
 });
 installPhysicsLiveEditor();
+
+window.addEventListener('beforeunload',event=>{if(questionSaveInFlight||expressionSaveInFlight||durableStores.questions.busy||durableStores.expressions.busy||inlineImageUploads||generalImageReads){event.preventDefault();event.returnValue='';}});

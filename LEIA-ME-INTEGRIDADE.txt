@@ -1,0 +1,61 @@
+ATUALIZAÇÃO — INTEGRIDADE E PAGINAÇÃO DAS BASES
+10 de dezembro de 2026
+
+INSTALAÇÃO
+1. Pare o servidor Node.js (Ctrl+C na consola onde está a correr).
+2. Faça uma cópia externa da pasta data e da pasta imagens antes de instalar.
+3. Extraia app.js, index.html e server.js para a raiz do projeto, substituindo
+   os três ficheiros anteriores. Não substitua data/perguntas.json,
+   data/expressoes.json, style.css, imagens ou vendor.
+4. Inicie novamente: npm.cmd start (ou node server.js).
+5. Abra http://localhost:3000 e carregue em Ctrl+F5 em todas as abas.
+6. Teste criar e editar uma pergunta; confira a mensagem de gravação verificada.
+
+PROTEÇÃO DOS DADOS
+- Só são enviadas as perguntas/expressões alteradas e as eliminações explícitas.
+- O servidor valida o JSON e os identificadores e recusa bases inválidas.
+- Uma revisão SHA-256 impede gravar por cima de alterações feitas noutra aba.
+- A gravação usa um ficheiro temporário, sincronização em disco, substituição
+  por renomeação e leitura de verificação. O servidor só confirma o sucesso
+  depois de verificar os dados e as cópias de segurança.
+- A pasta .local-backups/perguntas e .local-backups/expressoes é criada
+  automaticamente na primeira gravação com alteração. É guardada uma cópia
+  por versão de conteúdo (nome SHA-256). Ordene os ficheiros por data de
+  modificação para consultar as versões. Não há eliminação automática.
+- As cópias são de JSON; as imagens devem ter a sua própria cópia externa.
+- O catálogo de capítulos permanece no JSON. A importação antiga deixa de
+  reintroduzir perguntas de exemplo em instalações que já têm a área de Física.
+- Uma falha de gravação mantém a edição no ecrã. Depois de uma tentativa de
+  gravação válida, a pergunta pendente pode ser recuperada na mesma sessão/aba
+  através do botão de recuperação, mesmo após atualizar a página. Isto não é
+  um sistema de cópia permanente de rascunhos nem substitui uma cópia externa.
+- Se outra aba alterou a base, não force a escrita: atualize a página e recupere
+  o rascunho. Compare-o com a pergunta atual antes de voltar a guardar.
+- Se o JSON estiver inválido, não crie um ficheiro vazio. Pare o servidor e
+  conserve uma cópia do ficheiro danificado. Examine as versões guardadas,
+  identifique a pretendida e copie-a para data/perguntas.json (ou expressoes.json).
+  Retome o servidor. Restaurar uma versão antiga pode reverter outras alterações.
+
+DESEMPENHO
+A aplicação continua a carregar o JSON em memória uma vez para pesquisa global
+ e treino aleatório, compatível com GitHub Pages. A apresentação das listas é
+ paginada (10, 20 ou 50 cartões; predefinição 20). As fórmulas MathJax na Base de
+ Física são preparadas quando se aproximam da zona visível; imagens dos cartões
+ têm carregamento diferido. A pesquisa espera 180 ms depois da última tecla e
+ reutiliza o texto de pesquisa calculado. Os filtros e a seleção de capítulos
+ abrangem todos os resultados, independentemente da página. A edição regressa
+ à página da pergunta. A gravação não exige recarregar toda a base.
+
+GITHUB PAGES
+Após a validação local, publique normalmente os ficheiros modificados e os dados.
+A pasta .local-backups é local (inclui .gitignore); não a publique. A versão
+pública continua só de leitura. O novo server.js é necessário em localhost.
+
+VALIDAÇÃO
+Versão de referência: atualização de capítulos de 4 de dezembro de 2026.
+16 verificações do servidor Node real em Linux, 24 verificações de interface
+num Chromium isolado com pedidos intermediados para o servidor de teste.
+Dados simulados: 4000 perguntas (1000 de cada área) + 1000 expressões.
+Inclui conflitos, recuperação de rascunho, pesquisa, paginação, edição, criação,
+eliminação e seleção de capítulos. Sintaxe JS validada. Não foram usados os seus
+ficheiros de dados reais nem o seu computador Windows. Teste primeiro localmente.

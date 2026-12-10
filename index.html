@@ -76,6 +76,11 @@ body.physics-live-lock{overflow:hidden;}
 .physics-chapter-tag{background:#e8f0fc;color:#184a94;overflow-wrap:anywhere;white-space:normal;}
 .physics-editor-chapter{margin:12px 0 16px;}
 </style>
+<style>
+.bank-pagination{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 0;scroll-margin-top:12px}
+.bank-pagination button,.bank-pagination select{width:auto;min-width:0;margin:0;font-size:14px;padding:8px 11px}
+.bank-pagination .small{font-variant-numeric:tabular-nums;min-width:125px;text-align:center}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -85,6 +90,7 @@ body.physics-live-lock{overflow:hidden;}
 </header>
 
 <div id="modeStatus" class="status">A iniciar…</div>
+<button type="button" class="secondary admin-only" id="recoverPendingQuestion" hidden onclick="recoverPendingQuestion()">Recuperar última gravação não confirmada</button>
 
 <nav class="tabs">
 <button class="tab active" data-panel="train">🎯 Treinar</button>
@@ -193,7 +199,7 @@ body.physics-live-lock{overflow:hidden;}
 <span class="pill"><span id="bankCount">0</span> perguntas</span>
 </div>
 <div class="grid">
-<div><label>Pesquisar</label><input id="search" oninput="renderBank()" placeholder="Ex.: sinalização"></div>
+<div><label>Pesquisar</label><input id="search" oninput="scheduleBankSearch('bankList')" placeholder="Ex.: sinalização"></div>
 <div><label>Tipo</label><select id="filter" onchange="renderBank()"><option value="">Todos</option><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Certa/errada + corrigir palavra</option></select></div>
 <div><label>Área</label><select id="areaFilter" onchange="renderBank()"><option value="">Todas</option><option value="teoria">Teoria</option><option value="pratica">Prática de condução</option></select></div>
 </div>
@@ -263,7 +269,7 @@ body.physics-live-lock{overflow:hidden;}
 </div>
 <div>
 <label>Pesquisar</label>
-<input id="exprSearch" oninput="renderExpressionBank()" placeholder="Pesquisar definição ou expressão...">
+<input id="exprSearch" oninput="scheduleBankSearch('expressionBank')" placeholder="Pesquisar definição ou expressão...">
 </div>
 </div>
 <div id="expressionBank"></div>
@@ -327,7 +333,7 @@ body.physics-live-lock{overflow:hidden;}
       </div>
     </div>
     <div class="grid">
-      <div><label>Pesquisar</label><input id="croatianSearch" oninput="renderCroatianBank()" placeholder="Ex.: família, baka, números..."></div>
+      <div><label>Pesquisar</label><input id="croatianSearch" oninput="scheduleBankSearch('croatianBankList')" placeholder="Ex.: família, baka, números..."></div>
       <div><label>Tipo</label><select id="croatianFilter" onchange="renderCroatianBank()"><option value="">Todos</option><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Certa/errada + corrigir palavra</option></select></div>
     </div>
   </div>
@@ -379,7 +385,7 @@ body.physics-live-lock{overflow:hidden;}
       </div>
     </div>
     <div class="grid">
-      <div><label>Pesquisar</label><input id="physicsSearch" oninput="renderPhysicsBank()" placeholder="Ex.: gradiente, Stefan, R_eq, dilatação..."></div>
+      <div><label>Pesquisar</label><input id="physicsSearch" oninput="scheduleBankSearch('physicsBankList')" placeholder="Ex.: gradiente, Stefan, R_eq, dilatação..."></div>
       <div><label>Tipo de pergunta</label><select id="physicsFilter" onchange="renderPhysicsBank()"><option value="">Todos</option><option value="fill">Preencher espaços</option><option value="choice">Escolha múltipla</option><option value="correct">Certa/errada + corrigir palavra</option></select></div>
       <div><label>Categoria</label><select id="physicsCategoryFilter" onchange="renderPhysicsBank()"><option value="">Todas</option></select></div>
       <div><label for="physicsChapterFilter">Capítulo</label><select id="physicsChapterFilter" onchange="renderPhysicsBank()"><option value="">Todos os capítulos</option><option value="none">Sem capítulo</option></select></div>
@@ -626,6 +632,6 @@ window.MathJax={
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js"></script>
-<script src="app.js?v=20261204-capitulos-fisica-v1"></script>
+<script src="app.js?v=20261210-integridade-paginacao-v1"></script>
 </body>
 </html>
