@@ -2819,68 +2819,22 @@ function selectEditorTable(wrap){
 
 function cloneSelectedEditorTableData(){
  if(!selectedEditorTable)return null;
- const data=collectEditorTableData(selectedEditorTable,node=>{
+ const data=collectEditorTableData(selectedEditorTable,function walk(node){
    if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||'';
    if(node.nodeType!==Node.ELEMENT_NODE)return '';
-   const el=node;
-
-   if(el.classList?.contains('fill-slot')){
-     const mode=el.getAttribute('data-slot-mode')==='set'?'set':'single';
-     // Para cópia estrutural, mantém apenas o marcador; os metadados são serializados via pergunta.
-     return '[[]]';
-   }
-
-   if(el.hasAttribute?.('data-editor-bold')){
-     return visualBoldMarkup(el);
-   }
-
-   if(el.tagName==='BR')return '\n';
-
-   let out='';
-   el.childNodes.forEach(child=>out+=arguments.callee(child));
-   return out;
+   if(node.matches('.fill-slot,[data-multi-slot]'))return '[[]]';
+   if(node.matches('[data-editor-image],img')){const src=node.tagName==='IMG'?node.getAttribute('src'):editorImagePath(node);if(!src)throw new Error('Imagem sem referência.');return `{{img:${src}}}`;}
+   if(node.matches('[data-editor-bold]'))return serializeVisualBold(node,walk);
+   if(node.matches('[data-editor-separator],hr'))return '\n---\n';
+   if(node.tagName==='BR')return '\n';
+   return [...node.childNodes].map(walk).join('');
  });
  return JSON.parse(JSON.stringify(data));
 }
-
 function copySelectedEditorTableToClipboard(){
  if(!selectedEditorTable)return false;
-
- const data=collectEditorTableData(selectedEditorTable,node=>{
-   if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||'';
-   if(node.nodeType!==Node.ELEMENT_NODE)return '';
-   const el=node;
-
-   if(el.classList?.contains('fill-slot')){
-     return '[[]]';
-   }
-
-   if(el.hasAttribute?.('data-editor-bold')){
-     return visualBoldMarkup(el);
-   }
-
-   if(el.tagName==='BR')return '\n';
-
-   let out='';
-   el.childNodes.forEach(child=>{
-     if(child.nodeType===Node.TEXT_NODE)out+=child.nodeValue||'';
-     else if(child.nodeType===Node.ELEMENT_NODE){
-       const childEl=child;
-       if(childEl.classList?.contains('fill-slot'))out+='[[]]';
-       else if(childEl.hasAttribute?.('data-editor-bold'))out+=visualBoldMarkup(childEl);
-       else out+=childEl.textContent||'';
-     }
-   });
-   return out;
- });
-
- copiedEditorTableData=JSON.parse(JSON.stringify(data));
-
- try{
-   const encoded=encodeTableData(data);
-   navigator.clipboard?.writeText(`{{tbl64:${encoded}}}`);
- }catch{}
-
+ copiedEditorTableData=cloneSelectedEditorTableData();
+ try{navigator.clipboard?.writeText(`{{tbl64:${encodeTableData(copiedEditorTableData)}}}`);}catch{}
  return true;
 }
 
@@ -4792,7 +4746,7 @@ function createEditorImageNode(src=''){
  wrap.setAttribute('data-src',src);
 
  const img=document.createElement('img');
- img.src=src;
+ img.src=src;img.draggable=false;
  img.alt='Imagem do enunciado';img.setAttribute('data-image-zoom','1');img.tabIndex=0;img.setAttribute('role','button');img.title='Ampliar imagem';img.setAttribute('aria-label','Ampliar imagem do enunciado');
 
  const remove=document.createElement('button');
@@ -4855,6 +4809,7 @@ function restoreFillEditorRange(){
  sel.removeAllRanges();
  if(lastFillEditorRange){
    try{
+     if(!editor.contains(lastFillEditorRange.startContainer)||!editor.contains(lastFillEditorRange.endContainer))throw new Error("Posição antiga");
      sel.addRange(lastFillEditorRange);
      return;
    }catch{}
@@ -4880,6 +4835,20 @@ function insertEditorNodeAtCaret(node){
  const range=sel.getRangeAt(0);
  // Inserir uma imagem não deve apagar uma seleção de texto.
  range.collapse(false);
+ const at=range.startContainer,element=at.nodeType===Node.ELEMENT_NODE?at:at.parentElement;
+ const atomic=element?.closest('[data-editor-image],.fill-slot,[data-multi-slot],[data-editor-separator],.editor-table-controls');
+ if(atomic&&editor.contains(atomic)){
+   const outside=atomic.closest('[data-editor-table]')&&atomic.matches('.editor-table-controls')?atomic.closest('[data-editor-table]'):atomic;
+   range.setStartAfter(outside);range.collapse(true);
+ }
+ const point=range.startContainer,pointEl=point.nodeType===Node.ELEMENT_NODE?point:point.parentElement;
+ const bold=pointEl?.closest('[data-editor-bold]');
+ if(bold&&editor.contains(bold)){
+   const tail=document.createRange();tail.selectNodeContents(bold);tail.setStart(range.startContainer,range.startOffset);
+   const suffix=createBoldNode('',bold.getAttribute('data-editor-bold')!=='2');suffix.appendChild(tail.extractContents());
+   if(suffix.hasChildNodes())bold.after(suffix);
+   range.setStartAfter(bold);range.collapse(true);
+ }
  range.insertNode(node);
 
  // Espaço editável a seguir à imagem para facilitar continuar a escrever.
@@ -4906,12 +4875,13 @@ async function insertInlineImageFiles(files){
        insertEditorNodeAtCaret(createEditorImageNode(path));
      }catch(e){saveMsg(e.message,false);}
    }
- }finally{inlineImageUploads--;}
+ }finally{inlineImageUploads--;if(IS_ADMIN){try{await saveQuestionEditorDraft("rascunho",true);}catch(e){saveMsg(e.message,false);}}}
 }
 
 function removeEditorImage(button){
  const node=button?.closest('[data-editor-image]');
  if(!node)return;
+ if(!confirm('Remover esta imagem do enunciado? Pode desfazer com Ctrl + Z.'))return;
  pushFillUndoState?.();
  node.remove();
  normalizeFillEditorAfterDelete?.();
@@ -4931,6 +4901,58 @@ function visualBoldMarkup(el,content=el.textContent||''){
  const mark=el.getAttribute('data-editor-bold')==='2'?'**':'****';
  return content?mark+content+mark:'';
 }
+
+// Formatting is not a container for serializing multimedia controls as text.
+function serializeVisualBold(el,walk){
+ const mark=el.getAttribute('data-editor-bold')==='2'?'**':'****';
+ let out='',plain='';
+ function flush(){
+   if(!plain)return;
+   out+=plain.split(/(\r?\n)/).map(t=>!t||/^\r?\n$/.test(t)?t:mark+t+mark).join('');plain='';
+ }
+ function visit(node){
+   if(node.nodeType===Node.TEXT_NODE){plain+=String(node.nodeValue||'').replace(/\uFEFF/g,'');return;}
+   if(node.nodeType!==Node.ELEMENT_NODE)return;
+   if(node.matches('[data-editor-image],img,[data-editor-table],.fill-slot,[data-multi-slot],[data-editor-separator],hr,[data-editor-bold],[data-remove-editor-image]')){flush();out+=walk(node);return;}
+   if(node.tagName==='BR'){flush();out+='\n';return;}
+   if(node.matches('div,p')){flush();if(out&&!out.endsWith('\n'))out+='\n';}
+   for(const child of node.childNodes)visit(child);
+   if(node.matches('div,p')){flush();if(!out.endsWith('\n'))out+='\n';}
+ }
+ for(const child of el.childNodes)visit(child);flush();return out;
+}
+function editorImagePath(el){return String(el.getAttribute('data-src')||el.querySelector('img')?.getAttribute('src')||'').trim();}
+function editorImagePaths(editor){
+ const paths=[];
+ for(const el of editor.querySelectorAll('[data-editor-image],img')){
+   if(el.tagName==='IMG'&&el.closest('[data-editor-image]'))continue;
+   const src=el.tagName==='IMG'?el.getAttribute('src'):editorImagePath(el);
+   if(!src||/[}\r\n]/.test(src))throw new Error('Imagem sem referência válida. Recupere o rascunho antes de guardar.');
+   paths.push(src);
+ }
+ return paths;
+}
+function serializedImagePaths(raw,depth=0){
+ if(depth>30)throw new Error('Tabela com estrutura inválida.');
+ const paths=[];
+ for(const m of String(raw||'').matchAll(/\{\{img:([^}]+)\}\}|\{\{tbl64:([A-Za-z0-9+/=]+)\}\}/g)){
+   if(m[1]!==undefined)paths.push(m[1]);
+   else {const table=decodeTableData(m[2]);if(!table)throw new Error('Tabela inválida.');for(const row of table.rows||[])for(const cell of row.cells||[])paths.push(...serializedImagePaths(cell,depth+1));}
+ }
+ return paths;
+}
+function assertVisualImageIntegrity(editor,raw){
+ for(const button of editor.querySelectorAll('[data-remove-editor-image]'))if(!button.closest('[data-editor-image]'))throw new Error('Foi encontrado um botão de imagem sem referência. Recupere um rascunho antes de guardar.');
+ const expected=editorImagePaths(editor),actual=serializedImagePaths(raw);
+ // Raw image tokens typed by the user may legitimately add paths; no live image may disappear.
+ const counts=new Map();for(const path of actual)counts.set(path,(counts.get(path)||0)+1);
+ for(const path of expected){if(!(counts.get(path)>0))throw new Error('Uma imagem do enunciado não foi serializada. A gravação foi bloqueada para proteger o conteúdo.');counts.set(path,counts.get(path)-1);}
+}
+function rangeTouchesEditorImage(range,editor){
+ if(!range||range.collapsed)return false;
+ return [...editor.querySelectorAll('[data-editor-image]')].some(el=>{try{return range.intersectsNode(el);}catch{return false;}});
+}
+function warnProtectedImage(){saveMsg('Para remover uma imagem, utilize apenas o botão × junto à própria imagem.',false);}
 
 function createSeparatorNode(){
  const wrap=document.createElement('span');
@@ -4981,7 +5003,7 @@ function appendVisualInline(container,text,respostas){
        container.appendChild(createFillSlot(accepted, 'single', []));
      }
    }else{
-     container.appendChild(createBoldNode(m[6]||m[7]||'',m[6]!==undefined));
+     const bold=createBoldNode('',m[6]!==undefined);appendVisualInline(bold,m[6]||m[7]||'',respostas);container.appendChild(bold);
    }
 
    last=tokenRe.lastIndex;
@@ -5352,6 +5374,9 @@ function installFillEditorDeletionUX(){
  editor.addEventListener('beforeinput',e=>{
    if(fillUndoState.restoring)return;
    if(e.inputType==='historyUndo'||e.inputType==='historyRedo')return;
+   const selection=window.getSelection();
+   if(selection?.rangeCount&&rangeTouchesEditorImage(selection.getRangeAt(0),editor)){e.preventDefault();warnProtectedImage();return;}
+   if(e.inputType.startsWith('delete')&&selection?.rangeCount&&selection.isCollapsed){const atomic=adjacentAtomicForCaret(selection.getRangeAt(0),e.inputType.includes('Backward')?'Backspace':'Delete');if(atomic?.matches('[data-editor-image]')){e.preventDefault();warnProtectedImage();return;}}
    pushFillUndoState();
  });
 
@@ -5402,6 +5427,7 @@ function installFillEditorDeletionUX(){
    if(sel && sel.rangeCount && !sel.getRangeAt(0).collapsed){
      const range=sel.getRangeAt(0);
 
+     if(rangeTouchesEditorImage(range,editor)){e.preventDefault();warnProtectedImage();return;}
      const protectedTables=[...editor.querySelectorAll('[data-editor-table]')]
        .filter(tbl=>{
          try{const cell=n=>(n.nodeType===1?n:n.parentElement)?.closest('td,th');const a=cell(range.startContainer),b=cell(range.endContainer);return range.intersectsNode(tbl)&&!(a&&a===b&&tbl.contains(a));}catch{return false}
@@ -5451,6 +5477,7 @@ function installFillEditorDeletionUX(){
 
      const atomic=adjacentAtomicForCaret(range,e.key);
      if(atomic){
+       if(atomic.matches('[data-editor-image]')){e.preventDefault();warnProtectedImage();return;}
        e.preventDefault();
        pushFillUndoState();
        const parent=atomic.parentNode;
@@ -5580,10 +5607,11 @@ function serializeFillEditor(){
      if(!src)throw new Error('Imagem sem referência. A gravação foi bloqueada.');
      return `{{img:${src}}}`;
    }
+   if(el.hasAttribute('data-remove-editor-image'))throw new Error('Botão de imagem sem referência. Recupere o rascunho.');
    if(el.tagName==='IMG'){const src=el.getAttribute('src');if(!src)throw new Error('Imagem sem referência.');return `{{img:${src}}}`;}
 
    if(el.hasAttribute?.('data-editor-bold')){
-     return visualBoldMarkup(el);
+     return serializeVisualBold(el,walk);
    }
 
    if(el.hasAttribute?.('data-editor-separator')||el.tagName==='HR'){
@@ -5602,6 +5630,7 @@ function serializeFillEditor(){
  }
 
  const pergunta=resolveSeparators(joinNodes(editor.childNodes));
+ assertVisualImageIntegrity(editor,pergunta);
  return {
    pergunta:pergunta.replace(/^\n+|\n+$/g,''),
    respostas,
@@ -5621,8 +5650,8 @@ function currentRawPrompt(){
 function updatePromptPreview(){
  const p=document.getElementById('promptPreview');
  if(!p)return;
- const raw=currentRawPrompt();
- p.innerHTML=raw?formatQuestionText(raw,false):'<span class="small">O enunciado aparecerá aqui.</span>';
+ try{const raw=currentRawPrompt();
+ p.innerHTML=raw?formatQuestionText(raw,false):'<span class="small">O enunciado aparecerá aqui.</span>';}catch(e){p.textContent='Pré-visualização bloqueada: '+e.message;}
 }
 
 function visualFragmentToClipboardText(root){
@@ -5652,8 +5681,10 @@ function visualFragmentToClipboardText(root){
        return src?`{{img:${src}}}`:'';
      }
      if(el.hasAttribute?.('data-editor-bold')){
-       return visualBoldMarkup(el);
+       return serializeVisualBold(el,walk);
      }
+     if(el.tagName==='IMG'){const src=el.getAttribute('src');return src?`{{img:${src}}}`:'';}
+     if(el.hasAttribute?.('data-remove-editor-image'))return '';
      if(el.hasAttribute?.('data-editor-separator')){
        return '\n---\n';
      }
@@ -5672,26 +5703,26 @@ function clipboardTextToVisualFragment(text){
  const frag=document.createDocumentFragment();
  const lines=String(text||'').split(/\r?\n/);
 
- function appendInline(line){
+ function appendInline(line,target=frag){
    const tokenRe=/(\{\{tbl64:([A-Za-z0-9+/=]+)\}\}|\{\{img:([^}]+)\}\}|\[\[([\s\S]*?)\]\]|(?<!\*)\*\*\*\*(?!\*)([^\r\n]+?)(?<!\*)\*\*\*\*(?!\*)|(?<!\*)\*\*(?!\*)([^*\r\n]+?)\*\*(?!\*))/g;
    let last=0,m;
    while((m=tokenRe.exec(line))){
-     if(m.index>last) frag.appendChild(document.createTextNode(line.slice(last,m.index)));
+     if(m.index>last) target.appendChild(document.createTextNode(line.slice(last,m.index)));
 
      if(m[2]!==undefined){
        const data=decodeTableData(m[2]);
-       if(data)frag.appendChild(createEditorTableNode(data));
+       if(data)target.appendChild(createEditorTableNode(data));
      }else if(m[3]!==undefined){
-       frag.appendChild(createEditorImageNode(String(m[3]||'').trim()));
+       target.appendChild(createEditorImageNode(String(m[3]||'').trim()));
      }else if(m[4]!==undefined){
-       if(document.getElementById('type')?.value==='fill') frag.appendChild(createFillSlot(m[4]));
-       else frag.appendChild(document.createTextNode(`[[${m[4]}]]`));
+       if(document.getElementById('type')?.value==='fill') target.appendChild(createFillSlot(m[4]));
+       else target.appendChild(document.createTextNode(`[[${m[4]}]]`));
      }else{
-       frag.appendChild(createBoldNode(m[5]||m[6]||'',m[5]!==undefined));
+       const bold=createBoldNode('',m[5]!==undefined);appendInline(m[5]||m[6]||'',bold);target.appendChild(bold);
      }
      last=tokenRe.lastIndex;
    }
-   if(last<line.length) frag.appendChild(document.createTextNode(line.slice(last)));
+   if(last<line.length) target.appendChild(document.createTextNode(line.slice(last)));
  }
 
  lines.forEach((line,i)=>{
@@ -5705,6 +5736,8 @@ function insertVisualFragmentAtSelection(fragment){
  const sel=window.getSelection();
  if(!sel || !sel.rangeCount) return;
  const range=sel.getRangeAt(0);
+ if(rangeTouchesEditorImage(range,fillVisualEditorEl())){warnProtectedImage();return;}
+ pushFillUndoState();
  range.deleteContents();
  const last=fragment.lastChild;
  range.insertNode(fragment);
@@ -5779,6 +5812,7 @@ if(fillEditor){
      e.preventDefault();
      pushFillUndoState?.();
      const table=removeTable.closest('[data-editor-table]');
+     if(table?.querySelector('[data-editor-image],img')&&!confirm('Esta tabela contém imagens. Remover a tabela e as respetivas imagens? Pode desfazer com Ctrl + Z.'))return;
      if(table===selectedEditorTable)clearSelectedEditorTable();
      table?.remove();
      updatePromptPreview?.();
@@ -5799,6 +5833,8 @@ if(fillEditor){
    }
  });
 
+ fillEditor.addEventListener('cut',e=>{const sel=window.getSelection();if(sel?.rangeCount&&rangeTouchesEditorImage(sel.getRangeAt(0),fillEditor)){e.preventDefault();warnProtectedImage();}});
+ fillEditor.addEventListener('dragstart',e=>{if(e.target.closest?.('[data-editor-image]'))e.preventDefault();});
  fillEditor.addEventListener('copy',e=>{
    if(selectedEditorTable){
      e.preventDefault();
@@ -6055,6 +6091,15 @@ async function saveQuestion(){
   await saveQuestionEditorDraft('tentativa',true);
   fillData=serializeFillEditor();
   pergunta=fillData.pergunta;
+  // An existing image must never silently disappear from an edited record.
+  if(previousQuestion){
+    const before=serializedImagePaths(previousQuestion.pergunta),after=serializedImagePaths(pergunta);
+    const remaining=new Map();for(const path of after)remaining.set(path,(remaining.get(path)||0)+1);
+    const missing=before.filter(path=>{const n=remaining.get(path)||0;if(!n)return true;remaining.set(path,n-1);return false;});
+    if(missing.length&&!confirm(`A versão guardada contém ${missing.length} imagem(ns) que já não aparecem neste enunciado. Confirma que as removeu intencionalmente? Se não, escolha Cancelar e recupere o rascunho.`)){
+      saveMsg('Gravação cancelada para proteger as imagens existentes. O rascunho foi conservado.',false);return;
+    }
+  }
   if(rawPhysicsFormula.trim()&&!physicsFormula){saveMsg('Existe conteúdo no editor LaTeX. Volte à área Física / Preencher espaços para o conservar, ou remova-o explicitamente antes de alterar o tipo de pergunta. O rascunho foi conservado.',false);return;}
   if(tipo!=='fill'&&((fillData.campos_resposta||[]).length||(fillData.respostas_multiplas||[]).length)){saveMsg('O enunciado contém campos de preenchimento. Escolha Preencher espaços ou remova esses campos explicitamente. O rascunho foi conservado.',false);return;}
   const legacyFormulaFields=!!(previousQuestion?.fisica_formula_latex&&JSON.stringify(previousQuestion.campos_resposta||[])===JSON.stringify(fillData.campos_resposta||[])&&JSON.stringify(previousQuestion.respostas_multiplas||[])===JSON.stringify(fillData.respostas_multiplas||[]));
