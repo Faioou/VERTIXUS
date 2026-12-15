@@ -248,21 +248,74 @@ function physicsAnswerToTex(value,proseHint=false){
  return physicsValueToTex(raw);
 }
 
-function physicsTemplateToTex(template,state=null,reveal=false){
- let idx=0;
- return String(template||'').replace(/\[\[([\s\S]*?)\]\]/g,(_,body)=>{
-   const answers=String(body||'').split('|').map(x=>x.trim()).filter(Boolean);
-   const correct=answers[0]||'?';
-   const entered=reveal?correct:(state?.values?.[idx]||'');
-   const isActive=!reveal && state && idx===state.active;
-   idx++;
-   if(entered){
-     const tex=physicsAnswerToTex(entered,physicsIsProseAnswer(correct));
-     return `\\boxed{${tex}}`;
+// MathJax handles mathematical arrays, but not LaTeX's text-mode tabular.
+// Translate ordinary l/c/r tables at display time only; leave stored source intact.
+function physicsNormalizeTabular(source){
+ return String(source??'').replace(/\\begin\{tabular\}\s*\{([lcr|\s]+)\}([\s\S]*?)\\end\{tabular\}/g,(_,columns,body)=>{
+   let result='',cell='',depth=0,math=false;
+   const flush=()=>{
+     const text=cell.trim();cell='';
+     if(!text)return;
+     // Tabular cells are text by default; $...$ remains inline mathematics.
+     result+='\\text{'+text.replace(/\\\((.*?)\\\)/gs,(_,m)=>'$'+m+'$').replace(/\r?\n/g,' ')+'}';
+   };
+   for(let i=0;i<body.length;){
+     const rest=body.slice(i);
+     const marker=rest.match(/^\[\[[\s\S]*?\]\]/);
+     if(marker){cell+=marker[0];i+=marker[0].length;continue;}
+     if(depth===0&&!math){
+       const rule=rest.match(/^\\hline(?![A-Za-z])/);
+       if(rule&&!cell.trim()){cell='';result+='\\hline ';i+=rule[0].length;continue;}
+       const br=rest.match(/^\\\\(?:\[[^\]\n]*\])?/);
+       if(br){flush();result+=br[0]+'\n';i+=br[0].length;continue;}
+       if(body[i]==='&'){flush();result+=' & ';i++;continue;}
+     }
+     if(body[i]==='\\'){
+       const cmd=rest.match(/^\\(?:[A-Za-z]+|[^\n])/);
+       if(cmd){cell+=cmd[0];i+=cmd[0].length;continue;}
+     }
+     if(body[i]==='$')math=!math;
+     if(body[i]==='{')depth++;
+     if(body[i]==='}')depth=Math.max(0,depth-1);
+     cell+=body[i++];
    }
-   const phantom=physicsAnswerToTex(correct)||'M';
-   return `\\boxed{\\phantom{${phantom}}}`;
+   flush();return '\\begin{array}{'+columns.replace(/\s/g,'')+'}'+result+'\\end{array}';
  });
+}
+
+// Track text-mode scopes so boxes inside \text{...} become inline mathematics
+// ($...$), rather than literal backslash commands. Ignore the marker contents.
+function physicsTemplateToTex(template,state=null,reveal=false){
+ const src=physicsNormalizeTabular(template);
+ let idx=0,pos=0,output='';const scopes=[null];
+ function current(){return scopes[scopes.length-1];}
+ while(pos<src.length){
+   const rest=src.slice(pos);
+   const marker=rest.match(/^\[\[([\s\S]*?)\]\]/);
+   if(marker){
+     const answers=marker[1].split('|').map(x=>x.trim()).filter(Boolean);
+     const correct=answers[0]||'?';
+     const entered=reveal?correct:(state?.values?.[idx]||'');idx++;
+     const inText=!!current()&&!current().math;
+     const hint=inText||physicsIsProseAnswer(correct);
+     const content=entered?physicsAnswerToTex(entered,hint):'\\phantom{'+(physicsAnswerToTex(correct,hint)||'M')+'}';
+     const box='\\boxed{'+content+'}';
+     output+=inText?'$'+box+'$':box;
+     pos+=marker[0].length;continue;
+   }
+   const textStart=rest.match(/^\\text\s*\{/);
+   if(textStart){scopes.push({math:false});output+=textStart[0];pos+=textStart[0].length;continue;}
+   if(src[pos]==='\\'){
+     const cmd=rest.match(/^\\(?:[A-Za-z]+|[^\n])/);
+     if(cmd){output+=cmd[0];pos+=cmd[0].length;continue;}
+   }
+   const ch=src[pos++];
+   if(ch==='{')scopes.push(current());
+   else if(ch==='}'&&scopes.length>1)scopes.pop();
+   else if(ch==='$'&&current())current().math=!current().math;
+   output+=ch;
+ }
+ return output;
 }
 
 // Divide only at the top level: keep fractions, markers and aligned environments intact.
@@ -356,7 +409,7 @@ function physicsAppendTextLine(row,text){
      let end=groupEnd(pos+command[0].length-1);
      if(end>=0&&command[1]==='frac'){end=src[end]==='{'?groupEnd(end):-1;}
      if(end>=0){
-       if(command[1]==='text')buffer+=src.slice(pos+command[0].length,end-1);
+       if(command[1]==='text'){flush();physicsAppendTextLine(row,src.slice(pos+command[0].length,end-1));}
        else inline(src.slice(pos,end));
        pos=end;continue;
      }
