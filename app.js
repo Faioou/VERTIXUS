@@ -318,30 +318,30 @@ function physicsTemplateToTex(template,state=null,reveal=false){
  return output;
 }
 
-// Divide only at the top level: keep fractions, markers and aligned environments intact.
-function physicsDisplayLines(source){
- const src=String(source??'').replace(/\r\n?/g,'\n');
- const lines=[]; let part='',depth=0,env=0;
- const push=()=>{lines.push(part);part='';};
- for(let i=0;i<src.length;){
-   const rest=src.slice(i);
-   const boundary=rest.match(/^\\(begin|end)\{[^{}]+\}/);
-   if(boundary){env=Math.max(0,env+(boundary[1]==='begin'?1:-1));part+=boundary[0];i+=boundary[0].length;continue;}
-   if(depth===0&&env===0){
-     const br=rest.match(/^\\(?:newline|linebreak)(?![a-zA-Z])|^\\\\(?:\[[^\]\n]*\])?/);
-     if(br){push();i+=br[0].length;continue;}
-     if(src[i]==='\n'){push();i++;continue;}
-   }
+// Split at top-level line breaks, retaining exact source offsets for editing.
+// Sticky matchers avoid allocating the remaining document on every character.
+function physicsDisplayBlocks(source){
+ const src=String(source??''),blocks=[];let start=0,i=0,depth=0,env=0;
+ const boundary=/\\(begin|end)\{[^{}]+\}/y;
+ const br=/\\(?:newline|linebreak)(?![a-zA-Z])|\\\\(?:\[[^\]\n]*\])?/y;
+ const command=/\\(?:[a-zA-Z]+|[^\n])/y;
+ function push(end,next){blocks.push({raw:src.slice(start,end),start,end});start=next;i=next;}
+ while(i<src.length){
+   if(src.startsWith('[[',i)){const end=src.indexOf(']]',i+2);if(end>=0){i=end+2;continue;}}
    if(src[i]==='\\'){
-     const command=rest.match(/^\\(?:[a-zA-Z]+|[^\n])/);
-     if(command){part+=command[0];i+=command[0].length;continue;}
+     boundary.lastIndex=i;const b=boundary.exec(src);
+     if(b){env=Math.max(0,env+(b[1]==='begin'?1:-1));i=boundary.lastIndex;continue;}
+     if(depth===0&&env===0){br.lastIndex=i;if(br.exec(src)){push(i,br.lastIndex);continue;}}
+     command.lastIndex=i;if(command.exec(src)){i=command.lastIndex;continue;}
    }
+   if(depth===0&&env===0&&(src[i]==='\n'||src[i]==='\r')){push(i,i+(src[i]==='\r'&&src[i+1]==='\n'?2:1));continue;}
    if(src[i]==='{')depth++;
    if(src[i]==='}')depth=Math.max(0,depth-1);
-   part+=src[i++];
+   i++;
  }
- push();return lines;
+ push(src.length,src.length);return blocks;
 }
+function physicsDisplayLines(source){return physicsDisplayBlocks(source).map(block=>block.raw.replace(/\r\n?/g,'\n'));}
 
 function physicsBoldSpanAt(text,pos){
  const src=String(text);
@@ -421,29 +421,34 @@ function physicsAppendTextLine(row,text){
  flush();
 }
 
+// MathJax v3 must not run overlapping typesetting jobs. Share a small queue
+// with the bank/game so live-preview batches do not race other renderers.
+let physicsMathQueue=Promise.resolve();
+function physicsTypesetSerial(hosts,valid=()=>true){
+ const job=physicsMathQueue.catch(()=>{}).then(async()=>{
+   const mj=window.MathJax;if(!mj||!valid())return;
+   await Promise.resolve(mj.startup?.promise);
+   const connected=hosts.filter(el=>el.isConnected);
+   if(connected.length&&valid()&&mj.typesetPromise)await mj.typesetPromise(connected);
+ });
+ physicsMathQueue=job.catch(()=>{});return job;
+}
 function typesetPhysicsMath(host){
  if(!host)return;
- // Debounce per element and use MathJax's startup promise before typesetting.
  clearTimeout(host._physicsMathTimer);
+ const revision=(host._physicsMathRevision||0)+1;host._physicsMathRevision=revision;
  host._physicsMathTimer=setTimeout(()=>{
-   const mj=window.MathJax;
-   if(!mj)return;
-   Promise.resolve(mj.startup?.promise).then(()=>{
-     if(!host.isConnected)return;
-     if(mj.typesetPromise)return mj.typesetPromise([host]);
-   }).then(()=>{if(host.isConnected&&typeof host._physicsAfterTypeset==='function')host._physicsAfterTypeset();}).catch(()=>{});
+   physicsTypesetSerial([host],()=>host._physicsMathRevision===revision).then(()=>{
+     if(host.isConnected&&host._physicsMathRevision===revision&&typeof host._physicsAfterTypeset==='function')host._physicsAfterTypeset();
+   }).catch(()=>{});
  },65);
 }
 
-function setPhysicsMath(host,tex){
- if(!host)return;
- if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([host]);}catch{}
- host.replaceChildren();
- host.classList.add('physics-mixed-display');
+function appendPhysicsRenderedLines(host,tex){
  for(const line of physicsDisplayLines(tex)){
    if(line.trim()==='---'){const hr=document.createElement('hr');hr.className='physics-question-separator';host.appendChild(hr);continue;}
    const image=line.trim().match(/^\{\{img:([^}]+)\}\}$/);
-   if(image){const wrap=document.createElement('div');wrap.className='physics-inline-illustration';const img=document.createElement('img');img.src=image[1].trim();img.alt='Imagem do enunciado';img.setAttribute('data-image-zoom','1');img.tabIndex=0;img.setAttribute('role','button');img.title='Ampliar imagem';img.setAttribute('aria-label','Ampliar imagem do enunciado');img.loading='lazy';wrap.appendChild(img);host.appendChild(wrap);continue;}
+   if(image){const wrap=document.createElement('div');wrap.className='physics-inline-illustration';const img=document.createElement('img');img.src=image[1].trim();img.alt='Imagem do enunciado';img.setAttribute('data-image-zoom','1');img.tabIndex=0;img.setAttribute('role','button');img.title='Ampliar imagem';img.setAttribute('aria-label','Ampliar imagem do enunciado');img.loading='lazy';const missing=document.createElement('div');missing.className='physics-image-missing';missing.hidden=true;missing.textContent='Não foi possível carregar a imagem: '+image[1].trim();img.addEventListener('error',()=>{img.hidden=true;missing.hidden=false;});wrap.append(img,missing);host.appendChild(wrap);continue;}
    if(!line.trim()){
      const space=document.createElement('div');space.className='physics-display-gap';host.appendChild(space);continue;
    }
@@ -453,6 +458,13 @@ function setPhysicsMath(host,tex){
    const inner=document.createElement('div');inner.className='physics-math-inner';inner.textContent=`\\[${line}\\]`;
    scroll.appendChild(inner);host.appendChild(scroll);
  }
+}
+function setPhysicsMath(host,tex){
+ if(!host)return;
+ if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([host]);}catch{}
+ host.replaceChildren();
+ host.classList.add('physics-mixed-display');
+ appendPhysicsRenderedLines(host,tex);
  typesetPhysicsMath(host);
 }
 
@@ -749,6 +761,7 @@ function togglePhysicsEditor(){
  const help=document.getElementById('fillEditorHelp');
  if(help&&isPhysics&&isFill)help.innerHTML='O texto abaixo é opcional e serve como título/explicação da pergunta. A resposta principal é criada no bloco <strong>Fórmula visual de Física</strong>.';
  if(isPhysics&&isFill){physicsSyncEditorRequirements();updatePhysicsFormulaEditorPreview();}
+ else{if(physicsLiveModel?.edit)physicsLiveCloseBlock(physicsLiveModel,false);if(document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded'))togglePhysicsLiveExpanded(false);}
 }
 
 function renderPhysicsEditorSymbolPalette(){
@@ -804,87 +817,338 @@ function physicsEditorWrapBlank(){
 
 // Editor only: preview the solution using the same renderer as the game.
 function togglePhysicsEditorPreviewAnswers(){
- const button=document.getElementById('physicsPreviewAnswersToggle');
- if(!button)return;
+ const button=document.getElementById('physicsPreviewAnswersToggle');if(!button)return;
  button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
- updatePhysicsFormulaEditorPreview();
+ updatePhysicsFormulaEditorPreview(true);
 }
-// Editor layout and scroll-follow: never modify the saved question.
-function togglePhysicsLiveExpanded(force){
+function togglePhysicsLiveExpanded(force,previewOnly=false){
  const workspace=document.getElementById('physicsLiveWorkspace'),button=document.getElementById('physicsLiveExpand');
  if(!workspace||!button)return;
  const expanded=typeof force==='boolean'?force:!workspace.classList.contains('physics-live-expanded');
+ const only=expanded&&previewOnly;
  workspace.classList.toggle('physics-live-expanded',expanded);
+ workspace.classList.toggle('physics-live-preview-only',only);
  document.body.classList.toggle('physics-live-lock',expanded);
- button.setAttribute('aria-pressed',String(expanded));
- button.textContent=expanded?'⛶ Sair da vista ampliada':'⛶ Ampliar editor';
- requestAnimationFrame(()=>physicsLiveFollowCaret());
+ button.setAttribute('aria-pressed',String(expanded&&!only));
+ button.textContent=expanded&&!only?'⛶ Sair da vista ampliada':'⛶ Ampliar editor';
+ const preview=document.getElementById('physicsPreviewExpand');
+ if(preview){preview.setAttribute('aria-pressed',String(only));preview.textContent=only?'↙ Voltar à edição lado a lado':'⛶ Ecrã inteiro';}
+ requestAnimationFrame(()=>physicsLiveScheduleWork());
+}
+function togglePhysicsPreviewExpanded(){
+ const only=document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-preview-only');
+ togglePhysicsLiveExpanded(!only,!only);
 }
 function physicsLiveFollowEnabled(){
- return !!document.getElementById('physicsLiveFollow')?.checked;
+ return !!document.getElementById('physicsLiveFollow')?.checked&&!document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-preview-only');
+}
+// Each block owns a stable DOM node and an exact range in the canonical textarea.
+// Only blocks near the viewport are typeset. Edits preserve other rendered nodes.
+let physicsLiveModel=null;
+function physicsLiveGetModel(){
+ const source=document.getElementById('physicsFormulaLatex'),host=document.getElementById('physicsFormulaEditorPreview');
+ if(!source||!host)return null;
+ if(physicsLiveModel?.host===host)return physicsLiveModel;
+ const m={source,host,rows:[],near:new Set(),sourceValue:null,reveal:false,timer:0,frame:0,busy:false,refresh:false,edit:null,follow:false,observer:null,followFrame:0,sourceScrollFrame:0};
+ if('IntersectionObserver' in window)m.observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){const row=entry.target._physicsRow;if(!row||!entry.target.isConnected)continue;
+     if(entry.isIntersecting)m.near.add(row);else m.near.delete(row);
+   }
+   physicsLiveScheduleWork();
+ },{root:host,rootMargin:'350px 0px',threshold:0});
+ host.classList.add('physics-mixed-display');physicsLiveModel=m;return m;
+}
+function physicsLiveEstimate(raw){
+ if(!raw.trim())return 8;
+ if(raw.trim()==='---')return 37;
+ if(/^\s*\{\{img:/.test(raw))return 230;
+ if(/\\begin\{(?:array|tabular|aligned|matrix|cases)/.test(raw))return Math.min(1200,64+(raw.match(/\\\\/g)||[]).length*34);
+ if(/\\(?:frac|boxed|sqrt|vec|sum|int)\b|[=^_]/.test(raw))return 64;
+ return Math.max(26,Math.min(600,26*Math.ceil(raw.length/65)));
+}
+function physicsLiveMakeRow(m,block){
+ const el=document.createElement('div'),content=document.createElement('div'),button=document.createElement('button');
+ el.className='physics-live-row';content.className='physics-live-row-content';
+ button.type='button';button.className='physics-live-edit-block';button.textContent='✎';button.title='Editar este bloco';button.setAttribute('aria-label','Editar este bloco de LaTeX');
+ el.append(content,button);
+ const row={...block,el,content,button,remove:null,rendered:false,renderedRaw:null,renderedReveal:null};
+ el._physicsRow=row;physicsLiveSetEstimate(row);return row;
+}
+function physicsLiveSetEstimate(row){
+ row.content.style.minHeight=physicsLiveEstimate(row.raw)+'px';row.el.classList.add('physics-live-awaiting');
+}
+function physicsLiveDispose(m,row){
+ m.observer?.unobserve(row.el);m.near.delete(row);
+ if(row.rendered&&window.MathJax?.typesetClear)try{window.MathJax.typesetClear([row.content]);}catch{}
+ row.el.remove();
+}
+function physicsLiveDirty(m,row){return !row.rendered||row.renderedRaw!==row.raw||(row.raw.includes('[[')&&row.renderedReveal!==m.reveal);}
+function physicsLiveCloseBlock(m,refresh=true){
+ if(!m?.edit)return;
+ const {row,box}=m.edit;row.el.classList.remove('physics-live-row-editing');box.remove();m.edit=null;m.forceBlocks=true;
+ if(refresh)updatePhysicsFormulaEditorPreview(true);
+}
+function physicsLiveOpenBlock(m,row){
+ if(physicsLatexImageBusy)return;
+ if(!m||m.source.value!==m.sourceValue){updatePhysicsFormulaEditorPreview(true);return;}
+ if(m.edit?.row===row){m.edit.input.focus({preventScroll:true});return;}
+ if(m.edit){physicsLiveCloseBlock(m,false);if(m.busy){m.refresh=true;return;}physicsLiveReconcile(m);if(!row.el.isConnected)return;}
+ const box=document.createElement('div'),input=document.createElement('textarea'),controls=document.createElement('div'),label=document.createElement('label'),done=document.createElement('button');
+ box.className='physics-live-inline-editor';controls.className='physics-live-inline-controls';label.textContent='Editar este bloco';
+ input.className='physics-live-inline-input';input.setAttribute('aria-label','Editar o bloco selecionado');input.spellcheck=false;input.value=row.raw;input.rows=Math.min(12,Math.max(3,row.raw.split('\n').length+1));
+ done.type='button';done.className='secondary';done.textContent='Concluir edição';controls.append(label,done);box.append(controls,input);row.el.appendChild(box);row.el.classList.add('physics-live-row-editing');
+ const edit={row,box,input,start:row.start,end:row.end,fullSource:m.source.value};m.edit=edit;
+ function selection(){if(m.edit!==edit)return;m.source.setSelectionRange(edit.start+input.selectionStart,edit.start+input.selectionEnd);}
+ input.addEventListener('input',()=>{
+   if(m.edit!==edit||m.source.value!==edit.fullSource){physicsLiveCloseBlock(m);return;}
+   // Synchronize immediately: the normal save and draft logic reads this field.
+   m.source.setRangeText(input.value,edit.start,edit.end,'preserve');edit.end=edit.start+input.value.length;edit.fullSource=m.source.value;selection();
+   m.source.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ input.addEventListener('select',selection);input.addEventListener('keyup',selection);input.addEventListener('click',selection);
+ done.addEventListener('click',()=>{physicsLiveCloseBlock(m);row.button.focus({preventScroll:true});});
+ selection();input.focus({preventScroll:true});
+ // Keep the live result above its editor visible, without scrolling the whole page.
+ const h=m.host.getBoundingClientRect(),r=box.getBoundingClientRect();if(r.bottom>h.bottom-8)m.host.scrollTop+=Math.min(r.bottom-h.bottom+8,Math.max(0,r.top-h.top-12));
+ physicsLiveScheduleWork();
+}
+function physicsLiveBlocks(m,src){
+ if(!m.edit)return physicsDisplayBlocks(src);
+ // While typing, keep that editing area stable even if Enter adds new blocks.
+ // The normal splitter is restored immediately when this inline editor closes.
+ const e=m.edit,b=physicsDisplayBlocks(src.slice(e.end));
+ // The selected block may temporarily have unbalanced braces. Retain the
+ // surrounding source using the previously known boundary, not the broken TeX.
+ const oldBefore=m.rows.filter(r=>r!==e.row&&r.end<e.start).map(r=>({raw:src.slice(r.start,r.end),start:r.start,end:r.end}));
+ const tailStart=e.end;
+ // A valid source boundary immediately follows the selected block (if present).
+ // Parsing from the end of the edited block, rather than its contents, keeps the tail independent.
+ const suffix=b.filter((x,i)=>i!==0||x.raw!=='').map(x=>({raw:x.raw,start:x.start+tailStart,end:x.end+tailStart}));
+ return [...oldBefore,{raw:src.slice(e.start,e.end),start:e.start,end:e.end},...suffix];
+}
+function physicsLiveReconcile(m){
+ if(m.busy){m.refresh=true;return;}
+ m.refresh=false;
+ const src=m.source.value,reveal=document.getElementById('physicsPreviewAnswersToggle')?.getAttribute('aria-pressed')==='true';
+ if(m.edit&&m.edit.fullSource!==src)physicsLiveCloseBlock(m,false);
+ if(src===m.sourceValue&&reveal===m.reveal&&!m.forceBlocks){physicsLiveScheduleWork();return;}
+ m.forceBlocks=false;
+ const button=document.getElementById('physicsPreviewAnswersToggle');if(button){button.textContent=reveal?'Ocultar respostas':'Mostrar respostas';button.disabled=!/\[\[[\s\S]*?\]\]/.test(src);}
+ const note=document.getElementById('physicsPreviewAnswersNote');if(note)note.textContent=(reveal?'Respostas visíveis (primeira alternativa).':'Modo de jogo — respostas ocultas.')+' Clique num bloco para o editar.';
+ const next=src.trim()||m.edit?physicsLiveBlocks(m,src):[],old=m.rows;
+ let prefix=0,suffix=0;while(prefix<old.length&&prefix<next.length&&old[prefix].raw===next[prefix].raw)prefix++;
+ while(suffix<old.length-prefix&&suffix<next.length-prefix&&old[old.length-1-suffix].raw===next[next.length-1-suffix].raw)suffix++;
+ const rows=[],used=new Set();
+ for(let i=0;i<next.length;i++){
+   let row=i<prefix?old[i]:i>=next.length-suffix?old[old.length-(next.length-i)]:null;
+   if(m.edit&&next[i].start===m.edit.start&&next[i].end===m.edit.end)row=m.edit.row;
+   if(row&&used.has(row))row=null;
+   if(!row&&i>=prefix&&i<old.length-suffix&&old[i]!==m.edit?.row&&!used.has(old[i]))row=old[i];
+   if(row){if(!row.rendered&&row.raw!==next[i].raw){Object.assign(row,next[i]);physicsLiveSetEstimate(row);}else Object.assign(row,next[i]);}
+   else row=physicsLiveMakeRow(m,next[i]);
+   physicsLiveSyncImageRemove(m,row);
+   rows.push(row);used.add(row);
+ }
+ for(const row of old)if(!used.has(row))physicsLiveDispose(m,row);
+ m.host.querySelector('.physics-live-empty')?.remove();
+ // Move only nodes that changed position; do not rebuild the DOM or lose scroll.
+ let cursor=m.host.firstChild;
+ for(const row of rows){if(row.el===cursor)cursor=cursor.nextSibling;else m.host.insertBefore(row.el,cursor);if(!row.observed){row.observed=true;m.observer?.observe(row.el);if(!m.observer)m.near.add(row);}}
+ m.rows=rows;m.sourceValue=src;m.reveal=reveal;
+ if(!rows.length){const empty=document.createElement('span');empty.className='small physics-live-empty';empty.textContent='A fórmula aparecerá aqui.';m.host.appendChild(empty);}
+ if(m.imageJump!=null){const row=rows.find(r=>r.start===m.imageJump);m.imageJump=null;m.follow=false;if(row&&m.host.clientHeight){const hostRect=m.host.getBoundingClientRect(),r=row.el.getBoundingClientRect();if(r.top<hostRect.top||r.bottom>hostRect.bottom)m.host.scrollTop+=r.top-hostRect.top-12;}}
+ else if(m.follow){m.follow=false;physicsLiveFollowCaret();}
+ physicsLiveScheduleWork();
+}
+function physicsLiveScheduleWork(){
+ const m=physicsLiveModel;if(!m||m.frame||m.busy||!m.host.clientHeight)return;
+ m.frame=requestAnimationFrame(()=>{m.frame=0;physicsLiveWork(m);});
+}
+async function physicsLiveWork(m){
+ if(m.busy||!m.host.clientHeight)return;
+ const selected=m.edit?.row;const candidates=[...m.near].filter(row=>row.el.isConnected&&physicsLiveDirty(m,row));
+ if(selected&&physicsLiveDirty(m,selected)&&!candidates.includes(selected))candidates.unshift(selected);
+ // Render visible/near blocks in small batches, yielding to typing and scrolling.
+ const viewport=m.host.getBoundingClientRect();const priority=row=>{if(row===selected)return -1;const rect=row.el.getBoundingClientRect();return Math.max(0,viewport.top-rect.bottom,rect.top-viewport.bottom);};
+ const batch=candidates.map(row=>({row,distance:priority(row)})).sort((a,b)=>a.distance-b.distance).slice(0,6).map(item=>item.row);if(!batch.length)return;
+ m.busy=true;
+ try{
+   const mj=window.MathJax;await Promise.resolve(mj?.startup?.promise);
+   if(m.refresh)return;
+   const hosts=[];for(const row of batch){
+     if(!row.el.isConnected)continue;
+     if(row.rendered&&mj?.typesetClear)try{mj.typesetClear([row.content]);}catch{}
+     row.content.replaceChildren();row.content.style.minHeight='';
+     appendPhysicsRenderedLines(row.content,physicsTemplateToTex(row.raw,null,m.reveal));
+     row.el.classList.remove('physics-live-awaiting');row.rendered=true;row.renderedRaw=row.raw;row.renderedReveal=m.reveal;
+     if(row.content.querySelector('.physics-math-line,.physics-inline-math'))hosts.push(row.content);
+   }
+   if(hosts.length&&mj?.typesetPromise)await physicsTypesetSerial(hosts);
+ }catch(error){console.warn('Pré-visualização LaTeX:',error);}
+ finally{m.busy=false;if(m.refresh)physicsLiveReconcile(m);else physicsLiveScheduleWork();}
 }
 function physicsLiveFollowCaret(){
- if(!physicsLiveFollowEnabled())return;
- const source=document.getElementById('physicsFormulaLatex'),host=document.getElementById('physicsFormulaEditorPreview');
- if(!source||!host||!host.clientHeight||!host.children.length)return;
- // Use the same line splitter as the actual renderer; a partial expression
- // within an aligned environment or a fraction stays on its current row.
- const prefix=source.value.slice(0,source.selectionEnd??source.value.length);
- const index=Math.max(0,physicsDisplayLines(prefix).length-1);
- const row=host.children[Math.min(index,host.children.length-1)];
- if(!row)return;
- const box=host.getBoundingClientRect(),r=row.getBoundingClientRect();
- const pad=12;
- if(r.height>host.clientHeight-pad*2){
-   if(r.top>box.bottom-pad||r.bottom<box.top+pad)host.scrollTop+=r.top-box.top-pad;
- }else if(r.bottom>box.bottom-pad){host.scrollTop+=r.bottom-box.bottom+pad;}
- else if(r.top<box.top+pad){host.scrollTop+=r.top-box.top-pad;}
+ const m=physicsLiveModel;if(!m||m.edit||!physicsLiveFollowEnabled()||!m.host.clientHeight||m.source.value!==m.sourceValue)return;
+ const pos=m.source.selectionEnd??m.source.value.length;let lo=0,hi=m.rows.length-1;
+ while(lo<hi){const mid=(lo+hi+1)>>1;if(m.rows[mid].start<=pos)lo=mid;else hi=mid-1;}
+ const row=m.rows[lo];if(!row)return;const box=m.host.getBoundingClientRect(),r=row.el.getBoundingClientRect(),pad=12;
+ if(r.top<box.top+pad)m.host.scrollTop+=r.top-box.top-pad;
+ else if(r.bottom>box.bottom-pad)m.host.scrollTop+=r.height>m.host.clientHeight-pad*2?r.top-box.top-pad:r.bottom-box.bottom+pad;
 }
 function installPhysicsLiveEditor(){
- const source=document.getElementById('physicsFormulaLatex'),host=document.getElementById('physicsFormulaEditorPreview');
- if(!source||!host||source.dataset.liveInstalled)return;
- source.dataset.liveInstalled='1';
- let scrollFrame=0;
- source.addEventListener('scroll',()=>{
-   if(!physicsLiveFollowEnabled())return;
-   cancelAnimationFrame(scrollFrame);
-   scrollFrame=requestAnimationFrame(()=>{
-     const max=source.scrollHeight-source.clientHeight;
-     if(max>0)host.scrollTop=(source.scrollTop/max)*Math.max(0,host.scrollHeight-host.clientHeight);
+ const m=physicsLiveGetModel();if(!m||m.source.dataset.liveInstalled)return;m.source.dataset.liveInstalled='1';
+ m.source.addEventListener('focus',()=>{if(m.edit)physicsLiveCloseBlock(m);});
+ m.source.addEventListener('scroll',()=>{
+   if(m.edit||!physicsLiveFollowEnabled()||document.activeElement!==m.source)return;
+   cancelAnimationFrame(m.sourceScrollFrame);m.sourceScrollFrame=requestAnimationFrame(()=>{
+     if(m.source.value!==m.sourceValue)return;
+     const max=m.source.scrollHeight-m.source.clientHeight;if(max>0)m.host.scrollTop=m.source.scrollTop/max*Math.max(0,m.host.scrollHeight-m.host.clientHeight);
    });
+ },{passive:true});
+ for(const evt of ['click','keyup'])m.source.addEventListener(evt,()=>{cancelAnimationFrame(m.followFrame);m.followFrame=requestAnimationFrame(physicsLiveFollowCaret);});
+ m.host.addEventListener('click',event=>{
+   if(event.target.closest('img,.physics-live-inline-editor')||window.getSelection()?.toString())return;
+   const row=event.target.closest('.physics-live-row')?._physicsRow;if(row)physicsLiveOpenBlock(m,row);
  });
- for(const evt of ['click','keyup'])source.addEventListener(evt,()=>physicsLiveFollowCaret());
- document.getElementById('physicsLiveFollow')?.addEventListener('change',()=>physicsLiveFollowCaret());
+ m.host.addEventListener('scroll',()=>{if(!m.observer)physicsLiveScheduleWork();},{passive:true});
+ document.getElementById('physicsLiveFollow')?.addEventListener('change',physicsLiveFollowCaret);
  document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded')){
-     e.preventDefault();togglePhysicsLiveExpanded(false);
-   }
+   if(e.key!=='Escape'||document.getElementById('questionImageViewer')?.open)return;
+   if(m.edit){e.preventDefault();physicsLiveCloseBlock(m);return;}
+   if(document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded')){e.preventDefault();togglePhysicsLiveExpanded(false);}
  });
+ if('ResizeObserver' in window)new ResizeObserver(()=>physicsLiveScheduleWork()).observe(m.host);
+}
+function updatePhysicsFormulaEditorPreview(immediate=false){
+ const m=physicsLiveGetModel();if(!m)return;
+ if(m.edit&&m.edit.fullSource!==m.source.value)physicsLiveCloseBlock(m,false);
+ if(!m.edit&&document.activeElement===m.source)m.follow=true;
+ clearTimeout(m.timer);
+ if(immediate===true){physicsLiveReconcile(m);return;}
+ // Typing updates the real source immediately, but the expensive view waits
+ // until a short pause. Repeated keystrokes never queue whole-document renders.
+ m.timer=setTimeout(()=>physicsLiveReconcile(m),180);
 }
 
-function updatePhysicsFormulaEditorPreview(){
- const host=document.getElementById('physicsFormulaEditorPreview'),src=document.getElementById('physicsFormulaLatex')?.value||'';if(!host)return;
- const button=document.getElementById('physicsPreviewAnswersToggle');
- const reveal=button?.getAttribute('aria-pressed')==='true';
- const markers=physicsFormulaMarkers(src);
- if(button){button.textContent=reveal?'Ocultar respostas':'Mostrar respostas';button.disabled=!markers.length;}
- const note=document.getElementById('physicsPreviewAnswersNote');
- if(note)note.textContent=reveal?'Respostas visíveis — é mostrada a primeira alternativa de cada espaço. Apenas no editor.':'Modo de jogo — espaços de resposta vazios.';
- if(!src.trim()){
-   clearTimeout(host._physicsMathTimer);
-   if(window.MathJax?.typesetClear)try{window.MathJax.typesetClear([host]);}catch{}
-   host.innerHTML='<span class="small">A fórmula aparecerá aqui.</span>';return;
+// LaTeX illustrations share the same durable image upload endpoint as the
+// multimedia statement. The formula stores only a reference, never base64.
+let physicsLatexImageBusy=false,physicsLatexImagePickerContext=null;
+function physicsLatexImageToken(path){
+ if(typeof path!=='string'||!/^imagens\/[A-Za-z0-9._/-]+$/.test(path)||path.split('/').some(part=>part==='..'||part==='.'||!part))throw new Error('O servidor devolveu uma referência de imagem inválida.');
+ return '{{img:'+path+'}}';
+}
+function physicsLatexImageInsertion(src,caret,path){
+ const token=physicsLatexImageToken(path),blocks=physicsDisplayBlocks(src),pos=Math.max(0,Math.min(src.length,Number(caret)||0));
+ let block=blocks[0];for(const candidate of blocks){if(candidate.start>pos)break;block=candidate;}
+ // Do not cut a fraction, answer marker, table or formatted text in two.
+ // Images occupy their own rendering block; an empty line is an exact placement.
+ const desired=pos===block.start||!block.raw.trim()?block.start:block.end;
+ function build(at){
+   const prefix=at>0&&!/[\r\n]/.test(src[at-1])?'\n':'';
+   const suffix=at<src.length&&/[\r\n]/.test(src[at])?'':'\n';
+   const inserted=prefix+token+suffix,markerStart=at+prefix.length;
+   const result=src.slice(0,at)+inserted+src.slice(at);
+   if(!physicsDisplayBlocks(result).some(b=>b.start===markerStart&&b.raw.trim()===token))return null;
+   let next=markerStart+token.length;if(result[next]==='\r')next++;if(result[next]==='\n')next++;
+   return {at,inserted,result,markerStart,next,beforeIncomplete:at!==desired};
  }
- const state={markers,values:Array(markers.length).fill(''),active:0};
- const previousScroll=host.scrollTop;
- const revision=(host._physicsLiveRevision||0)+1;host._physicsLiveRevision=revision;
- host._physicsAfterTypeset=()=>{
-   if(host._physicsLiveRevision!==revision)return;
-   host.scrollTop=previousScroll;
-   physicsLiveFollowCaret();
- };
- setPhysicsMath(host,physicsTemplateToTex(src,state,reveal));
- host.scrollTop=previousScroll;
+ // An unfinished LaTeX environment would swallow an image inserted after it.
+ const plan=build(desired)||(desired!==block.start?build(block.start):null);
+ if(!plan)throw new Error('Não é possível inserir a imagem nesta posição. Termine a fórmula ou coloque o cursor numa linha livre.');
+ return plan;
+}
+function physicsLatexImageStatus(message,error=false){
+ const status=document.getElementById('physicsLatexImageStatus');if(status){status.textContent=message;status.classList.toggle('physics-image-error',error);}
+}
+function physicsLatexImageContext(){
+ const m=physicsLiveGetModel();if(!m)return null;
+ const caret=m.edit?m.edit.start+m.edit.input.selectionEnd:m.source.selectionEnd??m.source.value.length;
+ return {m,caret,sourceValue:m.source.value,id:document.getElementById('editId')?.value||'',newId:newQuestionId};
+}
+function physicsLatexImageContextValid(context){
+ return context&&context.m.source.value===context.sourceValue&&context.id===(document.getElementById('editId')?.value||'')&&context.newId===newQuestionId&&document.getElementById('questionArea')?.value==='fisica'&&document.getElementById('type')?.value==='fill';
+}
+async function physicsLatexVerifyImage(path){
+ // Verify that the uploaded reference actually resolves and decodes in the browser.
+ // This catches missing files/unsupported formats before saving the question.
+ const img=new Image();
+ await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>{img.onload=img.onerror=null;reject(new Error('Não foi possível confirmar a imagem a tempo.'));},15000);
+   img.onload=()=>{clearTimeout(timer);resolve();};
+   img.onerror=()=>{clearTimeout(timer);reject(new Error('A imagem guardada não abre no navegador. Utilize PNG, JPEG ou WebP.'));};
+   img.src=path;
+ });
+}
+async function insertPhysicsLatexImageFiles(files,context=physicsLatexImageContext()){
+ const list=[...(files||[])];if(!list.length||physicsLatexImageBusy||inlineImageUploads||generalImageReads||questionSaveInFlight)return;
+ if(!IS_ADMIN){physicsLatexImageStatus('As imagens só podem ser inseridas no modo administrador local.',true);return;}
+ if(!physicsLatexImageContextValid(context)){physicsLatexImageStatus('A pergunta mudou. Selecione novamente a posição e a imagem.',true);return;}
+ const {m}=context,source=m.source,button=document.getElementById('physicsInsertImageBtn');
+ const toolbar=document.getElementById('physicsFormulaToolbar'),palette=document.getElementById('physicsEditorSymbolPalette');
+ const previous={readOnly:source.readOnly,toolbar:toolbar?.inert,palette:palette?.inert};
+ physicsLatexImageBusy=true;inlineImageUploads++;
+ if(m.edit)physicsLiveCloseBlock(m,false);
+ source.readOnly=true;if(toolbar)toolbar.inert=true;if(palette)palette.inert=true;if(button)button.disabled=true;
+ let count=0,attempt=0,moved=false,problem=[];
+ try{
+   // Validate placement before uploading, including incomplete LaTeX.
+   physicsLatexImageInsertion(context.sourceValue,context.caret,'imagens/verificacao.png');
+   for(const file of list){
+     let path='';
+     try{
+       if(!physicsLatexImageContextValid(context))throw new Error('A pergunta mudou durante o carregamento.');
+       physicsLatexImageStatus('A carregar imagem '+(++attempt)+' de '+list.length+'…');
+       path=await uploadInlineImageFile(file);physicsLatexImageToken(path);await physicsLatexVerifyImage(path);
+       if(!physicsLatexImageContextValid(context))throw new Error('A pergunta mudou durante o carregamento.');
+       const plan=physicsLatexImageInsertion(context.sourceValue,context.caret,path);
+       source.setRangeText(plan.inserted,plan.at,plan.at,'end');
+       context.sourceValue=source.value;context.caret=plan.next;source.setSelectionRange(plan.next,plan.next);
+       m.imageJump=plan.markerStart;moved=moved||plan.beforeIncomplete;count++;
+       updatePhysicsFormulaEditorPreview(true);
+       // Immediate durable draft checkpoint after every successfully inserted image.
+       try{await saveQuestionEditorDraft('rascunho',true);}catch(e){problem.push('Cópia local do rascunho não confirmada; guarde a pergunta.');}
+     }catch(e){problem.push((file?.name||'Imagem')+': '+e.message+(path?' ('+path+')':''));}
+   }
+ }catch(e){problem.push(e.message);}
+ finally{
+   physicsLatexImageBusy=false;inlineImageUploads--;source.readOnly=previous.readOnly;if(toolbar)toolbar.inert=previous.toolbar;if(palette)palette.inert=previous.palette;if(button)button.disabled=false;
+   const summary=count?`${count} imagem(ns) inserida(s). Guarde a pergunta para concluir.`:'Nenhuma imagem inserida.';
+   physicsLatexImageStatus(summary+(moved?' Uma imagem foi colocada antes de uma expressão incompleta.':'')+(problem.length?' '+problem.join(' '):''),!!problem.length);
+   if(count&&physicsLatexImageContextValid(context)&&!document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-preview-only')){source.focus({preventScroll:true});source.setSelectionRange(context.caret,context.caret);}
+ }
+}
+function physicsLatexPasteImages(event){
+ const data=event.clipboardData,files=[...(data?.files||[])].filter(file=>String(file.type||'').startsWith('image/'));
+ if(!files.length)for(const item of data?.items||[]){if(item.kind==='file'&&String(item.type||'').startsWith('image/')){const file=item.getAsFile();if(file)files.push(file);}}
+ if(!files.length)return;
+ event.preventDefault();insertPhysicsLatexImageFiles(files);
+}
+function physicsLiveSyncImageRemove(m,row){
+ const isImage=/^\s*\{\{img:[^}\r\n]+\}\}\s*$/.test(row.raw);
+ if(!isImage){row.remove?.remove();row.remove=null;return;}
+ if(row.remove)return;
+ const remove=document.createElement('button');remove.type='button';remove.className='physics-live-remove-image';remove.title='Remover imagem do LaTeX';remove.setAttribute('aria-label','Remover imagem do LaTeX');remove.textContent='×';
+ remove.addEventListener('click',event=>{event.stopPropagation();removePhysicsLatexImage(m,row);});row.el.appendChild(remove);row.remove=remove;
+}
+function removePhysicsLatexImage(m,row){
+ if(physicsLatexImageBusy||questionSaveInFlight||inlineImageUploads||!m||m.source.value!==m.sourceValue||!/^\s*\{\{img:[^}\r\n]+\}\}\s*$/.test(row.raw))return;
+ if(!confirm('Remover esta imagem do LaTeX? A imagem fica na pasta de imagens; apenas a referência é retirada da pergunta.'))return;
+ if(m.edit)physicsLiveCloseBlock(m,false);
+ m.source.setRangeText('',row.start,row.end,'end');updatePhysicsFormulaEditorPreview(true);
+ physicsLatexImageStatus('Imagem retirada do LaTeX. Guarde a pergunta para confirmar.');
+ if(IS_ADMIN)saveQuestionEditorDraft('rascunho',true).catch(e=>physicsLatexImageStatus(e.message,true));
+}
+function installPhysicsLatexImages(){
+ const m=physicsLiveGetModel(),button=document.getElementById('physicsInsertImageBtn'),picker=document.getElementById('physicsLatexImageFile');if(!m||!button||!picker)return;
+ button.addEventListener('pointerdown',()=>{physicsLatexImagePickerContext=physicsLatexImageContext();});
+ button.addEventListener('click',()=>{
+   if(physicsLatexImageBusy||questionSaveInFlight)return;
+   physicsLatexImagePickerContext=physicsLatexImageContext();picker.value='';picker.click();
+ });
+ picker.addEventListener('change',()=>{const files=[...picker.files],context=physicsLatexImagePickerContext||physicsLatexImageContext();picker.value='';physicsLatexImagePickerContext=null;insertPhysicsLatexImageFiles(files,context);});
+ document.getElementById('physicsLiveWorkspace')?.addEventListener('paste',event=>{
+   if(event.target===m.source||event.target.matches?.('.physics-live-inline-input'))physicsLatexPasteImages(event);
+ });
 }
 
 function physicsUnitEditorValues(){
@@ -2448,6 +2712,7 @@ document.querySelectorAll('.tab').forEach(btn=>{
    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
    btn.classList.add('active');
    document.getElementById(btn.dataset.panel).classList.add('active');
+   if(btn.dataset.panel!=='editor'&&document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded'))togglePhysicsLiveExpanded(false);
    if(btn.dataset.panel==='bank') renderBank();
    if(btn.dataset.panel==='practice') ensurePracticeTraining();
    if(btn.dataset.panel==='categoryTraining'){
@@ -6146,7 +6411,7 @@ async function saveQuestion(){
   pergunta=fillData.pergunta;
   // An existing image must never silently disappear from an edited record.
   if(previousQuestion){
-    const before=serializedImagePaths(previousQuestion.pergunta),after=serializedImagePaths(pergunta);
+    const before=[...serializedImagePaths(previousQuestion.pergunta),...serializedImagePaths(previousQuestion.fisica_formula_latex)],after=[...serializedImagePaths(pergunta),...serializedImagePaths(physicsFormula)];
     const remaining=new Map();for(const path of after)remaining.set(path,(remaining.get(path)||0)+1);
     const missing=before.filter(path=>{const n=remaining.get(path)||0;if(!n)return true;remaining.set(path,n-1);return false;});
     if(missing.length&&!confirm(`A versão guardada contém ${missing.length} imagem(ns) que já não aparecem neste enunciado. Confirma que as removeu intencionalmente? Se não, escolha Cancelar e recupere o rascunho.`)){
@@ -6240,6 +6505,9 @@ async function saveQuestion(){
 function clearEditor(returnAfterCancel=true){
  if(returnAfterCancel&&(questionSaveInFlight||inlineImageUploads||generalImageReads))return;
  if(!questionSaveInFlight)preserveEditorBeforeSwitch();
+ if(physicsLiveModel?.edit)physicsLiveCloseBlock(physicsLiveModel,false);
+ physicsLatexImageStatus('');
+ if(document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded'))togglePhysicsLiveExpanded(false);
  newQuestionId=null;
  const cancelTarget=returnAfterCancel&&questionEditContext?questionEditContext.id:null;
  document.getElementById('editorTitle').textContent='Criar nova pergunta';
@@ -6279,6 +6547,9 @@ function editQuestion(id){
 }
 function loadQuestionIntoEditor(q,existing){
  preserveEditorBeforeSwitch();
+ if(physicsLiveModel?.edit)physicsLiveCloseBlock(physicsLiveModel,false);
+ physicsLatexImageStatus('');
+ if(document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded'))togglePhysicsLiveExpanded(false);
  if(existing)captureQuestionEditContext(q.id);else questionEditContext=null;
  document.querySelector('[data-panel="editor"]').click();document.getElementById('editorTitle').textContent='Editar pergunta';document.getElementById('editId').value=q.id;document.getElementById('category').value=q.categoria||'';document.getElementById('type').value=q.tipo;
  document.getElementById('questionArea').value=q.grupo||'teoria';document.getElementById('explanation').value=q.explicacao||'';
@@ -7553,6 +7824,7 @@ document.addEventListener('keydown',e=>{
  if(e.target?.id==='physicsEditorNameInput'&&e.key==='Enter'){e.preventDefault();physicsEditorAddName();}
 });
 installPhysicsLiveEditor();
+installPhysicsLatexImages();
 
 window.addEventListener('beforeunload',event=>{if(questionSaveInFlight||expressionSaveInFlight||durableStores.questions.busy||durableStores.expressions.busy||inlineImageUploads||generalImageReads){event.preventDefault();event.returnValue='';}});
 
@@ -7605,6 +7877,9 @@ async function listQuestionDrafts(){
 function restoreQuestionDraft(record){
  const snap=record.snapshot;if(!snap||!snap.fields)throw new Error('Rascunho inválido.');
  questionDraftRestoring=true;
+ if(physicsLiveModel?.edit)physicsLiveCloseBlock(physicsLiveModel,false);
+ physicsLatexImageStatus('');
+ if(document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded'))togglePhysicsLiveExpanded(false);
  try{
    document.querySelector('[data-panel="editor"]')?.click();
    const f={...snap.fields};if(!f.editId&&snap.newId&&questions.some(q=>String(q.id)===String(snap.newId)))f.editId=snap.newId;const existing=questions.some(q=>String(q.id)===String(f.editId));
@@ -7636,7 +7911,7 @@ async function recoverQuestionEditorDraft(){
 function exportQuestionEditorDraft(){
  const snap=snapshotQuestionEditor();const blob=new Blob([JSON.stringify({kind:'exportada',key:'exportada',id:questionDraftId||freshRecordId('draft'),updated:Date.now(),snapshot:snap},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rascunho-pergunta-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-async function importQuestionEditorDraft(input){try{const file=input.files[0];if(!file)return;const record=JSON.parse(await file.text());if(!record?.snapshot?.fields||typeof record.snapshot.visual!=='string')throw new Error('Ficheiro de rascunho inválido.');if(!confirm('Abrir o rascunho exportado?'))return;await saveQuestionEditorDraft();restoreQuestionDraft(record);}catch(e){alert(e.message);}finally{input.value='';}}
+async function importQuestionEditorDraft(input){try{if(inlineImageUploads||generalImageReads||questionSaveInFlight){saveMsg('Aguarde a conclusão do carregamento ou gravação antes de importar um rascunho.',false);return;}const file=input.files[0];if(!file)return;const record=JSON.parse(await file.text());if(!record?.snapshot?.fields||typeof record.snapshot.visual!=='string')throw new Error('Ficheiro de rascunho inválido.');if(!confirm('Abrir o rascunho exportado?'))return;await saveQuestionEditorDraft();restoreQuestionDraft(record);}catch(e){alert(e.message);}finally{input.value='';}}
 function installQuestionDraftAutosave(){
  if(!IS_ADMIN)return;resetQuestionDraftBaseline();
  const autosave=()=>{if(questionSaveInFlight||questionDraftRestoring||!document.getElementById('editor')?.classList.contains('active'))return;saveQuestionEditorDraft().catch(()=>{});};
