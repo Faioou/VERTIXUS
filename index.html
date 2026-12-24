@@ -94,17 +94,29 @@ body.physics-live-lock{overflow:hidden;}
 #physicsLiveWorkspace.physics-live-preview-only #physicsFormulaEditorPreview{flex:1;height:auto;min-height:0!important;}
 @media (hover:none){#physicsFormulaEditorPreview .physics-live-edit-block{opacity:1;}}
 
-/* Inserção de imagens no LaTeX, incluindo na vista ampliada. */
+/* Seleção consecutiva e edição de blocos da pré-visualização. */
+.physics-history-actions,.physics-block-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.physics-history-actions button,.physics-block-actions button,#physicsSelectBlocksBtn{width:auto;min-width:0;margin:0;font-size:.81rem;padding:7px 10px;}
+#physicsSelectBlocksBtn[aria-pressed="true"]{background:#e8f0fc;color:#184a94;border-color:#6e9cde;}
+#physicsBlockActions{padding:6px 0 8px;}
+#physicsBlockActions[hidden]{display:none!important;}
+#physicsBlockStatus{flex:1;min-width:100%;margin:1px 0;overflow-wrap:anywhere;}
+#physicsFormulaEditorPreview.physics-live-selecting{user-select:none;cursor:crosshair;}
+#physicsFormulaEditorPreview.physics-live-selecting .physics-live-row-content,#physicsFormulaEditorPreview.physics-live-selecting .physics-inline-illustration img{cursor:crosshair!important;}
+#physicsFormulaEditorPreview.physics-live-selecting .physics-live-edit-block,#physicsFormulaEditorPreview.physics-live-selecting .physics-live-remove-block{visibility:hidden!important;}
+#physicsFormulaEditorPreview.physics-live-selecting .physics-live-row-selected{outline:2px solid #70b4ff;outline-offset:3px;background:rgba(41,116,209,.26);}
+#physicsFormulaEditorPreview:focus-visible{outline:2px solid #4f9ef8;outline-offset:2px;}
+/* Inserção de imagens e eliminação de blocos, incluindo na vista ampliada. */
 #physicsInsertImageBtn{white-space:nowrap;}
 #physicsLatexImageFile[hidden]{display:none!important;}
 #physicsLatexImageStatus{overflow-wrap:anywhere;}
 #physicsLatexImageStatus:empty{display:none;}
 #physicsLatexImageStatus.physics-image-error{color:#b42318;}
-#physicsFormulaEditorPreview .physics-live-remove-image{position:absolute;top:0;right:34px;z-index:2;width:auto!important;min-width:30px!important;padding:4px 8px!important;margin:0!important;border:1px solid #aeb8c9;border-radius:6px;color:#fff;background:#8f3036;cursor:pointer;line-height:1.2;font-size:15px;opacity:0;}
-#physicsFormulaEditorPreview .physics-live-remove-image[hidden],.physics-inline-illustration img[hidden],.physics-image-missing[hidden]{display:none!important;}
-#physicsFormulaEditorPreview .physics-live-row:hover .physics-live-remove-image,#physicsFormulaEditorPreview .physics-live-remove-image:focus-visible{opacity:1;}
+#physicsFormulaEditorPreview .physics-live-remove-block{position:absolute;top:0;right:34px;z-index:2;width:auto!important;min-width:30px!important;padding:4px 8px!important;margin:0!important;border:1px solid #aeb8c9;border-radius:6px;color:#fff;background:#8f3036;cursor:pointer;line-height:1.2;font-size:15px;opacity:0;pointer-events:none;}
+#physicsFormulaEditorPreview .physics-live-remove-block[hidden],.physics-inline-illustration img[hidden],.physics-image-missing[hidden]{display:none!important;}
+#physicsFormulaEditorPreview .physics-live-row:hover .physics-live-remove-block,#physicsFormulaEditorPreview .physics-live-remove-block:focus-visible{opacity:1;pointer-events:auto;}
 .physics-image-missing{font-size:.85rem;overflow-wrap:anywhere;padding:10px;border:1px dashed #a7b3c5;border-radius:6px;}
-@media (hover:none){#physicsFormulaEditorPreview .physics-live-remove-image{opacity:1;}}
+@media (hover:none){#physicsFormulaEditorPreview .physics-live-remove-block{opacity:1;pointer-events:auto;}}
 
 /* Capítulos de Física: filtros e operações em grupo, sem alterar a grelha do editor. */
 .physics-chapter-tools{border-top:1px solid #d5dce7;margin-top:16px;padding-top:14px;display:grid;gap:12px;}
@@ -538,6 +550,10 @@ img[data-image-zoom]:focus-visible{outline:3px solid #2563eb;outline-offset:3px;
     <div class="physics-live-head">
       <strong>Editor LaTeX em tempo real</strong>
       <div class="physics-live-actions">
+        <div class="physics-history-actions" role="group" aria-label="Histórico LaTeX">
+          <button type="button" class="secondary" id="physicsUndoBtn" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button>
+          <button type="button" class="secondary" id="physicsRedoBtn" title="Refazer (Ctrl+Y ou Ctrl+Shift+Z)" disabled>↷ Refazer</button>
+        </div>
         <button type="button" class="secondary" id="physicsInsertImageBtn" title="Inserir imagem no bloco do cursor; pode também colar uma imagem com Ctrl+V">🖼️ Inserir imagem</button>
         <input type="file" id="physicsLatexImageFile" accept="image/*" multiple hidden>
         <label class="physics-live-follow"><input type="checkbox" id="physicsLiveFollow" checked> Acompanhar edição</label>
@@ -574,20 +590,29 @@ img[data-image-zoom]:focus-visible{outline:3px solid #2563eb;outline-offset:3px;
     <div class="physics-live-grid">
       <div class="physics-live-pane">
         <div class="physics-live-pane-title"><label for="physicsFormulaLatex">Fórmula em LaTeX</label></div>
-        <textarea id="physicsFormulaLatex" class="physics-formula-source" placeholder="Ex.: q=kA\\frac{[[ΔT]]}{\\Delta x}" oninput="updatePhysicsFormulaEditorPreview()"></textarea>
+        <textarea id="physicsFormulaLatex" class="physics-formula-source" placeholder="Ex.: q=kA\\frac{[[ΔT]]}{\\Delta x}" oninput="updatePhysicsFormulaEditorPreview(false,event)"></textarea>
       </div>
       <div class="physics-live-pane">
     <div class="physics-preview-heading">
       <div class="small"><strong>Pré-visualização do jogo</strong></div>
-      <div class="physics-preview-actions"><button type="button" class="secondary" id="physicsPreviewExpand" aria-pressed="false" onclick="togglePhysicsPreviewExpanded()">⛶ Ecrã inteiro</button>
+      <div class="physics-preview-actions"><button type="button" class="secondary" id="physicsSelectBlocksBtn" aria-pressed="false" title="Escolher um intervalo de blocos consecutivos">Selecionar blocos</button><button type="button" class="secondary" id="physicsPreviewExpand" aria-pressed="false" onclick="togglePhysicsPreviewExpanded()">⛶ Ecrã inteiro</button>
       <button type="button" class="secondary" id="physicsPreviewAnswersToggle" aria-pressed="false" aria-controls="physicsFormulaEditorPreview" onmousedown="event.preventDefault()" onclick="togglePhysicsEditorPreviewAnswers()">Mostrar respostas</button></div>
     </div>
-        <div id="physicsFormulaEditorPreview" class="physics-formula-display physics-formula-editor-preview"></div>
+        <div id="physicsBlockActions" class="physics-block-actions" role="group" aria-label="Operações sobre blocos" hidden>
+          <button type="button" class="secondary" id="physicsCopyBlocksBtn" title="Ctrl+C" disabled>Copiar</button>
+          <button type="button" class="secondary" id="physicsCutBlocksBtn" title="Ctrl+X" disabled>Cortar</button>
+          <button type="button" class="secondary" id="physicsDeleteBlocksBtn" title="Delete — eliminar blocos selecionados" disabled>Eliminar</button>
+          <button type="button" class="secondary" id="physicsPasteBeforeBtn" disabled>Colar antes</button>
+          <button type="button" class="secondary" id="physicsPasteAfterBtn" title="Ctrl+V" disabled>Colar depois</button>
+          <button type="button" class="secondary" id="physicsClearBlocksBtn" disabled>Limpar seleção</button>
+          <div id="physicsBlockStatus" class="small" role="status" aria-live="polite"></div>
+        </div>
+        <div id="physicsFormulaEditorPreview" class="physics-formula-display physics-formula-editor-preview" tabindex="0" aria-label="Pré-visualização editável do LaTeX"></div>
         <div class="small" id="physicsPreviewAnswersNote" aria-live="polite">Modo de jogo — respostas ocultas. Clique num bloco para o editar.</div>
       </div>
     </div>
     <details class="physics-live-help"><summary class="small">Ajuda de formatação</summary>
-      <div class="small">Para inserir imagens, coloque o cursor numa linha livre e clique em <strong>Inserir imagem</strong>, ou cole uma imagem com <strong>Ctrl + V</strong>. Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito suave, escreva <code>**texto**</code>; para negrito pesado, <code>****texto****</code>, ou utilize os respetivos botões. Para converter os espaços de um excerto em <code>~</code>, selecione-o e clique em <strong>Espaços → ~</strong>.</div>
+      <div class="small">Use o botão × de qualquer bloco para o eliminar. Para mover, copiar ou eliminar vários blocos, ative <strong>Selecionar blocos</strong> e clique no primeiro e no último. Use <strong>Ctrl + Z</strong> para desfazer e <strong>Ctrl + Y</strong> para refazer. Para inserir imagens, coloque o cursor numa linha livre e clique em <strong>Inserir imagem</strong>, ou cole uma imagem com <strong>Ctrl + V</strong>. Prima <strong>Enter</strong> para criar uma nova linha. Escreva texto normal com espaços; se necessário, inicie a linha com <code>Texto:</code> (botão Aa Texto). Para inserir matemática no meio de uma frase, use <code>$...$</code>, por exemplo <code>Texto: A espessura é $\Delta x$.</code> As fórmulas continuam a aceitar LaTeX e <code>[[...]]</code> para espaços de resposta. Para negrito suave, escreva <code>**texto**</code>; para negrito pesado, <code>****texto****</code>, ou utilize os respetivos botões. Para converter os espaços de um excerto em <code>~</code>, selecione-o e clique em <strong>Espaços → ~</strong>.</div>
     </details>
   </div>
 
@@ -711,6 +736,6 @@ window.MathJax={
 };
 </script>
 <script src="vendor/mathjax/tex-svg.js"></script>
-<script src="app.js?v=20261222-latex-imagens-v1"></script>
+<script src="app.js?v=20261223-latex-eliminar-blocos-v1"></script>
 </body>
 </html>

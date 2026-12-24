@@ -471,6 +471,7 @@ function setPhysicsMath(host,tex){
 // Make the explicit text mode convenient without changing existing stored templates.
 function physicsEditorInsertTextLine(){
  const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ if(el.readOnly)return;physicsHistoryPrepare();
  const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
  const selected=el.value.slice(a,b);const prefix=a>0&&el.value[a-1]!=='\n'?'\n':'';
  const suffix=b<el.value.length&&el.value[b]!=='\n'?'\n':'';
@@ -774,6 +775,7 @@ function renderPhysicsEditorSymbolPalette(){
 
 function physicsEditorInsert(text){
  const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ if(el.readOnly)return;physicsHistoryPrepare();
  const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
  el.value=el.value.slice(0,a)+text+el.value.slice(b);
  const pos=a+text.length;el.focus();el.setSelectionRange(pos,pos);updatePhysicsFormulaEditorPreview();
@@ -781,6 +783,7 @@ function physicsEditorInsert(text){
 
 function physicsEditorWrapBold(heavy=false){
  const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ if(el.readOnly)return;physicsHistoryPrepare();
  const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
  const selected=el.value.slice(a,b)||'texto';
  // Wrap each non-empty line separately, so normal line breaks still work.
@@ -799,16 +802,14 @@ function physicsEditorConvertSpacesToTilde(){
  el.focus({preventScroll:true});
  el.setSelectionRange(a,b,direction);
  if(a===b||selected===converted)return;
- // A native editing operation preserves the textarea's undo history in Chromium.
- const before=el.value,expected=before.slice(0,a)+converted+before.slice(b);
- try{document.execCommand('insertText',false,converted);}catch{}
- if(el.value!==expected){el.value=before;el.setRangeText(converted,a,b,'select');}
+ physicsHistoryPrepare();el.setRangeText(converted,a,b,'select');
  el.setSelectionRange(a,a+converted.length,direction);
  updatePhysicsFormulaEditorPreview();
 }
 
 function physicsEditorWrapBlank(){
  const el=document.getElementById('physicsFormulaLatex');if(!el)return;
+ if(el.readOnly)return;physicsHistoryPrepare();
  const a=el.selectionStart??0,b=el.selectionEnd??a,selected=el.value.slice(a,b);
  const wrapped=`[[${selected}]]`;
  el.value=el.value.slice(0,a)+wrapped+el.value.slice(b);
@@ -899,11 +900,12 @@ function physicsLiveOpenBlock(m,row){
  done.type='button';done.className='secondary';done.textContent='Concluir edição';controls.append(label,done);box.append(controls,input);row.el.appendChild(box);row.el.classList.add('physics-live-row-editing');
  const edit={row,box,input,start:row.start,end:row.end,fullSource:m.source.value};m.edit=edit;
  function selection(){if(m.edit!==edit)return;m.source.setSelectionRange(edit.start+input.selectionStart,edit.start+input.selectionEnd);}
- input.addEventListener('input',()=>{
+ input.addEventListener('beforeinput',event=>physicsHistoryBeforeInput(m,event));
+ input.addEventListener('input',event=>{
    if(m.edit!==edit||m.source.value!==edit.fullSource){physicsLiveCloseBlock(m);return;}
    // Synchronize immediately: the normal save and draft logic reads this field.
    m.source.setRangeText(input.value,edit.start,edit.end,'preserve');edit.end=edit.start+input.value.length;edit.fullSource=m.source.value;selection();
-   m.source.dispatchEvent(new Event('input',{bubbles:true}));
+   updatePhysicsFormulaEditorPreview(false,event);
  });
  input.addEventListener('select',selection);input.addEventListener('keyup',selection);input.addEventListener('click',selection);
  done.addEventListener('click',()=>{physicsLiveCloseBlock(m);row.button.focus({preventScroll:true});});
@@ -931,7 +933,7 @@ function physicsLiveReconcile(m){
  m.refresh=false;
  const src=m.source.value,reveal=document.getElementById('physicsPreviewAnswersToggle')?.getAttribute('aria-pressed')==='true';
  if(m.edit&&m.edit.fullSource!==src)physicsLiveCloseBlock(m,false);
- if(src===m.sourceValue&&reveal===m.reveal&&!m.forceBlocks){physicsLiveScheduleWork();return;}
+ if(src===m.sourceValue&&reveal===m.reveal&&!m.forceBlocks){if(m.historyScroll){m.source.scrollTop=m.historyScroll.source;m.host.scrollTop=m.historyScroll.preview;m.historyScroll=null;m.follow=false;}physicsLiveScheduleWork();return;}
  m.forceBlocks=false;
  const button=document.getElementById('physicsPreviewAnswersToggle');if(button){button.textContent=reveal?'Ocultar respostas':'Mostrar respostas';button.disabled=!/\[\[[\s\S]*?\]\]/.test(src);}
  const note=document.getElementById('physicsPreviewAnswersNote');if(note)note.textContent=(reveal?'Respostas visíveis (primeira alternativa).':'Modo de jogo — respostas ocultas.')+' Clique num bloco para o editar.';
@@ -946,7 +948,7 @@ function physicsLiveReconcile(m){
    if(!row&&i>=prefix&&i<old.length-suffix&&old[i]!==m.edit?.row&&!used.has(old[i]))row=old[i];
    if(row){if(!row.rendered&&row.raw!==next[i].raw){Object.assign(row,next[i]);physicsLiveSetEstimate(row);}else Object.assign(row,next[i]);}
    else row=physicsLiveMakeRow(m,next[i]);
-   physicsLiveSyncImageRemove(m,row);
+   physicsLiveSyncBlockRemove(m,row);
    rows.push(row);used.add(row);
  }
  for(const row of old)if(!used.has(row))physicsLiveDispose(m,row);
@@ -954,9 +956,10 @@ function physicsLiveReconcile(m){
  // Move only nodes that changed position; do not rebuild the DOM or lose scroll.
  let cursor=m.host.firstChild;
  for(const row of rows){if(row.el===cursor)cursor=cursor.nextSibling;else m.host.insertBefore(row.el,cursor);if(!row.observed){row.observed=true;m.observer?.observe(row.el);if(!m.observer)m.near.add(row);}}
- m.rows=rows;m.sourceValue=src;m.reveal=reveal;
+ m.rows=rows;m.sourceValue=src;m.reveal=reveal;physicsBlocksPaint(m);
  if(!rows.length){const empty=document.createElement('span');empty.className='small physics-live-empty';empty.textContent='A fórmula aparecerá aqui.';m.host.appendChild(empty);}
- if(m.imageJump!=null){const row=rows.find(r=>r.start===m.imageJump);m.imageJump=null;m.follow=false;if(row&&m.host.clientHeight){const hostRect=m.host.getBoundingClientRect(),r=row.el.getBoundingClientRect();if(r.top<hostRect.top||r.bottom>hostRect.bottom)m.host.scrollTop+=r.top-hostRect.top-12;}}
+ if(m.historyScroll){const scroll=m.historyScroll;m.historyScroll=null;m.source.scrollTop=scroll.source;m.host.scrollTop=scroll.preview;m.follow=false;}
+ else if(m.imageJump!=null){const row=rows.find(r=>r.start===m.imageJump);m.imageJump=null;m.follow=false;if(row&&m.host.clientHeight){const hostRect=m.host.getBoundingClientRect(),r=row.el.getBoundingClientRect();if(r.top<hostRect.top||r.bottom>hostRect.bottom)m.host.scrollTop+=r.top-hostRect.top-12;}}
  else if(m.follow){m.follow=false;physicsLiveFollowCaret();}
  physicsLiveScheduleWork();
 }
@@ -997,7 +1000,7 @@ function physicsLiveFollowCaret(){
 }
 function installPhysicsLiveEditor(){
  const m=physicsLiveGetModel();if(!m||m.source.dataset.liveInstalled)return;m.source.dataset.liveInstalled='1';
- m.source.addEventListener('focus',()=>{if(m.edit)physicsLiveCloseBlock(m);});
+ m.source.addEventListener('focus',()=>{if(m.edit)physicsLiveCloseBlock(m);if(m.blockMode)physicsBlocksSetMode(m,false);});
  m.source.addEventListener('scroll',()=>{
    if(m.edit||!physicsLiveFollowEnabled()||document.activeElement!==m.source)return;
    cancelAnimationFrame(m.sourceScrollFrame);m.sourceScrollFrame=requestAnimationFrame(()=>{
@@ -1007,20 +1010,26 @@ function installPhysicsLiveEditor(){
  },{passive:true});
  for(const evt of ['click','keyup'])m.source.addEventListener(evt,()=>{cancelAnimationFrame(m.followFrame);m.followFrame=requestAnimationFrame(physicsLiveFollowCaret);});
  m.host.addEventListener('click',event=>{
-   if(event.target.closest('img,.physics-live-inline-editor')||window.getSelection()?.toString())return;
-   const row=event.target.closest('.physics-live-row')?._physicsRow;if(row)physicsLiveOpenBlock(m,row);
+   if(event.target.closest('.physics-live-inline-editor'))return;
+   const row=event.target.closest('.physics-live-row')?._physicsRow;if(!row)return;
+   if(m.blockMode){event.preventDefault();physicsBlocksSelect(m,row);return;}
+   if(event.target.closest('img')||window.getSelection()?.toString())return;
+   physicsLiveOpenBlock(m,row);
  });
  m.host.addEventListener('scroll',()=>{if(!m.observer)physicsLiveScheduleWork();},{passive:true});
  document.getElementById('physicsLiveFollow')?.addEventListener('change',physicsLiveFollowCaret);
  document.addEventListener('keydown',e=>{
    if(e.key!=='Escape'||document.getElementById('questionImageViewer')?.open)return;
    if(m.edit){e.preventDefault();physicsLiveCloseBlock(m);return;}
+   if(m.blockMode){e.preventDefault();physicsBlocksSetMode(m,false);return;}
    if(document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-expanded')){e.preventDefault();togglePhysicsLiveExpanded(false);}
  });
  if('ResizeObserver' in window)new ResizeObserver(()=>physicsLiveScheduleWork()).observe(m.host);
 }
-function updatePhysicsFormulaEditorPreview(immediate=false){
+function updatePhysicsFormulaEditorPreview(immediate=false,event=null){
  const m=physicsLiveGetModel();if(!m)return;
+ physicsHistoryRecord(m,event);
+ if(m.blockSelection&&m.source.value!==m.sourceValue)physicsBlocksClear(m,false);
  if(m.edit&&m.edit.fullSource!==m.source.value)physicsLiveCloseBlock(m,false);
  if(!m.edit&&document.activeElement===m.source)m.follow=true;
  clearTimeout(m.timer);
@@ -1086,7 +1095,7 @@ async function insertPhysicsLatexImageFiles(files,context=physicsLatexImageConte
  const {m}=context,source=m.source,button=document.getElementById('physicsInsertImageBtn');
  const toolbar=document.getElementById('physicsFormulaToolbar'),palette=document.getElementById('physicsEditorSymbolPalette');
  const previous={readOnly:source.readOnly,toolbar:toolbar?.inert,palette:palette?.inert};
- physicsLatexImageBusy=true;inlineImageUploads++;
+ physicsLatexImageBusy=true;inlineImageUploads++;physicsHistoryButtons(m);physicsBlocksButtons(m);
  if(m.edit)physicsLiveCloseBlock(m,false);
  source.readOnly=true;if(toolbar)toolbar.inert=true;if(palette)palette.inert=true;if(button)button.disabled=true;
  let count=0,attempt=0,moved=false,problem=[];
@@ -1101,7 +1110,7 @@ async function insertPhysicsLatexImageFiles(files,context=physicsLatexImageConte
        path=await uploadInlineImageFile(file);physicsLatexImageToken(path);await physicsLatexVerifyImage(path);
        if(!physicsLatexImageContextValid(context))throw new Error('A pergunta mudou durante o carregamento.');
        const plan=physicsLatexImageInsertion(context.sourceValue,context.caret,path);
-       source.setRangeText(plan.inserted,plan.at,plan.at,'end');
+       physicsHistoryPrepare(m);source.setRangeText(plan.inserted,plan.at,plan.at,'end');
        context.sourceValue=source.value;context.caret=plan.next;source.setSelectionRange(plan.next,plan.next);
        m.imageJump=plan.markerStart;moved=moved||plan.beforeIncomplete;count++;
        updatePhysicsFormulaEditorPreview(true);
@@ -1111,7 +1120,7 @@ async function insertPhysicsLatexImageFiles(files,context=physicsLatexImageConte
    }
  }catch(e){problem.push(e.message);}
  finally{
-   physicsLatexImageBusy=false;inlineImageUploads--;source.readOnly=previous.readOnly;if(toolbar)toolbar.inert=previous.toolbar;if(palette)palette.inert=previous.palette;if(button)button.disabled=false;
+   physicsLatexImageBusy=false;inlineImageUploads--;source.readOnly=previous.readOnly;if(toolbar)toolbar.inert=previous.toolbar;if(palette)palette.inert=previous.palette;if(button)button.disabled=false;physicsHistoryButtons(m);physicsBlocksButtons(m);
    const summary=count?`${count} imagem(ns) inserida(s). Guarde a pergunta para concluir.`:'Nenhuma imagem inserida.';
    physicsLatexImageStatus(summary+(moved?' Uma imagem foi colocada antes de uma expressão incompleta.':'')+(problem.length?' '+problem.join(' '):''),!!problem.length);
    if(count&&physicsLatexImageContextValid(context)&&!document.getElementById('physicsLiveWorkspace')?.classList.contains('physics-live-preview-only')){source.focus({preventScroll:true});source.setSelectionRange(context.caret,context.caret);}
@@ -1123,20 +1132,45 @@ function physicsLatexPasteImages(event){
  if(!files.length)return;
  event.preventDefault();insertPhysicsLatexImageFiles(files);
 }
-function physicsLiveSyncImageRemove(m,row){
+// Every logical block can be deleted without editing its LaTeX by hand.
+// A single click uses the same range calculation as cut, including the
+// adjacent delimiter, so neighboring formulas never get joined together.
+function physicsLiveSyncBlockRemove(m,row){
+ if(!row.remove){
+   const remove=document.createElement('button');remove.type='button';remove.className='physics-live-remove-block';remove.textContent='×';
+   remove.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();removePhysicsLatexBlock(m,row);});row.el.appendChild(remove);row.remove=remove;
+ }
  const isImage=/^\s*\{\{img:[^}\r\n]+\}\}\s*$/.test(row.raw);
- if(!isImage){row.remove?.remove();row.remove=null;return;}
- if(row.remove)return;
- const remove=document.createElement('button');remove.type='button';remove.className='physics-live-remove-image';remove.title='Remover imagem do LaTeX';remove.setAttribute('aria-label','Remover imagem do LaTeX');remove.textContent='×';
- remove.addEventListener('click',event=>{event.stopPropagation();removePhysicsLatexImage(m,row);});row.el.appendChild(remove);row.remove=remove;
+ const title=isImage?'Eliminar imagem do LaTeX':'Eliminar este bloco (Ctrl+Z para desfazer)';
+ if(row.remove.title!==title){row.remove.title=title;row.remove.setAttribute('aria-label',title);}
 }
-function removePhysicsLatexImage(m,row){
- if(physicsLatexImageBusy||questionSaveInFlight||inlineImageUploads||!m||m.source.value!==m.sourceValue||!/^\s*\{\{img:[^}\r\n]+\}\}\s*$/.test(row.raw))return;
- if(!confirm('Remover esta imagem do LaTeX? A imagem fica na pasta de imagens; apenas a referência é retirada da pergunta.'))return;
+function physicsDeleteBlockRange(m,first,last){
+ if(!m||physicsLatexImageBusy||questionSaveInFlight||inlineImageUploads||m.source.value!==m.sourceValue||m.forceBlocks||first<0||last<first||last>=m.rows.length)return false;
+ const count=last-first+1,containsImage=m.rows.slice(first,last+1).some(row=>/\{\{img:[^}\r\n]+\}\}/.test(row.raw));
+ if(count>1||containsImage){
+   const message=count>1?'Eliminar '+count+' blocos selecionados?':'Eliminar esta imagem do LaTeX?';
+   if(!confirm(message+(containsImage?' Os ficheiros das imagens permanecem na pasta de imagens.':'')+' Pode desfazer com Ctrl+Z.'))return false;
+ }
+ const range=physicsBlocksCutRange(m.rows,first,last);
+ if(range.start===range.end)return false;
+ physicsHistoryPrepare(m);
  if(m.edit)physicsLiveCloseBlock(m,false);
- m.source.setRangeText('',row.start,row.end,'end');updatePhysicsFormulaEditorPreview(true);
- physicsLatexImageStatus('Imagem retirada do LaTeX. Guarde a pergunta para confirmar.');
- if(IS_ADMIN)saveQuestionEditorDraft('rascunho',true).catch(e=>physicsLatexImageStatus(e.message,true));
+ physicsBlocksClear(m,false);
+ // Do not write to the clipboard: delete is distinct from cut.
+ m.source.setRangeText('',range.start,range.end,'end');updatePhysicsFormulaEditorPreview(true);
+ const message=(count===1?'Bloco eliminado.':count+' blocos eliminados.')+' Ctrl + Z para desfazer.';
+ if(m.blockMode)physicsBlocksStatus(message);else physicsLatexImageStatus(message);
+ if(containsImage&&IS_ADMIN)saveQuestionEditorDraft('rascunho',true).catch(e=>physicsLatexImageStatus(e.message,true));
+ m.host.focus({preventScroll:true});
+ return true;
+}
+function removePhysicsLatexBlock(m,row){
+ if(!m)return;
+ if(m.source.value!==m.sourceValue||m.forceBlocks){updatePhysicsFormulaEditorPreview(true);physicsLatexImageStatus('A atualizar os blocos. Tente novamente.');return;}
+ const index=m.rows.indexOf(row);if(index>=0)physicsDeleteBlockRange(m,index,index);
+}
+function physicsBlocksDeleteSelected(m){
+ const range=physicsBlocksRange(m);if(range)physicsDeleteBlockRange(m,range.first,range.last);
 }
 function installPhysicsLatexImages(){
  const m=physicsLiveGetModel(),button=document.getElementById('physicsInsertImageBtn'),picker=document.getElementById('physicsLatexImageFile');if(!m||!button||!picker)return;
@@ -1149,6 +1183,204 @@ function installPhysicsLatexImages(){
  document.getElementById('physicsLiveWorkspace')?.addEventListener('paste',event=>{
    if(event.target===m.source||event.target.matches?.('.physics-live-inline-input'))physicsLatexPasteImages(event);
  });
+}
+
+// A single history for the canonical LaTeX source and its contextual editor.
+// Keep a bounded memory budget; do not retain copies of another question.
+function physicsHistorySnapshot(m){
+ const active=m.edit?.input,source=m.source;
+ const start=active?m.edit.start+active.selectionStart:source.selectionStart??0;
+ const end=active?m.edit.start+active.selectionEnd:source.selectionEnd??start;
+ return {value:source.value,start,end,direction:active?.selectionDirection||source.selectionDirection||'none',sourceScroll:source.scrollTop,previewScroll:m.host.scrollTop};
+}
+function physicsHistoryGet(m){
+ if(!m.history)m.history={undo:[],redo:[],current:physicsHistorySnapshot(m),before:null,group:null,replaying:false};
+ return m.history;
+}
+function physicsHistoryButtons(m){
+ const h=physicsHistoryGet(m),undo=document.getElementById('physicsUndoBtn'),redo=document.getElementById('physicsRedoBtn');
+ if(undo)undo.disabled=!h.undo.length||physicsLatexImageBusy;
+ if(redo)redo.disabled=!h.redo.length||physicsLatexImageBusy;
+}
+function physicsHistoryReset(m=physicsLiveGetModel()){
+ if(!m)return;
+ m.history={undo:[],redo:[],current:physicsHistorySnapshot(m),before:null,group:null,replaying:false};
+ m.clipboardRequest=(m.clipboardRequest||0)+1;m.historyScroll=null;
+ physicsBlocksSetMode(m,false);physicsHistoryButtons(m);
+}
+function physicsHistoryPrepare(m=physicsLiveGetModel()){
+ if(!m)return;const h=physicsHistoryGet(m);if(!h.replaying)h.before=physicsHistorySnapshot(m);
+}
+function physicsHistoryTrim(stack){
+ // A question can be very long. Cap the stack at 100 snapshots / ~20 MB
+ // of UTF-16 text, while keeping at least one previous version.
+ let chars=0,keep=0;for(let i=stack.length-1;i>=0;i--){chars+=stack[i].value.length;keep++;if(keep>=100||chars>10000000)break;}
+ if(keep<stack.length)stack.splice(0,stack.length-keep);
+}
+function physicsHistoryRecord(m,event){
+ const h=physicsHistoryGet(m);if(h.replaying)return;
+ const now=physicsHistorySnapshot(m);
+ if(now.value===h.current.value){h.current=now;if(event)h.before=null;return;}
+ const previous=h.before?.value===h.current.value?h.before:h.current;
+ h.before=null;
+ const inputType=event?.inputType||'',time=Date.now();
+ const typing=['insertText','deleteContentBackward','deleteContentForward'].includes(inputType)&&previous.start===previous.end;
+ const group=typing&&h.group?.type===inputType&&time-h.group.time<750&&previous.start===h.group.end;
+ if(!group){h.undo.push(previous);physicsHistoryTrim(h.undo);}
+ h.group=typing?{type:inputType,time,end:now.end}:null;
+ h.redo=[];h.current=now;physicsHistoryButtons(m);
+}
+function physicsHistoryStep(redo=false,m=physicsLiveGetModel()){
+ if(!m||physicsLatexImageBusy||questionSaveInFlight)return;
+ const h=physicsHistoryGet(m);physicsHistoryRecord(m);
+ const from=redo?h.redo:h.undo,to=redo?h.undo:h.redo;if(!from.length)return;
+ const target=from.pop(),current=physicsHistorySnapshot(m);to.push(current);physicsHistoryTrim(to);
+ h.group=null;h.before=null;h.replaying=true;
+ const active=document.activeElement,edit=m.edit;
+ // Continue editing the same contextual block whenever the restored change
+ // only affects that range. Otherwise close it and restore the whole source.
+ const prefix=edit?current.value.slice(0,edit.start):'',suffix=edit?current.value.slice(edit.end):'';
+ const keep=!!edit&&target.value.length>=prefix.length+suffix.length&&target.value.startsWith(prefix)&&target.value.endsWith(suffix);
+ if(edit&&!keep)physicsLiveCloseBlock(m,false);
+ physicsBlocksClear(m,false);
+ m.source.value=target.value;
+ m.source.setSelectionRange(target.start,target.end,target.direction);
+ if(keep){const end=target.value.length-suffix.length;edit.input.value=target.value.slice(edit.start,end);edit.end=end;edit.fullSource=target.value;edit.input.setSelectionRange(Math.max(0,Math.min(edit.input.value.length,target.start-edit.start)),Math.max(0,Math.min(edit.input.value.length,target.end-edit.start)),target.direction);}
+ h.current=physicsHistorySnapshot(m);h.replaying=false;
+ m.historyScroll={source:target.sourceScroll,preview:target.previewScroll};m.follow=false;
+ updatePhysicsFormulaEditorPreview(true);
+ if(!keep&&active?.classList?.contains('physics-live-inline-input'))m.host.focus({preventScroll:true});
+ physicsHistoryButtons(m);physicsBlocksStatus(redo?'Alteração refeita.':'Alteração desfeita.');
+}
+function physicsHistoryBeforeInput(m,event){
+ if(event.inputType==='historyUndo'||event.inputType==='historyRedo'){
+   if(event.cancelable){event.preventDefault();physicsHistoryStep(event.inputType==='historyRedo',m);}return;
+ }
+ physicsHistoryPrepare(m);
+}
+
+// Consecutive block selection uses the original source offsets (never HTML or
+// MathJax's rendered SVG), preserving exact formulas, fields and image paths.
+let physicsBlockClipboard=null;
+function physicsBlocksStatus(message){const el=document.getElementById('physicsBlockStatus');if(el)el.textContent=message;}
+function physicsBlocksRange(m){
+ const sel=m.blockSelection;
+ if(!sel||m.source.value!==m.sourceValue||m.edit||m.forceBlocks)return null;
+ const first=Math.min(sel.anchor,sel.focus),last=Math.max(sel.anchor,sel.focus);
+ if(first<0||last>=m.rows.length)return null;
+ return {first,last,start:m.rows[first].start,end:m.rows[last].end,count:last-first+1};
+}
+function physicsBlocksButtons(m){
+ const mode=!!m.blockMode,range=physicsBlocksRange(m),busy=physicsLatexImageBusy||questionSaveInFlight;
+ const toggle=document.getElementById('physicsSelectBlocksBtn'),actions=document.getElementById('physicsBlockActions');
+ if(toggle){toggle.setAttribute('aria-pressed',String(mode));toggle.textContent=mode?'✓ Selecionar blocos':'Selecionar blocos';}
+ if(actions)actions.hidden=!mode;
+ for(const id of ['physicsCopyBlocksBtn','physicsCutBlocksBtn','physicsDeleteBlocksBtn','physicsClearBlocksBtn']){const el=document.getElementById(id);if(el)el.disabled=!range||busy;}
+ for(const id of ['physicsPasteBeforeBtn','physicsPasteAfterBtn']){const el=document.getElementById(id);if(el)el.disabled=busy||(!range&&!!m.source.value.trim());}
+}
+function physicsBlocksPaint(m){
+ const range=physicsBlocksRange(m),previous=m.selectedBlockRows||new Set(),next=new Set();
+ if(range)for(let i=range.first;i<=range.last;i++)next.add(m.rows[i]);
+ for(const row of previous)if(!next.has(row))row.el.classList.remove('physics-live-row-selected');
+ for(const row of next)if(!previous.has(row))row.el.classList.add('physics-live-row-selected');
+ m.selectedBlockRows=next;physicsBlocksButtons(m);
+}
+function physicsBlocksClear(m,message=true){
+ m.blockSelection=null;physicsBlocksPaint(m);
+ if(message)physicsBlocksStatus(m.blockMode?'Clique no primeiro bloco e depois no último.':'');
+}
+function physicsBlocksSetMode(m,enabled){
+ if(!m)return;
+ if(enabled&&physicsLatexImageBusy)return;
+ if(enabled&&m.edit){physicsLiveCloseBlock(m,false);updatePhysicsFormulaEditorPreview(true);}
+ m.blockMode=!!enabled;m.host.classList.toggle('physics-live-selecting',m.blockMode);
+ physicsBlocksClear(m);if(enabled)m.host.focus({preventScroll:true});
+}
+function physicsBlocksToggle(){const m=physicsLiveGetModel();if(m)physicsBlocksSetMode(m,!m.blockMode);}
+function physicsBlocksSelect(m,row){
+ if(!m.blockMode||physicsLatexImageBusy||questionSaveInFlight)return;
+ if(m.source.value!==m.sourceValue||m.forceBlocks){updatePhysicsFormulaEditorPreview(true);physicsBlocksStatus('A atualizar os blocos. Tente novamente.');return;}
+ const i=m.rows.indexOf(row);if(i<0)return;
+ if(!m.blockSelection)m.blockSelection={anchor:i,focus:i};else m.blockSelection.focus=i;
+ const range=physicsBlocksRange(m);if(!range)return;
+ m.source.setSelectionRange(range.start,range.end);physicsBlocksPaint(m);
+ m.host.focus({preventScroll:true});physicsBlocksStatus(range.count===1?'1 bloco selecionado. Clique no último para alargar a seleção.':range.count+' blocos selecionados.');
+}
+function physicsBlocksSelectAll(m){
+ if(!m.rows.length||m.source.value!==m.sourceValue)return;
+ m.blockSelection={anchor:0,focus:m.rows.length-1};const range=physicsBlocksRange(m);
+ if(range)m.source.setSelectionRange(range.start,range.end);physicsBlocksPaint(m);physicsBlocksStatus(m.rows.length+' blocos selecionados.');
+}
+function physicsBlocksCutRange(rows,first,last){
+ const a=rows[first],b=rows[last];
+ return {start:last+1<rows.length?a.start:first>0?rows[first-1].end:a.start,end:last+1<rows.length?rows[last+1].start:b.end};
+}
+function physicsBlocksCopy(m,cut=false,clipboardData=null){
+ const range=physicsBlocksRange(m);if(!range||physicsLatexImageBusy||questionSaveInFlight)return;
+ const text=m.source.value.slice(range.start,range.end);
+ // The internal clipboard is set synchronously BEFORE removing any content.
+ // It also works when the browser denies access to its system clipboard.
+ const clip={text,count:range.count,system:false};physicsBlockClipboard=clip;
+ try{if(clipboardData){clipboardData.setData('text/plain',text);clip.system=true;}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{clip.system=true;},()=>{});}}catch{}
+ if(cut){
+   const remove=physicsBlocksCutRange(m.rows,range.first,range.last);
+   physicsHistoryPrepare(m);physicsBlocksClear(m,false);
+   m.source.setRangeText('',remove.start,remove.end,'end');updatePhysicsFormulaEditorPreview(true);
+ }else physicsBlocksClear(m,false);
+ physicsBlocksStatus(range.count+' bloco(s) '+(cut?'cortado(s)':'copiado(s)')+'. Selecione o destino e escolha Colar antes ou Colar depois.');
+ m.host.focus({preventScroll:true});
+}
+function physicsBlocksPastePlan(source,range,text,after=true){
+ if(!range)return source.trim()?null:{at:source.length,inserted:(source.length?'\n':'')+text};
+ // The block boundary is explicit, rather than inserting into the next
+ // equation or splitting an image token. Internal delimiters are untouched.
+ return after?{at:range.end,inserted:'\n'+text}:{at:range.start,inserted:text+'\n'};
+}
+function physicsBlocksPaste(m,text,after=true){
+ if(typeof text!=='string'||physicsLatexImageBusy||questionSaveInFlight||!m.blockMode)return;
+ const range=physicsBlocksRange(m);
+ if(m.source.value!==m.sourceValue||m.forceBlocks){updatePhysicsFormulaEditorPreview(true);physicsBlocksStatus('A atualizar os blocos. Tente novamente.');return;}
+ const plan=physicsBlocksPastePlan(m.source.value,range,text.replace(/\r\n?/g,'\n'),after);
+ if(!plan){physicsBlocksStatus('Selecione o bloco de destino.');return;}
+ physicsHistoryPrepare(m);physicsBlocksClear(m,false);
+ m.source.setRangeText(plan.inserted,plan.at,plan.at,'end');
+ updatePhysicsFormulaEditorPreview(true);physicsBlocksStatus('Blocos colados. Ctrl + Z para desfazer.');m.host.focus({preventScroll:true});
+}
+async function physicsBlocksPasteClipboard(m,after=true,preferSystem=false){
+ if(!m?.blockMode||physicsLatexImageBusy||questionSaveInFlight)return;
+ if(!physicsBlocksRange(m)&&m.source.value.trim()){physicsBlocksStatus('Selecione o bloco de destino.');return;}
+ const original=m.source.value,selection=m.blockSelection?{...m.blockSelection}:null,token=(m.clipboardRequest||0)+1;m.clipboardRequest=token;
+ let text=physicsBlockClipboard?.text;
+ if((preferSystem&&physicsBlockClipboard?.system)||text===undefined){try{if(navigator.clipboard?.readText){const system=await navigator.clipboard.readText();if(system!=='')text=system;}}catch{}}
+ if(token!==m.clipboardRequest||m.source.value!==original||JSON.stringify(m.blockSelection)!==JSON.stringify(selection)||!m.blockMode)return;
+ if(text===undefined){physicsBlocksStatus('Nenhum bloco copiado. Copie os blocos primeiro.');return;}
+ physicsBlocksPaste(m,text,after);
+}
+function installPhysicsBlockEditing(){
+ const m=physicsLiveGetModel(),workspace=document.getElementById('physicsLiveWorkspace');if(!m||!workspace||m.blockEditingInstalled)return;
+ m.blockEditingInstalled=true;physicsHistoryReset(m);
+ m.source.addEventListener('beforeinput',e=>physicsHistoryBeforeInput(m,e));
+ // The native source and inline textareas keep their usual selection and
+ // clipboard behavior; only undo/redo are shared with the preview.
+ workspace.addEventListener('keydown',e=>{
+   const raw=e.target===m.source||e.target.matches?.('.physics-live-inline-input');
+   if(e.key==='Delete'&&!raw&&m.blockMode&&!document.getElementById('questionImageViewer')?.open){e.preventDefault();e.stopPropagation();physicsBlocksDeleteSelected(m);return;}
+   if(!(e.ctrlKey||e.metaKey)||e.altKey||document.getElementById('questionImageViewer')?.open)return;
+   const key=e.key.toLowerCase();
+   if(key==='z'||key==='y'){e.preventDefault();e.stopPropagation();physicsHistoryStep(key==='y'||e.shiftKey,m);return;}
+   if(raw||!m.blockMode)return;
+   if(key==='a'){e.preventDefault();physicsBlocksSelectAll(m);}
+   else if(key==='c'||key==='x'){e.preventDefault();physicsBlocksCopy(m,key==='x');}
+   else if(key==='v'){e.preventDefault();physicsBlocksPasteClipboard(m,true,true);}
+ },true);
+ workspace.addEventListener('copy',e=>{if(m.blockMode&&e.target!==m.source&&!e.target.matches?.('.physics-live-inline-input')&&physicsBlocksRange(m)){e.preventDefault();physicsBlocksCopy(m,false,e.clipboardData);}});
+ workspace.addEventListener('cut',e=>{if(m.blockMode&&e.target!==m.source&&!e.target.matches?.('.physics-live-inline-input')&&physicsBlocksRange(m)){e.preventDefault();physicsBlocksCopy(m,true,e.clipboardData);}});
+ workspace.addEventListener('paste',e=>{if(m.blockMode&&e.target!==m.source&&!e.target.matches?.('.physics-live-inline-input')){const text=e.clipboardData?.getData('text/plain');if(text||physicsBlockClipboard){e.preventDefault();physicsBlocksPaste(m,text||physicsBlockClipboard.text,true);}}});
+ const on=(id,fn)=>document.getElementById(id)?.addEventListener('click',fn);
+ on('physicsUndoBtn',()=>physicsHistoryStep(false,m));on('physicsRedoBtn',()=>physicsHistoryStep(true,m));
+ on('physicsSelectBlocksBtn',physicsBlocksToggle);on('physicsClearBlocksBtn',()=>{physicsBlocksClear(m);m.host.focus({preventScroll:true});});
+ on('physicsCopyBlocksBtn',()=>physicsBlocksCopy(m,false));on('physicsCutBlocksBtn',()=>physicsBlocksCopy(m,true));on('physicsDeleteBlocksBtn',()=>physicsBlocksDeleteSelected(m));
+ on('physicsPasteBeforeBtn',()=>physicsBlocksPasteClipboard(m,false));on('physicsPasteAfterBtn',()=>physicsBlocksPasteClipboard(m,true));
 }
 
 function physicsUnitEditorValues(){
@@ -6518,7 +6750,7 @@ function clearEditor(returnAfterCancel=true){
  document.getElementById('type').value='fill';
  document.getElementById('questionArea').value='teoria';document.getElementById('choiceCount').value='4';document.getElementById('statementCorrect').value='false';document.getElementById('imageFile').value='';document.getElementById('preview').innerHTML='';document.getElementById('fillVisualEditor').innerHTML='';resetFillUndoHistory();lastFillEditorRange=null;clearSelectedEditorTable();copiedEditorTableData=null;currentImage='';updateGeneralImageRemoveButton();renderChoiceEditor([],0);toggleFields();const msg=document.getElementById('saveMessage');if(msg)msg.className='feedback';updatePromptPreview();
  if(cancelTarget)returnToEditedQuestion(cancelTarget,false);else if(returnAfterCancel){questionEditContext=null;updateEditorSecondaryButton()}
- resetQuestionDraftBaseline();
+ physicsHistoryReset();resetQuestionDraftBaseline();
 }
 
 function repairAnswerFieldMetadata(q){
@@ -6566,7 +6798,7 @@ function loadQuestionIntoEditor(q,existing){
    physicsEditorSetNames(physicsNamesForQuestion(q));physicsEditorUnitTargetId='physicsUnit';
    physicsSetEditorRequirements(physicsRequiresName(q),physicsRequiresUnit(q));
  }
- currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();syncPhysicsEditorChapter();document.getElementById('physicsEditorChapter').value=q.grupo==='fisica'?physicsChapterOf(q):'';updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});resetQuestionDraftBaseline();
+ currentImage=q.imagem||'';document.getElementById('preview').innerHTML=q.imagem?`<img data-image-zoom="1" tabindex="0" role="button" title="Ampliar imagem" aria-label="Ampliar imagem do enunciado" src="${q.imagem}">`:'';updateGeneralImageRemoveButton();toggleFields();syncPhysicsEditorChapter();document.getElementById('physicsEditorChapter').value=q.grupo==='fisica'?physicsChapterOf(q):'';updatePromptPreview();updateEditorSecondaryButton();window.scrollTo({top:0,behavior:'smooth'});physicsHistoryReset();resetQuestionDraftBaseline();
 }
 async function deleteQuestion(id){
  if(!IS_ADMIN||questionWriteBusy())return;
@@ -7825,6 +8057,7 @@ document.addEventListener('keydown',e=>{
 });
 installPhysicsLiveEditor();
 installPhysicsLatexImages();
+installPhysicsBlockEditing();
 
 window.addEventListener('beforeunload',event=>{if(questionSaveInFlight||expressionSaveInFlight||durableStores.questions.busy||durableStores.expressions.busy||inlineImageUploads||generalImageReads){event.preventDefault();event.returnValue='';}});
 
@@ -7895,7 +8128,7 @@ function restoreQuestionDraft(record){
    physicsEditorSetNames(snap.names||[]);physicsSyncEditorRequirements();
    currentImage=snap.image||'';document.getElementById('imageFile').value='';const preview=document.getElementById('preview');preview.replaceChildren();if(currentImage){const img=document.createElement('img');img.src=currentImage;preview.appendChild(img);}
    updateGeneralImageRemoveButton();updatePromptPreview();updatePhysicsFormulaEditorPreview();updateEditorSecondaryButton();
-   newQuestionId=snap.newId||null;questionDraftId=record.id;questionDraftBaseline=questionDraftSignature(snapshotQuestionEditor());questionDraftLastSignature=questionDraftBaseline;
+   newQuestionId=snap.newId||null;physicsHistoryReset();questionDraftId=record.id;questionDraftBaseline=questionDraftSignature(snapshotQuestionEditor());questionDraftLastSignature=questionDraftBaseline;
    saveMsg('Rascunho recuperado. Reveja o conteúdo e guarde quando estiver pronto.',true);questionDraftStatus('Rascunho recuperado de '+new Date(record.updated).toLocaleString('pt-PT')+'.');
  }finally{questionDraftRestoring=false;}
 }
@@ -7964,7 +8197,7 @@ installQuestionDraftAutosave();
    if(picture.complete&&picture.naturalWidth)picture.onload();
  }
  document.addEventListener('click',e=>{
-   const img=e.target.closest?.(selector);if(!img||dialog.contains(img)||e.button!==0)return;
+   const img=e.target.closest?.(selector);if(!img||dialog.contains(img)||e.button!==0||img.closest('#physicsFormulaEditorPreview.physics-live-selecting'))return;
    e.preventDefault();e.stopPropagation();open(img);
  },true);
  // Do not move the insertion point in the multimedia editor on pointer clicks.
